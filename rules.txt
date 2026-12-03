@@ -1,0 +1,10 @@
+* A team has enough dates on window
+- If 10 teams are playing, team needs at least 18 free weeks
+* Have enough Home windows
+- If 10 team are playing in a division, you have at least 9 weeks without "No Home" + "No Play"
+* A division does not exceed "No Home" Matches on a given Date
+- If 10 team are playing in a division, you can't have 5 teams with "No Home"
+* No two "No Play" on same date, if fixture is tight
+- If 9 teams are on 18 windows, then minimum 4 matches need to be set on any given day
+  So, Can't have one date with 3 matches.
+- Check if home ground availability is for atleast minimum number of home matches

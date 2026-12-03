@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.xlsx~
+~$*.xlsx
+.env
+venv/
+node_modules/
