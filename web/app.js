@@ -1,0 +1,1365 @@
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+const state = {
+  seasons: [],
+  currentYear: null,
+  currentTab: "setup",
+  teams: [],
+  grounds: [],
+  groundsEditMode: false,
+  divisionFilter: "",
+  searchFilter: "",
+  saving: false,
+  isDirty: false,
+  importResult: null,
+  historyOpen: false,
+  snapshots: [],
+  compareSnap: null,   // {id, teams} of snapshot being compared
+  sortCol: "division",
+  sortDir: 1,          // 1 = asc, -1 = desc
+  diagStatus: "idle",  // idle | running | done | interrupted
+  diagMode: "skip",    // skip | incremental
+};
+
+// ---------------------------------------------------------------------------
+// API helpers
+// ---------------------------------------------------------------------------
+async function api(method, path, body) {
+  const opts = { method, headers: {} };
+  if (body && !(body instanceof FormData)) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(body);
+  } else if (body instanceof FormData) {
+    opts.body = body;
+  }
+  const res = await fetch("/api" + path, opts);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || res.statusText);
+  }
+  if (res.status === 204) return null;
+  return res.json();
+}
+
+// ---------------------------------------------------------------------------
+// Seasons
+// ---------------------------------------------------------------------------
+async function loadSeasons() {
+  state.seasons = await api("GET", "/seasons");
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const el = document.getElementById("season-list");
+  el.innerHTML = state.seasons.map(s => `
+    <div class="season-item ${s.year === state.currentYear ? "active" : ""}"
+         onclick="selectSeason(${s.year})">
+      ${s.year}
+    </div>
+  `).join("");
+}
+
+async function selectSeason(year) {
+  if (year !== state.currentYear && !confirmLeaveIfDirty()) return;
+  localStorage.setItem("selectedYear", year);
+  state.currentYear = year;
+  state.isDirty = false;
+  state.currentTab = "setup";
+  state.teams = [];
+  state.grounds = [];
+  state.importResult = null;
+  state.divisionFilter = "";
+  state.searchFilter = "";
+  renderSidebar();
+  await loadTeams();
+  await loadGrounds();
+  renderMain();
+}
+
+function openNewSeasonModal() {
+  document.getElementById("new-season-modal").style.display = "flex";
+}
+function closeNewSeasonModal() {
+  document.getElementById("new-season-modal").style.display = "none";
+}
+
+function dateToSlash(val) { return val.replace(/-/g, "/"); }
+
+async function createSeason() {
+  const body = {
+    year: parseInt(document.getElementById("ns-year").value),
+    start_date: dateToSlash(document.getElementById("ns-start").value),
+    end_date: dateToSlash(document.getElementById("ns-end").value),
+    first_cut: dateToSlash(document.getElementById("ns-cut1").value),
+    second_cut: dateToSlash(document.getElementById("ns-cut2").value),
+    play_cricket_url: document.getElementById("ns-url").value.trim(),
+  };
+  try {
+    await api("POST", "/seasons", body);
+    closeNewSeasonModal();
+    await loadSeasons();
+    selectSeason(body.year);
+  } catch (e) {
+    alert("Error: " + e.message);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Season data
+// ---------------------------------------------------------------------------
+function divisionSortKey(name) {
+  const n = (name || "").toLowerCase();
+  // Category: Premier/Onyx → Senior → Junior → unknown
+  let cat = 9;
+  if (n.includes("premier") || n.includes("onyx")) cat = 0;
+  else if (n.includes("senior")) cat = 1;
+  else if (n.includes("junior")) cat = 2;
+  // Division number
+  const numM = n.match(/\b(\d+)\b/);
+  const num = numM ? parseInt(numM[1]) : 99;
+  // Sub-division for Juniors: North < South < West < other
+  let sub = 9;
+  if (n.includes("north")) sub = 0;
+  else if (n.includes("south")) sub = 1;
+  else if (n.includes("west")) sub = 2;
+  return [cat, num, sub, name];
+}
+
+function sortTeams(teams, col = "division", dir = 1) {
+  return [...teams].sort((a, b) => {
+    if (col === "division") {
+      const ka = divisionSortKey(a.division);
+      const kb = divisionSortKey(b.division);
+      for (let i = 0; i < ka.length; i++) {
+        if (ka[i] < kb[i]) return -dir;
+        if (ka[i] > kb[i]) return dir;
+      }
+      return 0;
+    }
+    const va = (a[col] || "").toLowerCase();
+    const vb = (b[col] || "").toLowerCase();
+    if (va < vb) return -dir;
+    if (va > vb) return dir;
+    return 0;
+  });
+}
+
+function sortGrid(col) {
+  if (state.sortCol === col) {
+    state.sortDir = -state.sortDir;
+  } else {
+    state.sortCol = col;
+    state.sortDir = 1;
+  }
+  state.teams = sortTeams(state.teams, state.sortCol, state.sortDir);
+  renderTab();
+}
+
+async function loadTeams() {
+  if (!state.currentYear) return;
+  try {
+    const raw = await api("GET", `/seasons/${state.currentYear}/teams`);
+    state.teams = sortTeams(raw, state.sortCol, state.sortDir);
+  } catch (e) {
+    state.teams = [];
+  }
+}
+
+async function loadGrounds() {
+  if (!state.currentYear) return;
+  try {
+    state.grounds = await api("GET", `/seasons/${state.currentYear}/grounds`);
+  } catch (e) {
+    state.grounds = [];
+  }
+}
+
+
+function getDates() {
+  if (!state.teams.length) return [];
+  return Object.keys(state.teams[0].constraints || {});
+}
+
+function getDivisions() {
+  // Preserve order from already-sorted state.teams
+  return [...new Set(state.teams.map(t => t.division))].filter(Boolean);
+}
+
+// ---------------------------------------------------------------------------
+// Main render
+// ---------------------------------------------------------------------------
+function renderMain() {
+  if (!state.currentYear) {
+    document.getElementById("main-content").innerHTML =
+      '<div class="empty-state">Select or create a season to get started.</div>';
+    return;
+  }
+  const season = state.seasons.find(s => s.year === state.currentYear) || {};
+  document.getElementById("main-content").innerHTML = `
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <h2 style="font-size:18px;font-weight:700">${state.currentYear} Season</h2>
+        <span class="badge badge-blue">${season.status || "setup"}</span>
+      </div>
+      <div class="tabs">
+        ${["setup","validate","solve","results"].map(t => `
+          <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${capitalize(t)}</div>
+        `).join("")}
+      </div>
+      <div id="tab-content"></div>
+    </div>
+  `;
+  renderTab();
+  if (state.currentTab === "solve") loadDiagnosticState();
+}
+
+function switchTab(tab) {
+  if (tab !== state.currentTab && !confirmLeaveIfDirty()) return;
+  state.currentTab = tab;
+  renderTab();
+  if (tab === "solve") loadDiagnosticState();
+}
+
+async function loadDiagnosticState() {
+  try {
+    const res = await api("GET", `/seasons/${state.currentYear}/diagnose?mode=${state.diagMode}`);
+    state.diagStatus = res.status || "idle";
+    Object.keys(_diagData).forEach(k => delete _diagData[k]);
+    (res.results || []).forEach(r => {
+      if (!_diagData[r.division]) _diagData[r.division] = {};
+      _diagData[r.division][r.test] = r;
+    });
+    const el = document.getElementById("diag-results");
+    const statusEl = document.getElementById("diag-status");
+    if (el && res.results.length) renderDiagTable(el);
+    if (statusEl) {
+      if (res.status === "done") statusEl.innerHTML = '<span class="badge badge-green">Done</span>';
+      else if (res.status === "running") statusEl.innerHTML = '<span class="badge badge-yellow">Running…</span>';
+      else if (res.status === "interrupted") statusEl.innerHTML = '<span class="badge badge-red">Interrupted (server restarted)</span>';
+    }
+    if (res.status === "running") _connectDiagStream();
+  } catch (e) { /* silent — diagnose not yet run */ }
+}
+
+function renderTab() {
+  const el = document.getElementById("tab-content");
+  if (!el) return;
+  switch (state.currentTab) {
+    case "setup":    el.innerHTML = renderSetupTab(); attachGridEvents(); break;
+    case "validate": el.innerHTML = renderValidateTab(); break;
+    case "solve":    el.innerHTML = renderSolveTab(); break;
+    case "results":  el.innerHTML = renderResultsTab(); loadResultsSummary(); break;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Setup tab
+// ---------------------------------------------------------------------------
+function renderSetupTab() {
+  const dates = getDates();
+  const divs = getDivisions();
+
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">Data Setup</div>
+
+      <div class="step">
+        <div class="step-num ${state.teams.length ? "done" : ""}">1</div>
+        <div class="step-body">
+          <div class="step-title">Fetch from Play Cricket</div>
+          <div class="step-desc">Fetches teams, divisions and grounds. All Saturdays in the season are generated as date columns — all initially available.</div>
+          <div class="row mt-8">
+            <button class="btn btn-primary btn-sm" onclick="fetchPlayCricket()" id="btn-fetch">Fetch Teams</button>
+            <span id="fetch-status"></span>
+            ${state.teams.length ? `<span class="badge badge-green">${state.teams.length} teams · ${getDivisions().length} divisions</span>` : ""}
+          </div>
+          <div id="fetch-progress" style="margin-top:10px">
+            <div style="height:4px;background:#e9ecef;border-radius:2px;overflow:hidden;margin-bottom:8px">
+              <div id="fetch-progress-bar" style="height:100%;width:0%;background:#2563eb;transition:width 0.5s;border-radius:2px"></div>
+            </div>
+            <div class="log-box" id="fetch-log-box" style="min-height:40px;max-height:200px"></div>
+          </div>
+          ${state.teams.length ? `
+            <div style="margin-top:12px;border:1px solid #e9ecef;border-radius:6px;overflow:hidden">
+              ${getDivisions().map(d => {
+                const divTeams = state.teams.filter(t => t.division === d);
+                return `
+                  <details style="border-bottom:1px solid #f1f3f5">
+                    <summary style="padding:7px 12px;cursor:pointer;background:#f8f9fa;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between">
+                      <span>${d}</span><span class="text-sm" style="color:#6c757d">${divTeams.length} teams</span>
+                    </summary>
+                    <table style="width:100%;font-size:12px;border-collapse:collapse">
+                      <thead><tr style="background:#f8f9fa">
+                        <th style="padding:5px 12px;text-align:left;font-weight:600">Club</th>
+                        <th style="padding:5px 12px;text-align:left;font-weight:600">Team</th>
+                        <th style="padding:5px 12px;text-align:left;font-weight:600">Ground (Play Cricket)</th>
+                        <th style="padding:5px 12px;text-align:left;font-weight:600">Ground ID</th>
+                      </tr></thead>
+                      <tbody>${divTeams.map((t,i) => `
+                        <tr style="background:${i%2?'#f8f9fa':'#fff'}">
+                          <td style="padding:5px 12px">${t.club}</td>
+                          <td style="padding:5px 12px">${t.team_url ? `<a href="${t.team_url}" target="_blank" style="color:#2563eb">${t.team} ↗</a>` : `<span style="color:#adb5bd">${t.team}</span>`}</td>
+                          <td style="padding:5px 12px">${t.ground_url ? `<a href="${t.ground_url}" target="_blank" style="color:#2563eb">${t.pc_ground || 'View ↗'}</a>` : `<span style="color:#adb5bd">${t.pc_ground || '—'}</span>`}</td>
+                          <td style="padding:5px 12px;color:#6c757d;font-family:monospace">${t.pc_ground_id || (t.ground_url && t.ground_url.match(/\/grounds\/(\d+)/)||[])[1] || '—'}</td>
+                        </tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </details>`;
+              }).join("")}
+            </div>
+          ` : ""}
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Import Grounds & Free Dates</div>
+          <div class="step-desc">Upload Keith's "CCA Grounds and free dates" doc. Overlays No Play / No Home / Off Request constraints onto the grid, and corrects any ground names.</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label>Grounds & Free Dates doc <input type="file" id="file-grounds" accept=".docx"></label>
+            <div style="display:flex;align-items:center;gap:10px">
+              <button class="btn btn-primary btn-sm" onclick="importDocs()" id="btn-import">Import</button>
+              ${state.importResult ? `<span class="badge badge-green">${state.importResult.matched} matched · ${state.importResult.unmatched} unmatched</span>` : '<span id="import-status"></span>'}
+            </div>
+          </div>
+          ${state.importResult ? `
+            <div class="log-box" style="margin-top:10px;max-height:220px">${state.importResult.log.join('\n')}</div>
+            <details style="margin-top:8px">
+              <summary style="font-size:12px;color:#6c757d;cursor:pointer">AI prompt sent to Gemini</summary>
+              <pre style="font-size:11px;background:#f8f9fa;border:1px solid #e9ecef;border-radius:4px;padding:10px;margin-top:6px;overflow:auto;max-height:300px;white-space:pre-wrap">${state.importResult.prompt.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+            </details>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num ${dates.length ? "done" : ""}">3</div>
+        <div class="step-body">
+          <div class="step-title">Edit Constraint Grid</div>
+          <div class="step-desc">Review and adjust constraints. Click any date cell to cycle: available → No Play → No Home → Home → Off Request</div>
+          ${dates.length ? renderGrid(divs, dates) : "<div class='text-sm'>No teams loaded yet.</div>"}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn btn-secondary" onclick="importFromXlsx()" title="Load teams and constraints from existing data.xlsx">Import xlsx</button>
+      <button class="btn btn-secondary" onclick="downloadXlsx()" title="Save and download as data.xlsx">Export xlsx</button>
+      <button class="btn btn-primary" onclick="saveTeams()">Save</button>
+      <span id="dirty-indicator" style="color:#fd7e14;font-size:13px;font-weight:600;${state.isDirty ? '' : 'display:none'}">● Unsaved changes</span>
+      <span id="save-status" class="text-sm"></span>
+    </div>
+  `;
+}
+
+function renderGrid(divs, dates) {
+  const filteredTeams = state.divisionFilter
+    ? state.teams.filter(t => t.division === state.divisionFilter)
+    : state.teams;
+
+  const shortDate = d => d.slice(5).replace("/", "/"); // MM/DD
+
+  const VALUE_CYCLE = ["", "No Play", "No Home", "Home", "Off Request"];
+  const VALUE_CLASS = {
+    "": "cv-",
+    "No Play": "cv-no-play",
+    "No Home": "cv-no-home",
+    "Home": "cv-home",
+    "Off Request": "cv-off-request",
+  };
+  const VALUE_ABBR = {
+    "": "",
+    "No Play": "NP",
+    "No Home": "NH",
+    "Home": "H",
+    "Off Request": "OR",
+  };
+
+  let html = `
+    <datalist id="grounds-list">
+      ${state.grounds.map(g => `<option value="${g.replace(/"/g, '&quot;')}">`).join("")}
+    </datalist>
+    <div class="grid-toolbar">
+      <select onchange="filterDivision(this.value)">
+        <option value="">All divisions</option>
+        ${divs.map(d => `<option value="${d}" ${state.divisionFilter === d ? "selected" : ""}>${d}</option>`).join("")}
+      </select>
+      <input type="search" placeholder="Search club or team…" value="${state.searchFilter}"
+        oninput="filterSearch(this.value)"
+        style="padding:5px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px;width:200px">
+      <button class="btn btn-secondary btn-sm" onclick="toggleGroundsEdit()">${state.groundsEditMode ? "Done Editing Grounds" : "Edit Grounds"}</button>
+      <button class="btn btn-secondary btn-sm" onclick="toggleHistory()">History ${state.snapshots.length ? `(${state.snapshots.length})` : ""}</button>
+      <button class="btn btn-secondary btn-sm" onclick="saveCheckpoint()" title="Save a named checkpoint">+ Checkpoint</button>
+      <div class="grid-legend">
+        ${Object.entries(VALUE_CLASS).map(([v, cls]) => `
+          <div class="legend-item">
+            <div class="legend-swatch ${cls}"></div>
+            <span>${v || "Available"}</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    ${state.historyOpen ? renderHistoryPanel() : ""}
+    ${state.compareSnap ? renderDiffPanel() : ""}
+    <div class="grid-wrapper">
+      <table class="constraint-grid">
+        <thead>
+          <tr>
+            ${["division","club","team","ground"].map(col => {
+              const labels = {division:"Division",club:"Club",team:"Team",ground:"Ground"};
+              const sticky = {division:"position:sticky;left:0;z-index:3;",club:"position:sticky;left:80px;z-index:3;",team:"position:sticky;left:200px;z-index:3;",ground:""};
+              const arrow = state.sortCol === col ? (state.sortDir === 1 ? " ▲" : " ▼") : "";
+              return `<th style="${sticky[col]}cursor:pointer;user-select:none" onclick="sortGrid('${col}')">${labels[col]}${arrow}</th>`;
+            }).join("")}
+            <th>Alt Grounds</th>
+            <th>Max Con.</th>
+            ${dates.map(d => `<th class="date-col" title="Click to bulk-set all teams on ${d}" style="cursor:pointer" onclick="showDateMenu(event,'${d}')">${shortDate(d)}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  const searchLower = state.searchFilter.toLowerCase();
+  let lastDiv = null;
+  for (let i = 0; i < state.teams.length; i++) {
+    const t = state.teams[i];
+    if (state.divisionFilter && t.division !== state.divisionFilter) continue;
+    if (searchLower && !t.club.toLowerCase().includes(searchLower) &&
+        !t.team.toLowerCase().includes(searchLower) &&
+        !(t.ground || "").toLowerCase().includes(searchLower)) continue;
+    if (t.division !== lastDiv) {
+      html += `<tr class="division-header"><td colspan="${6 + dates.length}">${t.division || "(no division)"}</td></tr>`;
+      lastDiv = t.division;
+    }
+    html += `<tr>
+      <td style="position:sticky;left:0;background:#fff">${t.division || ""}</td>
+      <td style="position:sticky;left:80px;background:#fff;cursor:pointer" onclick="filterSearch('${t.club.replace(/'/g,"\\'")}')">
+        <span style="color:#2563eb;text-decoration:none" title="Click to filter by this club">${t.club}</span>
+      </td>
+      <td style="position:sticky;left:200px;background:#fff">${t.team_url ? `<a href="${t.team_url}" target="_blank" style="color:#2563eb;text-decoration:none">${t.team} ↗</a>` : t.team}</td>
+      <td style="display:flex;align-items:center;gap:4px">
+        ${state.groundsEditMode
+          ? `<input class="inline-input" list="grounds-list" data-team="${i}" data-field="ground" value="${(t.ground||"").replace(/"/g,'&quot;')}" onchange="updateTeamField(${i},'ground',this.value)" style="width:150px" placeholder="Select or type…">`
+          : `<span>${t.ground || '<span style="color:#adb5bd">—</span>'}</span>`}
+        ${t.ground ? `<span onclick="filterSearch('${t.ground.replace(/'/g,"\\'")}');" style="cursor:pointer;color:#adb5bd;font-size:11px" title="Filter by this ground">🔍</span>` : ""}
+        ${t.ground_url ? `<a href="${t.ground_url}" target="_blank" style="color:#2563eb;font-size:11px;text-decoration:none" title="${t.ground_url}">↗</a>` : ""}
+      </td>
+      <td><input class="inline-input" data-team="${i}" data-field="alt" value="${t.alternative_grounds || ""}" onchange="updateTeamField(${i},'alternative_grounds',this.value)" style="width:120px"></td>
+      <td><input class="inline-input" data-team="${i}" data-field="max" value="${t.max_consecutive || ""}" onchange="updateTeamField(${i},'max_consecutive',this.value)" style="width:40px"></td>
+      ${dates.map(d => {
+        const v = t.constraints[d] || "";
+        const cls = VALUE_CLASS[v] || "";
+        const abbr = VALUE_ABBR[v] ?? v;
+        return `<td class="date-cell ${cls}" data-team="${i}" data-date="${d}" title="${v || 'Available'}">${abbr}</td>`;
+      }).join("")}
+    </tr>`;
+  }
+
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+function showDateMenu(event, date) {
+  event.stopPropagation();
+  closeDateMenu();
+  const VALUES = [
+    { label: "No Play",     value: "No Play",     color: "#dc3545" },
+    { label: "No Home",     value: "No Home",     color: "#fd7e14" },
+    { label: "Home",        value: "Home",        color: "#28a745" },
+    { label: "Off Request", value: "Off Request", color: "#6f42c1" },
+    { label: "Clear",       value: "",            color: "#6c757d" },
+  ];
+  const menu = document.createElement("div");
+  menu.id = "date-menu";
+  menu.style.cssText = "position:fixed;z-index:1000;background:#fff;border:1px solid #dee2e6;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:6px;min-width:140px;font-size:13px";
+  menu.style.left = Math.min(event.clientX, window.innerWidth - 160) + "px";
+  menu.style.top  = (event.clientY + 4) + "px";
+
+  const header = document.createElement("div");
+  header.style.cssText = "font-weight:600;padding:4px 8px 6px;border-bottom:1px solid #f1f3f5;margin-bottom:4px;color:#495057";
+  header.textContent = "Set all teams: " + date.slice(5).replace("/", "/");
+  menu.appendChild(header);
+
+  VALUES.forEach(({ label, value, color }) => {
+    const btn = document.createElement("button");
+    btn.style.cssText = `display:block;width:100%;text-align:left;padding:5px 10px;border:none;background:none;cursor:pointer;border-radius:4px;color:${color}`;
+    btn.textContent = label;
+    btn.onmouseenter = () => btn.style.background = "#f8f9fa";
+    btn.onmouseleave = () => btn.style.background = "none";
+    btn.onclick = () => { setAllForDate(date, value); closeDateMenu(); };
+    menu.appendChild(btn);
+  });
+
+  document.body.appendChild(menu);
+  setTimeout(() => document.addEventListener("click", closeDateMenu, { once: true }), 0);
+}
+
+function closeDateMenu() {
+  document.getElementById("date-menu")?.remove();
+}
+
+function setAllForDate(date, value) {
+  // Apply to all teams currently visible (respects division + search filter)
+  const searchLower = state.searchFilter.toLowerCase();
+  state.teams.forEach(t => {
+    if (state.divisionFilter && t.division !== state.divisionFilter) return;
+    if (searchLower && !t.club.toLowerCase().includes(searchLower) &&
+        !t.team.toLowerCase().includes(searchLower) &&
+        !(t.ground || "").toLowerCase().includes(searchLower)) return;
+    if (value === "") {
+      delete t.constraints[date];
+    } else {
+      t.constraints[date] = value;
+    }
+  });
+  markDirty();
+  renderTab();
+}
+
+function attachGridEvents() {
+  document.querySelectorAll("td.date-cell").forEach(cell => {
+    cell.addEventListener("click", () => {
+      const idx = parseInt(cell.dataset.team);
+      const date = cell.dataset.date;
+      const cycle = ["", "No Play", "No Home", "Home", "Off Request"];
+      const cur = state.teams[idx].constraints[date] || "";
+      const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+      state.teams[idx].constraints[date] = next;
+
+      const VALUE_CLASS = {"": "cv-", "No Play": "cv-no-play", "No Home": "cv-no-home", "Home": "cv-home", "Off Request": "cv-off-request"};
+      const VALUE_ABBR  = {"": "", "No Play": "NP", "No Home": "NH", "Home": "H", "Off Request": "OR"};
+      cycle.forEach(v => cell.classList.remove(VALUE_CLASS[v] || "cv-"));
+      cell.classList.add(VALUE_CLASS[next] || "cv-");
+      cell.textContent = VALUE_ABBR[next] ?? next;
+      cell.title = next || "Available";
+      markDirty();
+    });
+  });
+}
+
+function toggleGroundsEdit() {
+  state.groundsEditMode = !state.groundsEditMode;
+  renderTab();
+}
+
+async function toggleHistory() {
+  state.historyOpen = !state.historyOpen;
+  if (state.historyOpen) {
+    state.snapshots = await api("GET", `/seasons/${state.currentYear}/snapshots`);
+  }
+  renderTab();
+}
+
+function renderHistoryPanel() {
+  const relTime = iso => {
+    const diff = Date.now() - new Date(iso).getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 1) return "just now";
+    if (m < 60) return `${m}m ago`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `${h}h ago`;
+    return `${Math.floor(h / 24)}d ago`;
+  };
+  const labelBadge = label => {
+    const colors = { "auto-save": "#6c757d", "before import": "#fd7e14", "before restore": "#6f42c1", "manual": "#2563eb" };
+    const c = colors[label] || "#2563eb";
+    return `<span style="font-size:11px;padding:1px 6px;border-radius:3px;background:${c}20;color:${c};border:1px solid ${c}40">${label}</span>`;
+  };
+  if (!state.snapshots.length) {
+    return `<div style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:6px;padding:12px;margin-bottom:10px;font-size:13px;color:#6c757d">No snapshots yet. Changes are auto-snapshotted every 5 minutes, or save a checkpoint manually.</div>`;
+  }
+  const rows = state.snapshots.map(s => `
+    <tr style="border-top:1px solid #f1f3f5">
+      <td style="padding:6px 10px;white-space:nowrap;color:#6c757d;font-size:12px" title="${s.timestamp}">${relTime(s.timestamp)}</td>
+      <td style="padding:6px 10px;font-size:12px">${new Date(s.timestamp).toLocaleString()}</td>
+      <td style="padding:6px 10px">${labelBadge(s.label)}</td>
+      <td style="padding:6px 10px;color:#6c757d;font-size:12px">${s.team_count} teams</td>
+      <td style="padding:6px 10px;white-space:nowrap">
+        <button class="btn btn-secondary btn-sm" onclick="compareSnapshot('${s.id}')" style="font-size:11px;padding:2px 8px${state.compareSnap?.id === s.id ? ';background:#2563eb;color:#fff' : ''}">Compare</button>
+        <button class="btn btn-secondary btn-sm" onclick="restoreSnapshot('${s.id}')" style="font-size:11px;padding:2px 8px;margin-left:4px">Restore</button>
+      </td>
+    </tr>`).join("");
+  return `
+    <div style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:6px;padding:12px;margin-bottom:10px">
+      <div style="font-weight:600;font-size:13px;margin-bottom:8px">Constraint History</div>
+      <div style="max-height:240px;overflow-y:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="background:#f1f3f5;font-size:12px">
+            <th style="padding:5px 10px;text-align:left;font-weight:600">When</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Date/time</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Label</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Teams</th>
+            <th style="padding:5px 10px"></th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+async function saveCheckpoint() {
+  const label = prompt("Checkpoint label (optional):", "") ?? null;
+  if (label === null) return; // cancelled
+  const snap = await api("POST", `/seasons/${state.currentYear}/snapshots`, { label: label || "manual" });
+  state.snapshots = [snap, ...state.snapshots];
+  state.historyOpen = true;
+  renderTab();
+}
+
+async function restoreSnapshot(id) {
+  if (!confirm("Restore this snapshot? Current state will be saved as a checkpoint first.")) return;
+  const result = await api("POST", `/seasons/${state.currentYear}/snapshots/${id}/restore`, {});
+  state.teams = await api("GET", `/seasons/${state.currentYear}/teams`);
+  state.snapshots = await api("GET", `/seasons/${state.currentYear}/snapshots`);
+  state.compareSnap = null;
+  markClean();
+  renderTab();
+}
+
+async function compareSnapshot(id) {
+  if (state.compareSnap?.id === id) {
+    state.compareSnap = null;
+    renderTab();
+    return;
+  }
+  const snap = await api("GET", `/seasons/${state.currentYear}/snapshots/${id}`);
+  state.compareSnap = { id, ...snap };
+  renderTab();
+  // Scroll to diff panel
+  setTimeout(() => document.getElementById("diff-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
+
+function renderDiffPanel() {
+  const snap = state.compareSnap;
+  if (!snap) return "";
+  const snapTeams = snap.teams;
+  const curTeams = state.teams;
+
+  // Build lookup by stable key: club+team
+  const key = t => `${t.club}|||${t.team}`;
+  const snapMap = Object.fromEntries(snapTeams.map(t => [key(t), t]));
+  const curMap  = Object.fromEntries(curTeams.map(t => [key(t), t]));
+  const allKeys = [...new Set([...Object.keys(snapMap), ...Object.keys(curMap)])];
+
+  const changes = [];
+  for (const k of allKeys) {
+    const a = snapMap[k]; // snapshot (old)
+    const b = curMap[k];  // current (new)
+    if (!a) { changes.push({ club: b.club, team: b.team, type: "added", details: "" }); continue; }
+    if (!b) { changes.push({ club: a.club, team: a.team, type: "removed", details: "" }); continue; }
+    // Ground
+    if ((a.ground || "") !== (b.ground || "")) {
+      changes.push({ club: a.club, team: a.team, type: "ground", details: `${a.ground || "—"} → ${b.ground || "—"}` });
+    }
+    // Constraints
+    const allDates = [...new Set([...Object.keys(a.constraints || {}), ...Object.keys(b.constraints || {})])].sort();
+    for (const d of allDates) {
+      const av = a.constraints?.[d] || "";
+      const bv = b.constraints?.[d] || "";
+      if (av !== bv) {
+        changes.push({ club: a.club, team: a.team, type: "constraint", details: `${d.slice(5)} : ${av || "Available"} → ${bv || "Available"}` });
+      }
+    }
+  }
+
+  if (!changes.length) {
+    return `<div id="diff-panel" style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:6px;padding:12px;margin-bottom:10px;font-size:13px;color:#6c757d">
+      No differences between snapshot "${snap.label}" and current state.
+      <button class="btn btn-secondary btn-sm" onclick="compareSnapshot('${snap.id}')" style="margin-left:12px">Close</button>
+    </div>`;
+  }
+
+  const typeStyle = { added: "#28a745", removed: "#dc3545", ground: "#fd7e14", constraint: "#2563eb" };
+  const rows = changes.map(c => `
+    <tr style="border-top:1px solid #f1f3f5">
+      <td style="padding:5px 10px;font-size:12px">${c.club}</td>
+      <td style="padding:5px 10px;font-size:12px">${c.team}</td>
+      <td style="padding:5px 10px"><span style="font-size:11px;padding:1px 6px;border-radius:3px;background:${typeStyle[c.type]}20;color:${typeStyle[c.type]};border:1px solid ${typeStyle[c.type]}40">${c.type}</span></td>
+      <td style="padding:5px 10px;font-size:12px;font-family:monospace">${c.details}</td>
+    </tr>`).join("");
+
+  return `
+    <div id="diff-panel" style="background:#fff;border:1px solid #dee2e6;border-radius:6px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-weight:600;font-size:13px">Comparing snapshot "${snap.label}" → current (${changes.length} change${changes.length !== 1 ? "s" : ""})</span>
+        <button class="btn btn-secondary btn-sm" onclick="compareSnapshot('${snap.id}')">Close</button>
+      </div>
+      <div style="max-height:300px;overflow-y:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="background:#f8f9fa;font-size:12px">
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Club</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Team</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Type</th>
+            <th style="padding:5px 10px;text-align:left;font-weight:600">Change</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function filterDivision(val) {
+  state.divisionFilter = val;
+  renderTab();
+}
+
+let _searchDebounce = null;
+function filterSearch(val) {
+  // If already filtered by this value, clear it (toggle) — instant for click-on-club
+  if (state.searchFilter === val) {
+    state.searchFilter = "";
+    renderTab();
+    return;
+  }
+  state.searchFilter = val;
+  clearTimeout(_searchDebounce);
+  _searchDebounce = setTimeout(() => renderTab(), 300);
+}
+
+function updateTeamField(idx, field, value) {
+  if (field === "ground") state.teams[idx].ground = value;
+  else if (field === "alternative_grounds") state.teams[idx].alternative_grounds = value;
+  else if (field === "max_consecutive") state.teams[idx].max_consecutive = value;
+  markDirty();
+}
+
+function markDirty() {
+  state.isDirty = true;
+  const el = document.getElementById("dirty-indicator");
+  if (el) el.style.display = "";
+}
+
+function markClean() {
+  state.isDirty = false;
+  const el = document.getElementById("dirty-indicator");
+  if (el) el.style.display = "none";
+}
+
+function confirmLeaveIfDirty() {
+  if (!state.isDirty) return true;
+  return confirm("You have unsaved changes. Leave without saving?");
+}
+
+let fetchEventSource = null;
+let fetchProgressPct = 0;
+
+function _fetchEl(id) { return document.getElementById(id); }
+
+function _fetchLog(line) {
+  const lb = _fetchEl("fetch-log-box");
+  if (lb) { lb.textContent += line + "\n"; lb.scrollTop = lb.scrollHeight; }
+}
+
+function _fetchSetProgress(pct) {
+  fetchProgressPct = pct;
+  const bar = _fetchEl("fetch-progress-bar");
+  if (bar) bar.style.width = pct + "%";
+}
+
+function _fetchSetStatus(html) {
+  const el = _fetchEl("fetch-status");
+  if (el) el.innerHTML = html;
+}
+
+async function fetchPlayCricket() {
+  const btn = _fetchEl("btn-fetch");
+  if (!btn) return;
+
+  btn.disabled = true;
+  btn.textContent = "Fetching…";
+  _fetchSetStatus('<span class="badge badge-yellow">Running…</span>');
+
+  const lb = _fetchEl("fetch-log-box");
+  if (lb) lb.textContent = "";
+  _fetchSetProgress(5);
+
+  try {
+    await api("POST", `/seasons/${state.currentYear}/fetch-play-cricket`);
+  } catch (e) {
+    _fetchSetStatus(`<span class="badge badge-red">Error: ${e.message}</span>`);
+    btn.disabled = false;
+    btn.textContent = "Fetch Teams";
+    return;
+  }
+
+  _fetchLog("Connecting to fetch stream…");
+  _fetchSetProgress(8);
+
+  if (fetchEventSource) fetchEventSource.close();
+  fetchEventSource = new EventSource(`/api/seasons/${state.currentYear}/fetch/stream`);
+
+  fetchEventSource.onopen = () => {
+    _fetchLog("Stream connected.");
+    _fetchSetProgress(10);
+  };
+
+  fetchEventSource.onmessage = async (ev) => {
+    const line = ev.data;
+    if (line.startsWith("__DONE__")) {
+      const success = line.includes("status=done");
+      _fetchSetStatus(success
+        ? '<span class="badge badge-green">Done</span>'
+        : '<span class="badge badge-red">Failed</span>');
+      _fetchSetProgress(success ? 100 : 0);
+      const btn2 = _fetchEl("btn-fetch");
+      if (btn2) { btn2.disabled = false; btn2.textContent = "Re-fetch Teams"; }
+      fetchEventSource.close();
+      if (success) {
+        await loadTeams();
+        await loadSeasons();
+        renderMain();
+      }
+    } else {
+      _fetchLog(line);
+      if (line.includes("Phase 1b")) _fetchSetProgress(15);
+      else if (line.includes("Phase 2:")) _fetchSetProgress(40);
+      else if (line.includes("Team pages:")) {
+        const m = line.match(/(\d+)\/(\d+)/);
+        if (m) _fetchSetProgress(40 + Math.round((parseInt(m[1]) / parseInt(m[2])) * 55));
+      } else if (line.includes("Phase 2 complete")) _fetchSetProgress(95);
+    }
+  };
+
+  fetchEventSource.onerror = (err) => {
+    console.error("Fetch SSE error", err);
+    _fetchSetStatus('<span class="badge badge-red">Stream error — check console</span>');
+    const btn2 = _fetchEl("btn-fetch");
+    if (btn2) { btn2.disabled = false; btn2.textContent = "Fetch Teams"; }
+    fetchEventSource.close();
+  };
+}
+
+async function importDocs() {
+  const gf = document.getElementById("file-grounds").files[0];
+  if (!gf) { alert("Please select the Grounds & Free Dates document."); return; }
+  const btn = document.getElementById("btn-import");
+  const statusEl = document.getElementById("import-status");
+  if (btn) { btn.disabled = true; btn.textContent = "Importing…"; }
+  if (statusEl) statusEl.innerHTML = "Parsing with AI…";
+
+  const form = new FormData();
+  form.append("grounds_doc", gf);
+  try {
+    const res = await api("POST", `/seasons/${state.currentYear}/import-docs`, form);
+    state.importResult = res;
+    await loadTeams();
+    renderTab();
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = "Import"; }
+    if (statusEl) statusEl.innerHTML = `<span class="badge badge-red">Error: ${e.message}</span>`;
+  }
+}
+
+async function saveTeams() {
+  const status = document.getElementById("save-status");
+  if (status) { status.textContent = "Saving…"; status.className = "text-sm"; }
+  try {
+    await api("PUT", `/seasons/${state.currentYear}/teams`, { teams: state.teams });
+    markClean();
+    if (status) { status.textContent = "Saved"; status.className = "text-sm text-success"; }
+    setTimeout(() => { if (status) status.textContent = ""; }, 2000);
+  } catch (e) {
+    if (status) { status.textContent = "Error: " + e.message; status.className = "text-sm text-error"; }
+  }
+}
+
+async function downloadXlsx() {
+  // Save first, then trigger download
+  const status = document.getElementById("save-status");
+  try {
+    await api("PUT", `/seasons/${state.currentYear}/teams`, { teams: state.teams });
+    markClean();
+    window.location = `/api/seasons/${state.currentYear}/download-xlsx`;
+  } catch (e) {
+    if (status) { status.textContent = "Error: " + e.message; status.className = "text-sm text-error"; }
+  }
+}
+
+async function importFromXlsx() {
+  const status = document.getElementById("save-status");
+  if (status) { status.textContent = "Loading…"; status.className = "text-sm"; }
+  try {
+    const res = await api("POST", `/seasons/${state.currentYear}/import-xlsx`);
+    state.teams = await api("GET", `/seasons/${state.currentYear}/teams`);
+    await loadSeasons();
+    markClean();
+    renderMain();
+    if (status) { status.textContent = `Loaded ${res.imported} teams × ${res.dates} dates from data.xlsx`; status.className = "text-sm text-success"; }
+  } catch (e) {
+    if (status) { status.textContent = "Error: " + e.message; status.className = "text-sm text-error"; }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Validate tab
+// ---------------------------------------------------------------------------
+function renderValidateTab() {
+  return `
+    <div class="card">
+      <div class="card-title">Validate data.xlsx</div>
+      <p class="text-sm" style="margin-bottom:12px">Checks feasibility before running the solver — division sizes, ground availability, constraint values, cutoff dates.</p>
+      <button class="btn btn-primary" onclick="runValidation()">Run Validation</button>
+      <div id="validation-output"></div>
+    </div>
+  `;
+}
+
+async function runValidation() {
+  const out = document.getElementById("validation-output");
+  out.innerHTML = "<div class='text-sm' style='margin-top:10px'>Running…</div>";
+  try {
+    const res = await api("POST", `/seasons/${state.currentYear}/validate`);
+    const feasErrors = (res.feasibility || "").includes("⛔");
+    let html = "<div class='validation-result'>";
+    if (res.errors.length === 0 && res.warnings.length === 0 && !feasErrors) {
+      html += "<div class='text-success' style='margin-top:10px;font-weight:600'>All checks passed.</div>";
+    } else if (feasErrors && res.errors.length === 0 && res.warnings.length === 0) {
+      html += "<div class='text-error' style='margin-top:10px;font-weight:600'>Feasibility errors found — see below.</div>";
+    }
+    res.errors.forEach(e => html += `<div class="error">${e}</div>`);
+    res.warnings.forEach(w => html += `<div class="warn">${w}</div>`);
+    html += "</div>";
+    if (res.feasibility) {
+      html += `
+        <details style="margin-top:14px" open>
+          <summary style="cursor:pointer;font-size:13px;font-weight:600;color:#495057;padding:4px 0">Feasibility analysis</summary>
+          <pre style="font-size:12px;background:#f8f9fa;border:1px solid #e9ecef;border-radius:4px;padding:10px;margin-top:6px;white-space:pre-wrap;font-family:monospace">${res.feasibility.replace(/</g,'&lt;').replace(/⛔/g,'<span style="color:#dc3545">⛔</span>').replace(/⚠/g,'<span style="color:#fd7e14">⚠</span>')}</pre>
+        </details>`;
+    }
+    out.innerHTML = html;
+  } catch (e) {
+    out.innerHTML = `<div class="text-error" style="margin-top:10px">${e.message}</div>`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Solve tab
+// ---------------------------------------------------------------------------
+const CONSTRAINT_DEFS = [
+  { id: "distribution", label: "Half-season distribution",   desc: "Spread H/A matches across two halves" },
+  { id: "gap",          label: "3-week gap",                 desc: "Same pairing can't play within 3 consecutive weeks" },
+  { id: "consecutive",  label: "Max consecutive H/A",        desc: "Limit consecutive home or away runs" },
+  { id: "invalid",      label: "Availability",               desc: "Block dates marked No Play / No Home / Off Request in constraint grid" },
+  { id: "must_home",    label: "Must Home dates",            desc: "Force Home dates from constraint grid" },
+  { id: "ground",       label: "Ground clash",               desc: "At most one match per ground per date" },
+  { id: "teams_on_a_day", label: "One match per day",        desc: "Team plays at most one match per date" },
+  { id: "must",         label: "Locked fixtures (partial)",  desc: "Lock in fixtures from partial results file" },
+  { id: "home_opposition", label: "Home/away balance",       desc: "Every pairing plays once home and once away" },
+];
+
+function renderSolveTab() {
+  const divs = getDivisions();
+  const checkboxes = CONSTRAINT_DEFS.map(c => `
+    <label style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;cursor:pointer;border-bottom:1px solid #f8f9fa">
+      <input type="checkbox" id="skip_${c.id}" style="margin-top:2px">
+      <span>
+        <span style="font-weight:500;font-size:13px">${c.label}</span>
+        <span style="color:#6c757d;font-size:12px;margin-left:6px">${c.desc}</span>
+      </span>
+    </label>`).join("");
+  return `
+    <div class="card">
+      <div class="card-title">Run Solver</div>
+      <p class="text-sm" style="margin-bottom:12px">
+        Runs OR-Tools CP-SAT solver. If a full partial (all fixtures locked) is present in
+        <code>data/${state.currentYear}/results/partial_full.xlsx</code>, it will finish in seconds.
+      </p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <select id="solve-division" style="padding:5px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
+          <option value="">All divisions</option>
+          ${divs.map(d => `<option value="${d.replace(/"/g,'&quot;')}">${d}</option>`).join("")}
+        </select>
+        <button class="btn btn-primary" id="btn-solve" onclick="startSolve()">Start Solver</button>
+        <button class="btn btn-secondary" id="btn-stop-solve" onclick="stopSolve()" style="display:none">Stop</button>
+        <span id="solve-status"></span>
+      </div>
+      <details style="margin-bottom:16px">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:#495057;padding:6px 0">
+          Skip constraints (for debugging infeasibility)
+        </summary>
+        <div style="padding:8px 0 4px">${checkboxes}</div>
+      </details>
+      <div class="log-box" id="log-box"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-title">Diagnose All Divisions</div>
+      <p class="text-sm" style="margin-bottom:12px">
+        <b>Skip mode:</b> removes one constraint at a time — shows which constraint blocks which division.<br>
+        <b>Incremental mode:</b> adds constraints one by one — shows at which point a division becomes infeasible.
+      </p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <div style="display:flex;border:1px solid #dee2e6;border-radius:6px;overflow:hidden">
+          <button onclick="setDiagMode('skip')" id="btn-mode-skip" style="padding:5px 14px;font-size:13px;border:none;cursor:pointer;background:${state.diagMode==='skip'?'#2563eb':'#fff'};color:${state.diagMode==='skip'?'#fff':'#495057'}">Skip</button>
+          <button onclick="setDiagMode('incremental')" id="btn-mode-inc" style="padding:5px 14px;font-size:13px;border:none;border-left:1px solid #dee2e6;cursor:pointer;background:${state.diagMode==='incremental'?'#2563eb':'#fff'};color:${state.diagMode==='incremental'?'#fff':'#495057'}">Incremental</button>
+        </div>
+        <button class="btn btn-secondary" id="btn-diagnose" onclick="startDiagnose()">Run Diagnostic</button>
+        <button class="btn btn-secondary" id="btn-diagnose-all" onclick="startDiagnose(true)" style="border-color:#6366f1;color:#6366f1">Run All Only</button>
+        <span id="diag-status">${
+          state.diagStatus === "done" ? '<span class="badge badge-green">Done</span>' :
+          state.diagStatus === "running" ? '<span class="badge badge-yellow">Running…</span>' :
+          state.diagStatus === "interrupted" ? '<span class="badge badge-red">Interrupted</span>' : ""
+        }</span>
+      </div>
+      <div id="diag-results"></div>
+    </div>
+  `;
+}
+
+let solveEventSource = null;
+
+async function startSolve() {
+  const btn = document.getElementById("btn-solve");
+  const statusEl = document.getElementById("solve-status");
+  const division = document.getElementById("solve-division")?.value || "";
+  const skip_constraints = CONSTRAINT_DEFS
+    .filter(c => document.getElementById(`skip_${c.id}`)?.checked)
+    .map(c => c.id);
+  const stopBtn = document.getElementById("btn-stop-solve");
+  btn.disabled = true;
+  if (stopBtn) stopBtn.style.display = "";
+  statusEl.innerHTML = '<span class="badge badge-yellow">Running…</span>';
+
+  const _solveFinished = () => {
+    btn.disabled = false;
+    if (stopBtn) stopBtn.style.display = "none";
+  };
+
+  try {
+    await api("POST", `/seasons/${state.currentYear}/solve`, { division, skip_constraints });
+  } catch (e) {
+    statusEl.innerHTML = `<span class="badge badge-red">Error: ${e.message}</span>`;
+    _solveFinished();
+    return;
+  }
+
+  const logBox = document.getElementById("log-box");
+  logBox.textContent = "";
+
+  const streamUrl = division
+    ? `/api/seasons/${state.currentYear}/solve/stream?division=${encodeURIComponent(division)}`
+    : `/api/seasons/${state.currentYear}/solve/stream`;
+
+  if (solveEventSource) solveEventSource.close();
+  solveEventSource = new EventSource(streamUrl);
+  solveEventSource.onmessage = (e) => {
+    const line = e.data;
+    if (line.startsWith("__DONE__")) {
+      const stopped = line.includes("exit=-");  // negative exit = killed
+      const success = line.includes("exit=0");
+      statusEl.innerHTML = stopped
+        ? '<span class="badge badge-yellow">Stopped</span>'
+        : success
+          ? '<span class="badge badge-green">Done</span>'
+          : '<span class="badge badge-red">Failed</span>';
+      _solveFinished();
+      solveEventSource.close();
+      if (success) loadSeasons();
+    } else {
+      logBox.textContent += line + "\n";
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+  };
+  solveEventSource.onerror = () => {
+    statusEl.innerHTML = '<span class="badge badge-red">Connection lost</span>';
+    _solveFinished();
+  };
+}
+
+async function stopSolve() {
+  const division = document.getElementById("solve-division")?.value || "";
+  const stopBtn = document.getElementById("btn-stop-solve");
+  if (stopBtn) { stopBtn.disabled = true; stopBtn.textContent = "Stopping…"; }
+  try {
+    const qs = division ? `?division=${encodeURIComponent(division)}` : "";
+    await api("POST", `/seasons/${state.currentYear}/solve/stop${qs}`);
+  } catch (e) {
+    alert("Could not stop solver: " + e.message);
+    if (stopBtn) { stopBtn.disabled = false; stopBtn.textContent = "Stop"; }
+  }
+}
+
+let diagEventSource = null;
+
+async function setDiagMode(mode) {
+  if (state.diagMode === mode) return;
+  state.diagMode = mode;
+  Object.keys(_diagData).forEach(k => delete _diagData[k]);
+  state.diagStatus = "idle";
+  renderTab();
+  await loadDiagnosticState();
+}
+
+// { division → { test → result } }
+const _diagData = {};
+let _liveLog = null; // { division, test, log } — most recent live log event
+
+function _updateLiveLogPanel() {
+  const el = document.getElementById("diag-live-log");
+  if (!el) return;
+  if (!_liveLog) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const divLabel = _liveLog.division === "__all__" ? "All Divisions" : _liveLog.division;
+  el.innerHTML = `
+    <div style="font-size:12px;font-weight:600;margin-bottom:4px;color:#2563eb">
+      ⟳ Running: ${divLabel} — ${_liveLog.test}
+    </div>
+    <pre style="font-size:11px;line-height:1.4;max-height:180px;overflow-y:auto;margin:0;white-space:pre-wrap;word-break:break-all">${_liveLog.log.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>`;
+}
+
+async function startDiagnose(allOnly = false) {
+  const btn = document.getElementById("btn-diagnose");
+  const btnAll = document.getElementById("btn-diagnose-all");
+  const statusEl = document.getElementById("diag-status");
+  const resultsEl = document.getElementById("diag-results");
+  if (btn) btn.disabled = true;
+  if (btnAll) btnAll.disabled = true;
+  statusEl.innerHTML = '<span class="badge badge-yellow">Running…</span>';
+  Object.keys(_diagData).forEach(k => delete _diagData[k]);
+  _liveLog = null;
+  resultsEl.innerHTML = '<div class="text-sm" style="color:#6c757d">Starting…</div>';
+
+  try { await api("POST", `/seasons/${state.currentYear}/diagnose`, { mode: state.diagMode, all_only: allOnly }); }
+  catch (e) {
+    statusEl.innerHTML = `<span class="badge badge-red">${e.message}</span>`;
+    if (btn) btn.disabled = false;
+    if (btnAll) btnAll.disabled = false;
+    return;
+  }
+
+  _connectDiagStream();
+}
+
+function _connectDiagStream() {
+  if (diagEventSource) diagEventSource.close();
+  diagEventSource = new EventSource(`/api/seasons/${state.currentYear}/diagnose/stream?mode=${state.diagMode}`);
+  diagEventSource.onmessage = (ev) => {
+    const data = JSON.parse(ev.data);
+    const statusEl = document.getElementById("diag-status");
+    const resultsEl = document.getElementById("diag-results");
+    const btn = document.getElementById("btn-diagnose");
+    if (data.__done__ || data.error) {
+      if (statusEl) statusEl.innerHTML = data.error
+        ? `<span class="badge badge-red">${data.error}</span>`
+        : '<span class="badge badge-green">Done</span>';
+      if (btn) btn.disabled = false;
+      const btnAllEl = document.getElementById("btn-diagnose-all");
+      if (btnAllEl) btnAllEl.disabled = false;
+      _liveLog = null;
+      _updateLiveLogPanel();
+      diagEventSource.close();
+      return;
+    }
+    if (!data.division || !data.test) return;
+    if (!_diagData[data.division]) _diagData[data.division] = {};
+    if (data.type === "started") {
+      _diagData[data.division][data.test] = { running: true };
+    } else if (data.type === "log") {
+      const existing = _diagData[data.division][data.test] || {};
+      _diagData[data.division][data.test] = { ...existing, running: true, log: data.log };
+      _liveLog = { division: data.division, test: data.test, log: data.log };
+      _updateLiveLogPanel();
+    } else {
+      // type === "result" or legacy (no type)
+      _diagData[data.division][data.test] = data;
+      if (_liveLog && _liveLog.division === data.division && _liveLog.test === data.test) {
+        _liveLog = null;
+        _updateLiveLogPanel();
+      }
+    }
+    if (resultsEl) renderDiagTable(resultsEl);
+  };
+  diagEventSource.onerror = () => {
+    const statusEl = document.getElementById("diag-status");
+    const btn = document.getElementById("btn-diagnose");
+    const btnAllEl = document.getElementById("btn-diagnose-all");
+    if (statusEl) statusEl.innerHTML = '<span class="badge badge-red">Connection lost</span>';
+    if (btn) btn.disabled = false;
+    if (btnAllEl) btnAllEl.disabled = false;
+    diagEventSource.close();
+  };
+}
+
+function renderDiagTable(el) {
+  const INCREMENTAL_STEPS = [
+    { key: "core",         label: "Core",         title: "home_opposition + ground + teams_on_a_day — basic fixture structure: everyone plays everyone, no double-booking" },
+    { key: "availability", label: "Availability", title: "invalid — blocks No Play / No Home / Off Request dates" },
+    { key: "must_home",    label: "Must Home",    title: "must_home — forces dates marked 'Home' in the data" },
+    { key: "must",         label: "Must",         title: "must — locks in partial/pre-set fixtures" },
+    { key: "distribution", label: "Distribution", title: "distribution — spreads H vs A matches across the two halves of the season" },
+    { key: "gap",          label: "Gap",          title: "gap — same two teams can't play within 3 consecutive weeks" },
+    { key: "consecutive",  label: "Consecutive",  title: "consecutive — limits back-to-back home or away runs (Max Consecutive)" },
+  ];
+  let tests, testLabels, testTitles;
+  if (state.diagMode === "incremental") {
+    tests = INCREMENTAL_STEPS.map(s => `add: ${s.key}`);
+    testLabels = {};
+    testTitles = {};
+    INCREMENTAL_STEPS.forEach(s => { testLabels[`add: ${s.key}`] = s.label; testTitles[`add: ${s.key}`] = s.title; });
+  } else {
+    tests = ["all constraints", ...CONSTRAINT_DEFS.map(c => `skip: ${c.id}`)];
+    testLabels = { "all constraints": "All" };
+    testTitles = { "all constraints": "All constraints applied" };
+    CONSTRAINT_DEFS.forEach(c => { testLabels[`skip: ${c.id}`] = c.label.split(' ')[0]; testTitles[`skip: ${c.id}`] = c.desc || c.label; });
+  }
+
+  const allKeys = Object.keys(_diagData);
+  if (!allKeys.length) return;
+  // Sort individual divisions alphabetically, pin __all__ row to bottom
+  const divisions = [
+    ...allKeys.filter(d => d !== "__all__").sort(),
+    ...allKeys.filter(d => d === "__all__"),
+  ];
+
+  const cols = tests.map(t => `<th style="padding:4px 6px;font-size:11px;font-weight:600;white-space:nowrap;text-align:center;min-width:52px;writing-mode:vertical-rl;transform:rotate(180deg);height:90px" title="${testTitles[t] || t}">${testLabels[t] || t}</th>`).join("");
+
+  const rows = divisions.map(div => {
+    const isAll = div === "__all__";
+    const divLabel = isAll ? "All Divisions" : div;
+    const rowStyle = isAll ? "background:#f0f4ff;font-weight:700;border-bottom:2px solid #c7d2fe" : "";
+    const cells = tests.map(t => {
+      const r = _diagData[div]?.[t];
+      if (!r) return `<td style="padding:4px 6px;text-align:center;color:#dee2e6;font-size:11px">…</td>`;
+      if (r.running && !r.feasible && r.log === undefined) {
+        // Started but no result yet — show spinner
+        return `<td style="padding:4px 6px;text-align:center;background:#eff6ff;color:#2563eb;font-size:13px" title="Running…">⟳</td>`;
+      }
+      if (r.running) {
+        // Has live log — show animated spinner, clickable
+        const divE = div.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+        const tE   = t.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+        return `<td style="padding:4px 6px;text-align:center;background:#eff6ff;color:#2563eb;font-size:13px;cursor:pointer" title="Running — click for live log" onclick="showDiagLog('${divE}','${tE}')">⟳</td>`;
+      }
+      const timedOut = r.log?.startsWith("⏱");
+      const bg = r.feasible ? "#d1fae5" : timedOut ? "#fff3cd" : "#fee2e2";
+      const color = r.feasible ? "#065f46" : timedOut ? "#856404" : "#991b1b";
+      const text = r.feasible ? "✓" : timedOut ? "⏱" : "✗";
+      const divE = div.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      const tE   = t.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      return `<td style="padding:4px 6px;text-align:center;background:${bg};color:${color};font-size:13px;font-weight:700;cursor:pointer" title="${r.time}s — click for log" onclick="showDiagLog('${divE}','${tE}')">${text}</td>`;
+    }).join("");
+    return `<tr style="${rowStyle}"><td style="padding:4px 8px;font-size:12px;white-space:nowrap;border-right:1px solid #dee2e6">${divLabel}</td>${cells}</tr>`;
+  }).join("");
+
+  el.innerHTML = `
+    <div style="overflow-x:auto">
+      <table style="border-collapse:collapse;font-size:12px">
+        <thead><tr style="background:#f8f9fa;vertical-align:bottom">
+          <th style="padding:4px 8px;text-align:left;font-weight:600;border-right:1px solid #dee2e6;vertical-align:middle">Division</th>
+          ${cols}
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:#6c757d">✓ feasible &nbsp;✗ infeasible &nbsp;⟳ running &nbsp;· Click any cell to see the solver log.</div>
+    <div id="diag-live-log" style="display:none;margin-top:12px;padding:10px 12px;background:#f0f4ff;border:1px solid #c7d2fe;border-radius:6px;font-family:monospace"></div>`;
+}
+
+function colorizeLog(text) {
+  return text.split("\n").map(line => {
+    const escaped = line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    if (/No solution found/i.test(line))
+      return `<span style="color:#991b1b;font-weight:700">${escaped}</span>`;
+    if (/FEASIBLE\s*—|Solution found/i.test(line))
+      return `<span style="color:#065f46;font-weight:700">${escaped}</span>`;
+    return escaped;
+  }).join("\n");
+}
+
+function showDiagLog(division, test) {
+  const r = _diagData[division]?.[test];
+  if (!r) return;
+  document.getElementById("diag-modal")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "diag-modal";
+  modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;display:flex;align-items:center;justify-content:center";
+  modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+
+  const isRunning = r.running && !r.feasible && r.log !== undefined;
+  const feasColor = isRunning ? "#2563eb" : r.feasible ? "#065f46" : "#991b1b";
+  const feasBg    = isRunning ? "#eff6ff" : r.feasible ? "#d1fae5" : "#fee2e2";
+  const feasText  = isRunning ? "⟳ RUNNING" : r.feasible ? "✓ FEASIBLE" : "✗ INFEASIBLE";
+
+  // Parse skip constraints from test name e.g. "skip: gap,distribution"
+  const skipMatch = test.match(/^skip:\s*(.+)$/);
+  const skipConstraints = skipMatch ? skipMatch[1].split(",").map(s => s.trim()) : [];
+
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);width:min(720px,95vw);max-height:85vh;display:flex;flex-direction:column">
+      <div style="padding:14px 16px;border-bottom:1px solid #e9ecef;display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-weight:700;font-size:14px">${division.replace(/</g,'&lt;')}</div>
+          <div style="font-size:12px;color:#6c757d;margin-top:2px">${test} &nbsp;·&nbsp; ${r.time}s</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;font-weight:700;padding:3px 10px;border-radius:4px;background:${feasBg};color:${feasColor}">${feasText}</span>
+          <button onclick="document.getElementById('diag-modal').remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#6c757d;line-height:1">×</button>
+        </div>
+      </div>
+      <pre id="diag-log-pre" style="padding:14px 16px;margin:0;font-size:12px;overflow:auto;flex:1;white-space:pre-wrap;font-family:monospace;background:#f8f9fa">${colorizeLog(r.log||'(no log)')}</pre>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+
+// ---------------------------------------------------------------------------
+// Results tab
+// ---------------------------------------------------------------------------
+function renderResultsTab() {
+  return `
+    <div class="card">
+      <div class="card-title">Results</div>
+      <div id="results-summary" class="text-sm" style="margin-bottom:12px">Loading…</div>
+      <div class="row">
+        <a href="/api/seasons/${state.currentYear}/results/download" class="btn btn-primary">
+          Download results.xlsx
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+async function loadResultsSummary() {
+  const el = document.getElementById("results-summary");
+  if (!el) return;
+  try {
+    const res = await api("GET", `/seasons/${state.currentYear}/results/summary`);
+    if (!res.available) {
+      el.textContent = "No results yet — run the solver first.";
+      return;
+    }
+    let html = `<strong>${res.total} fixtures</strong> across ${Object.keys(res.by_division).length} divisions:<br><br>`;
+    for (const [div, count] of Object.entries(res.by_division)) {
+      html += `<div>${div}: ${count}</div>`;
+    }
+    el.innerHTML = html;
+  } catch (e) {
+    el.textContent = "Could not load summary.";
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Utils
+// ---------------------------------------------------------------------------
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// ---------------------------------------------------------------------------
+// Init
+// ---------------------------------------------------------------------------
+async function init() {
+  await loadSeasons();
+  const saved = localStorage.getItem("selectedYear");
+  if (saved) {
+    const year = parseInt(saved);
+    if (state.seasons.find(s => s.year === year)) {
+      await selectSeason(year);
+      return;
+    }
+  }
+  renderMain();
+}
+
+init();

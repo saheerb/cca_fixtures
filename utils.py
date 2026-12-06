@@ -1,3 +1,4 @@
+import os
 import cProfile
 import json
 from datetime import datetime, timedelta
@@ -36,9 +37,10 @@ def get_text(a_window):
 
 def write_results(results, result_file, rows, num):
     matches = []
-    with open("2024/results.json", "w") as f:
+    result_dir = os.path.dirname(os.path.abspath(result_file))
+    with open(os.path.join(result_dir, "results.json"), "w") as f:
         json.dump(results, f, indent=4)
-    with open("2024/data.json", "w") as f:
+    with open(os.path.join(result_dir, "data.json"), "w") as f:
         json.dump(rows, f, indent=4)
     # Division ID	Match Date	Time	Home Team ID	Away Team ID	Ground ID	Ground Name
     for result in results:

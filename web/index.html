@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCA Scheduler</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>CCA Scheduler</h1>
+      </div>
+      <div class="sidebar-seasons" id="season-list"></div>
+      <button class="btn btn-primary" onclick="openNewSeasonModal()">+ New Season</button>
+    </aside>
+    <main class="content" id="main-content">
+      <div class="empty-state">Select or create a season to get started.</div>
+    </main>
+  </div>
+
+  <!-- New Season Modal -->
+  <div class="modal-overlay" id="new-season-modal" style="display:none">
+    <div class="modal">
+      <h2>New Season</h2>
+      <label>Year <input type="number" id="ns-year" value="2027" min="2020" max="2040"></label>
+      <label>Start Date <input type="date" id="ns-start" value="2027-04-26"></label>
+      <label>End Date <input type="date" id="ns-end" value="2027-08-30"></label>
+      <label>First Half Cutoff <input type="date" id="ns-cut1" value="2027-06-19"></label>
+      <label>Second Half Cutoff <input type="date" id="ns-cut2" value="2027-07-10"></label>
+      <label>Play Cricket URL <input type="text" id="ns-url" value="https://cambhuntpremierleague.play-cricket.com/"></label>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeNewSeasonModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="createSeason()">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-docx
+playwright
+beautifulsoup4
+requests
+google-genai
+pyyaml

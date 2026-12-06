@@ -1,0 +1,771 @@
+{
+  "Abington": {
+    "ground": "Gt Abington",
+    "constraints": [
+      {
+        "date": "2027/05/29",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/04/24",
+        "type": "Home"
+      }
+    ]
+  },
+  "Ashdon": {
+    "ground": "Waltons Park",
+    "constraints": []
+  },
+  "Ashwell": {
+    "ground": "Recreation Ground, Lucas Lane, Ashwell",
+    "constraints": []
+  },
+  "Aspenden Standon & Puckeridge": {
+    "ground": "The Green, Aspenden, Buntingford, SG9 9PB",
+    "constraints": []
+  },
+  "Audley Wendon": {
+    "ground": "Audley End House / Wendens Ambo",
+    "constraints": [
+      {
+        "date": "2027/04/24",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/08",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/15",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/22",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/29",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/07",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/14",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/21",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/28",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Bar Hill": {
+    "ground": "Bar Hill Village Green",
+    "constraints": [
+      {
+        "date": "2027/06/12",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/17",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Barley": {
+    "ground": "Smiths End Lane, Barley SG8 8LH",
+    "constraints": []
+  },
+  "Barrington": {
+    "ground": "Barrington Green, Barrington",
+    "constraints": []
+  },
+  "Bassingbourn": {
+    "ground": "Bassingbourn Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/06/05",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/06/12",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Birchanger": {
+    "ground": "Birchanger Sports & Social Club",
+    "constraints": []
+  },
+  "Bluntisham": {
+    "ground": "Bluntisham Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Bottisham and Lode": {
+    "ground": "Fassage Hall, Lode",
+    "constraints": []
+  },
+  "Buntingford": {
+    "ground": "The Pavilion, Norfolk Road Playing Field, Bowling Green Lane, Buntingford, SG9 9BT",
+    "constraints": []
+  },
+  "Burrough Green": {
+    "ground": "Cricket Pavilion, Burrough Green, CB8 9NF",
+    "constraints": []
+  },
+  "Burwell & Exning": {
+    "ground": "Mingay Park / Exning Estate",
+    "constraints": [
+      {
+        "date": "2027/05/29",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/08/28",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Cam Kerala": {
+    "ground": "1st & 2nd XI Trinity Hall / 3rd XI Hauxton / 4th XI Fordham",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Camb St Giles": {
+    "ground": "1st & 2nd XI at Fenners & Dry Drayton / 3rd & 4th XI at Caldecote",
+    "constraints": []
+  },
+  "Cambourne": {
+    "ground": "1st & 2nd XI Upper Cambourne / 3rd XI 4th XI Lower Cambourne / 5th XI Fowlmere & Lower Cambourne",
+    "constraints": [
+      {
+        "date": "2027/05/15",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Cambridge NCI": {
+    "ground": "Fitzwilliam College / Parkers Piece",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/03",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Cambridge Old Monks": {
+    "ground": "2nd XI Hauxton / 3rd XI Calford Green Haverhill",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Cambridge Tamil Sangam": {
+    "ground": "1st & 2nd XI Waterbeach Recreation Ground / 3rd XI Calford Green",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Camden": {
+    "ground": "1st XI Queens / 2nd XI Eversden",
+    "constraints": [
+      {
+        "date": "2027/08/28",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/04/24",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/08",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/15",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/22",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/29",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/06/05",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/06/12",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/21",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/08/28",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Chatteris": {
+    "ground": "Chatteris Cricket Ground, Wenny Road",
+    "constraints": [
+      {
+        "date": "2027/05/01",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Cherry Hinton": {
+    "ground": "Stow-cum-Quy Recreation Ground",
+    "constraints": []
+  },
+  "Chesterfords": {
+    "ground": "The Recreation Ground, Newmarket Rd, Gt Chesterford, CB10 1NS.",
+    "constraints": []
+  },
+  "Chippenham": {
+    "ground": "Chippenham Park",
+    "constraints": []
+  },
+  "City of Ely": {
+    "ground": "2nd XI Paradise Ground, 3rd XI Lt Downham",
+    "constraints": []
+  },
+  "Godmanchester": {
+    "ground": "The Parks, off Fox Grove, Godmanchester PE29 2BN",
+    "constraints": []
+  },
+  "Comberton": {
+    "ground": "Recreation Ground, Hines Lane, Comberton",
+    "constraints": []
+  },
+  "Coton": {
+    "ground": "Coton Recreation Ground",
+    "constraints": []
+  },
+  "Cottenham": {
+    "ground": "Recreation Ground, Lambs Lane, Cottenham, CB24 8TA",
+    "constraints": []
+  },
+  "Elmdon": {
+    "ground": "The Meadow, Elmdon",
+    "constraints": []
+  },
+  "Elsworth": {
+    "ground": "Elsworth sports club, the pavilion,Broad End CB23 4JD",
+    "constraints": []
+  },
+  "Fen Ditton": {
+    "ground": "Fen Ditton Recreation Ground, CB5 8SX",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Fordham": {
+    "ground": "Fordham Sports Ground, Carter Street, Fordham, CB7 5NG",
+    "constraints": []
+  },
+  "Foxton Granta CC": {
+    "ground": "Cokenach CC",
+    "constraints": [
+      {
+        "date": "2027/06/12",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Fulbourn": {
+    "ground": "The Recreation Ground, Home End, Fulbourn",
+    "constraints": []
+  },
+  "Girton": {
+    "ground": "Girton Recreation Ground,",
+    "constraints": []
+  },
+  "Godolphin": {
+    "ground": "Godolphin Stables",
+    "constraints": []
+  },
+  "Great Chishill": {
+    "ground": "Hall Lane Gt Chishill, SG8 8SH",
+    "constraints": [
+      {
+        "date": "2027/05/29",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Gt Shelford": {
+    "ground": "Gt Shelford Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/04/24",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/08",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/15",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/22",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/29",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/03",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/10",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Haddenham": {
+    "ground": "Haddenham Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/06/26",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Hardwick & Caldecote - AFFILIATED": {
+    "ground": "",
+    "constraints": []
+  },
+  "Harlton": {
+    "ground": "The Harlton Oval, Washpit Lane, Harlton, CB231EY",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Haslingfield": {
+    "ground": "Haslingfield Recreation Ground",
+    "constraints": []
+  },
+  "Helions Bumpstead": {
+    "ground": "Helions Bumpstead Recreation Ground",
+    "constraints": []
+  },
+  "Hemingford Park": {
+    "ground": "Memorial Field Manor Road, Hemingford Grey PE28 9BX",
+    "constraints": [
+      {
+        "date": "2027/08/14",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Histon": {
+    "ground": "Histon & Impington Recreation Ground",
+    "constraints": []
+  },
+  "Horseheath": {
+    "ground": "The Meadow, Howards Lane, Horseheath",
+    "constraints": []
+  },
+  "Ickleton": {
+    "ground": "Ickleton Jubilee Oval",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Isleham": {
+    "ground": "The Beeches,Mill St, Isleham,CB7 5RY",
+    "constraints": [
+      {
+        "date": "2027/05/05",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/03",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Kimbolton": {
+    "ground": "Pound Lane, Kimbolton",
+    "constraints": []
+  },
+  "Linton": {
+    "ground": "Linton Recreation Ground / Weston Colville Cricket Ground",
+    "constraints": []
+  },
+  "Little Downham": {
+    "ground": "Little Downham Recreation Ground",
+    "constraints": []
+  },
+  "Little Shelford": {
+    "ground": "The Wale, Whittlesford Road, Lt Shelford, CB22 5EW",
+    "constraints": []
+  },
+  "Longstanton (merged 2027)": {
+    "ground": "Over Road, Longstanton CB24 3DW",
+    "constraints": []
+  },
+  "Longstowe": {
+    "ground": "Park Lane, Longstowe",
+    "constraints": []
+  },
+  "Madingley": {
+    "ground": "1st XI Kings & Selwyn College sports ground /2nd XI Camb U Press",
+    "constraints": []
+  },
+  "March": {
+    "ground": "Burrowmoor Rd, March, PE15 9RS",
+    "constraints": []
+  },
+  "Milton": {
+    "ground": "1st & 2nd XI Sycamores Recreation Ground / 3rd XI North Lodge Park",
+    "constraints": []
+  },
+  "Needingworth": {
+    "ground": "Millfields, Needingworth",
+    "constraints": []
+  },
+  "Newmarket": {
+    "ground": "2nd XI Dullingham Sports Ground / 3rd XI Thurlow",
+    "constraints": [
+      {
+        "date": "2027/04/24",
+        "type": "Home"
+      },
+      {
+        "date": "2027/07/10",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Newport": {
+    "ground": "Frambury Lane, Newport",
+    "constraints": []
+  },
+  "Newton": {
+    "ground": "Newton Cricket Pitch",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/19",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Northstowe & Longstanton G'hoppers": {
+    "ground": "Longstanton / Fen Ditton",
+    "constraints": [
+      {
+        "date": "2027/05/29",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/19",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Over & Willingham": {
+    "ground": "1st XI Over Green / 2nd XI Willingham Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/07/17",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Ramsey": {
+    "ground": "Cricketfield Lane, Ramsey, PE26 1BG",
+    "constraints": []
+  },
+  "Remnants - AFFILIATED": {
+    "ground": "",
+    "constraints": []
+  },
+  "Rickling Ramblers CC": {
+    "ground": "Rickling Green, CB11 3YG",
+    "constraints": []
+  },
+  "Royston": {
+    "ground": "Therfield Recreation Ground",
+    "constraints": []
+  },
+  "Saffron Walden": {
+    "ground": "SWCHS, CB11 4UH",
+    "constraints": [
+      {
+        "date": "2027/08/28",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Sawston & Babraham": {
+    "ground": "Churchman Ground, High Street, Babraham",
+    "constraints": []
+  },
+  "St Ives & Warboys": {
+    "ground": "St Ivo Outdoor Centre / Warboys Sportsfield",
+    "constraints": []
+  },
+  "Stapleford": {
+    "ground": "Stapleford Recreation Ground",
+    "constraints": [
+      {
+        "date": "2027/06/26",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/24",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Steeple Morden": {
+    "ground": "Hay Street, Steeple Morden, SG8 0PD",
+    "constraints": []
+  },
+  "Sutton": {
+    "ground": "Station Road, Sutton, CB6 2RL",
+    "constraints": [
+      {
+        "date": "2027/05/01",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Telugu Association": {
+    "ground": "1st & 2nd XI at Reach / 3rd XI at Balsham (share CamValley)",
+    "constraints": []
+  },
+  "Thriplow": {
+    "ground": "1st & 2nd XI at Thriplow/ 3rd XI at Fowlmere Village Hall",
+    "constraints": [
+      {
+        "date": "2027/05/08",
+        "type": "Off Request"
+      },
+      {
+        "date": "2027/05/15",
+        "type": "Off Request"
+      }
+    ]
+  },
+  "Upwood": {
+    "ground": "Upwood Cricket Club",
+    "constraints": []
+  },
+  "Whittlesford": {
+    "ground": "The Lawn, Whittlesford",
+    "constraints": []
+  },
+  "Wilbrahams": {
+    "ground": "Great Wilbraham Recreation Ground",
+    "constraints": []
+  },
+  "Wilburton": {
+    "ground": "The Piece, Recreation Ground Wilburton",
+    "constraints": [
+      {
+        "date": "2027/06/19",
+        "type": "No Home"
+      },
+      {
+        "date": "2027/07/10",
+        "type": "No Home"
+      }
+    ]
+  },
+  "Wimblington": {
+    "ground": "Parkfield Sports Club",
+    "constraints": []
+  },
+  "Wisbech": {
+    "ground": "Harecroft Road Playing Field, Wisbech PE13 1RL",
+    "constraints": []
+  },
+  "Cambourne Knights CC": {
+    "ground": "Bassingbourn Recreation Ground",
+    "constraints": []
+  },
+  "Cam Valley CC": {
+    "ground": "Balsham CC (Share with TAC)",
+    "constraints": []
+  },
+  "Apex CC": {
+    "ground": "TBC",
+    "constraints": []
+  },
+  "Serandib CC": {
+    "ground": "Papworth Recreation Ground",
+    "constraints": []
+  },
+  "Little Paxton": {
+    "ground": "QE II Playing Field, Little Paxton, St Neots, PE19 6EY. (Astroturf)",
+    "constraints": [
+      {
+        "date": "2027/07/10",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Brampton": {
+    "ground": "Brampton Memorial Playing Fields, Thrapston Rd, Brampton, PE28 4TB",
+    "constraints": [
+      {
+        "date": "2027/04/24",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/05/01",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/05/08",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/05/15",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/05/22",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/05/29",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/05",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/12",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/19",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/06/26",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/07/03",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/07/10",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/07/17",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/07/24",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/07/31",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/08/07",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/08/14",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/08/21",
+        "type": "No Play"
+      },
+      {
+        "date": "2027/08/28",
+        "type": "No Play"
+      }
+    ]
+  },
+  "Buckden": {
+    "ground": "The Club House, Buckden Millennium Centre, Burberry Rd, Buckden, St Neots, PE19 5UY",
+    "constraints": []
+  },
+  "Waresley": {
+    "ground": "Manor Farm Road, Waresley",
+    "constraints": []
+  }
+}

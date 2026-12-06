@@ -1,0 +1,542 @@
+[
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/05/22"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/04/24"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/05/15"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/06/12"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/08/21"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/07/17"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/08/28"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/07/03"
+    ],
+    [
+        "Dullingham Sports Field",
+        "Newmarket CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/07/31"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/05/22"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/04/24"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/08/07"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/07/17"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/08/14"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/05/01"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/07/24"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/06/19"
+    ],
+    [
+        "Wisbech Town CC",
+        "Wisbech Town CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/08/28"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/05/01"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/07/10"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/06/19"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/05/15"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/05/08"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/07/24"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/08/21"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/07/31"
+    ],
+    [
+        "Foxton Recreation Ground",
+        "Foxton Granta CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/05/29"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/08/07"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/07/10"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/05/08"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/06/05"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/07/03"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/05/01"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/08/28"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/06/19"
+    ],
+    [
+        "Godmanchester",
+        "Godmanchester Town CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/05/22"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/08/14"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/05/22"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/07/10"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/05/15"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/06/19"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/05/29"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/06/12"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/07/17"
+    ],
+    [
+        "Eaton Socon",
+        "Eaton Socon CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/04/24"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/05/08"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/05/22"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/07/24"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/08/21"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/07/17"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/06/12"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/05/29"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/08/07"
+    ],
+    [
+        "Kimbolton",
+        "Kimbolton CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/07/03"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/08/21"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/05/08"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/07/31"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/07/03"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/06/26"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/07/10"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/08/07"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/06/05"
+    ],
+    [
+        "Fenners and Dry Drayton",
+        "Cambridge St. Giles CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/07/24"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/08/28"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/04/24"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/05/29"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/06/26"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/07/10"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/08/14"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/05/01"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/07/17"
+    ],
+    [
+        "Anglo American Playing Fields",
+        "Saffron Walden CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/08/21"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/07/24"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/07/31"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/05/08"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Burwell and Exning CC - 1st XI",
+        "2027/08/07"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/06/05"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/06/12"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/05/15"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/05/01"
+    ],
+    [
+        "Southill Park CG",
+        "Southill Park CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/06/26"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Saffron Walden CC - 1st XI",
+        "2027/05/15"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Newmarket CC - 1st XI",
+        "2027/08/14"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Eaton Socon CC - 1st XI",
+        "2027/06/05"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Southill Park CC - 1st XI",
+        "2027/06/19"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Godmanchester Town CC - 1st XI",
+        "2027/06/26"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Cambridge St. Giles CC - 1st XI",
+        "2027/04/24"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Wisbech Town CC - 1st XI",
+        "2027/05/29"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Kimbolton CC - 1st XI",
+        "2027/07/31"
+    ],
+    [
+        "Mingay Park",
+        "Burwell and Exning CC - 1st XI",
+        "Foxton Granta CC - 1st XI",
+        "2027/07/03"
+    ]
+]

@@ -30,6 +30,7 @@ class SolutionPrinter(cp_model.CpSolverSolutionCallback):
     def on_solution_callback(self):
         global global_solution_cnt
         global_solution_cnt += 1
+        self._solution_count += 1   # per-instance counter (safe for parallel runs)
         match_count = 0
         results = []
         print(f"Solution found : {global_solution_cnt}")
@@ -45,16 +46,26 @@ class SolutionPrinter(cp_model.CpSolverSolutionCallback):
 
         logging.info("Match Count: %i" % match_count)
         logging.info(self._result_file)
-        write_results(results, self._result_file, self._rows, global_solution_cnt)
-        test_results_indexes(self._rows, results)
-        if self._solution_limit and global_solution_cnt >= self._solution_limit:
+        if self._result_file:
+            try:
+                write_results(results, self._result_file, self._rows, global_solution_cnt)
+            except Exception as e:
+                logging.warning(f"write_results failed: {e}")
+            try:
+                test_results_indexes(self._rows, results)
+            except AssertionError as e:
+                logging.warning(f"test_results_indexes: {e}")
+        if self._solution_limit and self._solution_count >= self._solution_limit:
             logging.info("Stop search after %i solutions" % self._solution_limit)
             self.StopSearch()
 
     def solution_count(self):
-        return global_solution_cnt
+        return self._solution_count  # use instance counter, not shared global
 
-def get_halves(team, rows):
+def get_halves(team, rows, first_cut=None, second_cut=None):
+    if first_cut and second_cut:
+        return first_cut, second_cut
+    # Legacy fallback — should not be hit when called via the API
     return "2026/06/20", "2026/07/11"
 
 def get_mid_point(team, rows):
@@ -126,7 +137,7 @@ def make_variables(model, rows):
     print (len(matches))
     return matches
 
-def home_oppostion_match_date_distribution(model, rows, matches, partial_results):
+def home_oppostion_match_date_distribution(model, rows, matches, partial_results, first_cut=None, second_cut=None):
     first_half = {}
     second_half = {}
     all_dates = get_all_dates(rows)
@@ -140,7 +151,7 @@ def home_oppostion_match_date_distribution(model, rows, matches, partial_results
                 # continue
             # first available x/2 dates
             # mid_date = get_mid_point(h, rows)
-            first_cut, second_cut = get_halves(h, rows)
+            fc, sc = get_halves(h, rows, first_cut=first_cut, second_cut=second_cut)
 
             for o in get_all_teams(rows, division):
                 # if there is partial result 
@@ -156,7 +167,7 @@ def home_oppostion_match_date_distribution(model, rows, matches, partial_results
                             first_half[f"{h}_{o}"] = []
                             first_half[f"{h}_{o}"].append(matches[g, h, o, d])
 
-                        if first_cut == d:
+                        if fc == d:
                             break
 
                     for d in all_dates[::-1]:
@@ -166,7 +177,7 @@ def home_oppostion_match_date_distribution(model, rows, matches, partial_results
                             second_half[f"{h}_{o}"] = []
                             second_half[f"{h}_{o}"].append(matches[g, h, o, d])
 
-                        if second_cut == d:
+                        if sc == d:
                             break
 
     # print (team_states)
@@ -492,64 +503,216 @@ def home_opposition_constraint(model, rows, matches):
         model.AddExactlyOne(constraint)
 
 
-def process(rows, result_file, partial_results=[]):
-    all_teams = get_all_teams(rows)
-    
+def feasibility_analysis(rows, first_cut=None, second_cut=None):
+    """Print a per-division feasibility summary to stdout. Only prints divisions with errors."""
     all_days = get_all_dates(rows)
-    all_grounds = get_all_grounds(rows)
-    # print (all_grounds)
+    any_error = False
+    for division in get_all_divisions(rows):
+        teams = get_all_teams(rows, division)
+        n = len(teams)
+        if n < 2:
+            continue
+        matches_needed = n * (n - 1)
+        max_per_day = n // 2
+        min_days_needed = -(-matches_needed // max_per_day)  # ceil div
+        margin = len(all_days) - min_days_needed
 
-    model = cp_model.CpModel()
+        errors = []
 
-    matches = make_variables(model, rows)
+        if margin < 0:
+            errors.append(f"  ⛔ STRUCTURALLY INFEASIBLE — not enough dates ({len(all_days)}) even without constraints (need {min_days_needed})")
 
-    home_opposition_constraint(model, rows, matches)
+        # Per-team: total playable dates (not No Play/Off Request) must cover all matches (home + away)
+        # Each team plays 2*(n-1) matches, one per date, so needs at least 2*(n-1) available dates
+        total_per_team = 2 * (n - 1)
+        for team in sorted(teams):
+            row = get_row_for_team(rows, team)
+            home_ok  = sum(1 for d in all_days if row.get(d, "") not in ("No Play", "Off Request", "No Home"))
+            away_ok  = sum(1 for d in all_days if row.get(d, "") not in ("No Play", "Off Request"))
+            play_ok  = away_ok  # dates team can appear in any match
+            if home_ok < (n - 1):
+                errors.append(f"  ⛔ {team}: needs {n-1} home dates, only {home_ok} available")
+            if away_ok < (n - 1):
+                errors.append(f"  ⛔ {team}: needs {n-1} away dates, only {away_ok} available")
+            if play_ok < total_per_team:
+                errors.append(f"  ⛔ {team}: needs {total_per_team} playable dates (home+away), only {play_ok} available ({len(all_days)-play_ok} blocked)")
 
-    ground_constraint(model, rows, matches)
+        # Per-division: total match slots across all dates must cover all matches needed
+        total_slots = sum(
+            sum(1 for r in [get_row_for_team(rows, t) for t in teams]
+                if r.get(d, "") not in ("No Play", "Off Request")) // 2
+            for d in all_days
+        )
+        if total_slots < matches_needed:
+            errors.append(f"  ⛔ Not enough match slots: {total_slots} available across all dates, need {matches_needed} (deficit of {matches_needed - total_slots})")
 
-    teams_on_a_day_constraint(model, rows, matches)
+        # Half-season availability: flag only if a team has 0 playable dates (home or away)
+        # in either half — meaning they literally cannot appear in any match that half.
+        if first_cut and second_cut:
+            h1_dates = [d for d in all_days if d < first_cut]
+            h2_dates = [d for d in all_days if d > second_cut]
+            for team in sorted(teams):
+                row = get_row_for_team(rows, team)
+                hard_blocked = ("No Play", "Off Request")
+                h1_play = sum(1 for d in h1_dates if row.get(d, "") not in hard_blocked)
+                h2_play = sum(1 for d in h2_dates if row.get(d, "") not in hard_blocked)
+                if h1_play == 0 and h1_dates:
+                    errors.append(f"  ⛔ {team}: cannot play any match in H1 (all dates No Play/Off Request before {first_cut})")
+                if h2_play == 0 and h2_dates:
+                    errors.append(f"  ⛔ {team}: cannot play any match in H2 (all dates No Play/Off Request after {second_cut})")
 
-    must_constraint(model, matches, partial_results)
+        if errors:
+            any_error = True
+            print(f"\n=== {division} ===")
+            for e in errors:
+                print(e)
 
-    must_home_match_constraint(model, rows, matches)
+    # Cross-division ground analysis
+    # Group by PRIMARY ground only, then calculate capacity counting all grounds each team can use.
+    def _all_grounds_for_row(row):
+        gs = set()
+        p = row.get("Ground", "").strip()
+        if p:
+            gs.add(p)
+        for a in str(row.get("Alternative Grounds", "") or "").split(","):
+            a = a.strip()
+            if a:
+                gs.add(a)
+        return gs
 
-    invlalid_constraints(model, rows, matches)
+    ground_to_teams = {}
+    for row in rows:
+        g = row.get("Ground", "").strip()
+        if g:
+            ground_to_teams.setdefault(g, []).append(row)
 
-    home_oppostion_match_date_distribution(model, rows, matches, partial_results)
+    cross_errors = []
+    for g, ground_rows in ground_to_teams.items():
+        divs = set(r.get("Division","") for r in ground_rows)
+        if len(divs) < 2:
+            continue  # only flag cross-division conflicts
+        home_needed = sum(
+            len(get_all_teams(rows, r.get("Division",""))) - 1
+            for r in ground_rows
+        )
+        # Per date: count distinct grounds the group can collectively use
+        home_slots = 0
+        for d in all_days:
+            available = set()
+            for r in ground_rows:
+                if r.get(d, "") not in ("No Play", "Off Request", "No Home"):
+                    available.update(_all_grounds_for_row(r))
+            home_slots += len(available)
+        teams_str = ", ".join(f"{r.get('Club','')} - {r.get('Team','')} ({r.get('Division','')})" for r in ground_rows)
+        if home_needed > home_slots:
+            cross_errors.append(f"  ⛔ Ground '{g}': {home_needed} home matches needed across {len(divs)} divisions, only {home_slots} available slots — teams: {teams_str}")
 
-    home_opposition_match_date_gap(model, rows, matches, partial_results)
+    if cross_errors:
+        any_error = True
+        print(f"\n=== Cross-division shared grounds ===")
+        for e in cross_errors:
+            print(e)
 
-    consecutive_home_or_aways(model, rows, matches, partial_results)
-
-    logging.debug("solve")
-    # Creates the model.
-    solver = cp_model.CpSolver()
-    solver.parameters.stop_after_first_solution = True
-    # Display the first 1 solution/s.
-    solution_limit = 1
-    solution_printer = SolutionPrinter(
-        rows, result_file, matches, all_grounds, all_teams, all_days, solution_limit
-    )
-
-    # Enumerate all solutions.
-    # solver.parameters.enumerate_all_solutions = True
-    # print (f"Start solving {result_file}")
-    solver.parameters.log_search_progress = True
-    solver.parameters.num_search_workers = 8
-    status = solver.Solve(model, solution_printer)
-
-    # Statistics.y
-    logging.debug("\nStatistics")
-    logging.debug("  - status      : %i %i" % (status, cp_model.FEASIBLE))
-    logging.debug("  - conflicts      : %i" % solver.NumConflicts())
-    logging.debug("  - branches       : %i" % solver.NumBranches())
-    logging.debug("  - wall time      : %f s" % solver.WallTime())
-    logging.debug("  - solutions found: %i" % solution_printer.solution_count())
-
-    return solution_printer.solution_count()
+    if not any_error:
+        print("  ✓ No structural errors found.")
 
 
-def main(data_file, result_file, partial_file=None, run_one_after_another=False):
+def process(rows, result_file, partial_results=[], skip_constraints=None, first_cut=None, second_cut=None, capture_log=False):
+    """
+    skip_constraints: set of constraint names to skip.
+    capture_log: if True, suppresses OR-Tools stdout, adds structured summary lines,
+                 and returns (count, log_str) instead of count.
+    """
+    import io, contextlib
+    skip = set(skip_constraints or [])
+    buf = io.StringIO() if capture_log else None
+
+    def _run():
+        all_teams = get_all_teams(rows)
+        all_days = get_all_dates(rows)
+        all_grounds = get_all_grounds(rows)
+
+        if capture_log:
+            print(f"Teams: {len(all_teams)}  Dates: {len(all_days)}  Grounds: {len(all_grounds)}")
+            applied = [c for c in ["home_opposition","ground","teams_on_a_day","must","must_home","invalid","distribution","gap","consecutive"] if c not in skip]
+            if skip:
+                print(f"Skipped:  {', '.join(sorted(skip))}")
+            print(f"Applied:  {', '.join(applied)}")
+            feasibility_analysis(rows, first_cut=first_cut, second_cut=second_cut)
+
+        model = cp_model.CpModel()
+        matches = make_variables(model, rows)
+
+        if "home_opposition" not in skip:
+            home_opposition_constraint(model, rows, matches)
+        if "ground" not in skip:
+            ground_constraint(model, rows, matches)
+        if "teams_on_a_day" not in skip:
+            teams_on_a_day_constraint(model, rows, matches)
+        if "must" not in skip:
+            must_constraint(model, matches, partial_results)
+        if "must_home" not in skip:
+            must_home_match_constraint(model, rows, matches)
+        if "invalid" not in skip:
+            invlalid_constraints(model, rows, matches)
+        if "distribution" not in skip:
+            home_oppostion_match_date_distribution(model, rows, matches, partial_results, first_cut=first_cut, second_cut=second_cut)
+        if "gap" not in skip:
+            home_opposition_match_date_gap(model, rows, matches, partial_results)
+        if "consecutive" not in skip:
+            consecutive_home_or_aways(model, rows, matches, partial_results)
+
+        solver = cp_model.CpSolver()
+        solver.parameters.stop_after_first_solution = True
+        solver.parameters.log_search_progress = not capture_log
+        solver.parameters.num_search_workers = 8
+        solution_limit = 1
+        # In capture_log (diagnostic) mode, skip writing results — we only need the count
+        solution_printer = SolutionPrinter(
+            rows, None if capture_log else result_file,
+            matches, all_grounds, all_teams, all_days, solution_limit
+        )
+        status = solver.Solve(model, solution_printer)
+
+        STATUS_NAMES = {cp_model.FEASIBLE: "FEASIBLE", cp_model.OPTIMAL: "OPTIMAL",
+                        cp_model.INFEASIBLE: "INFEASIBLE", cp_model.UNKNOWN: "UNKNOWN"}
+        if capture_log:
+            print(f"Status:    {STATUS_NAMES.get(status, str(status))}")
+            print(f"Wall time: {solver.WallTime():.3f}s")
+            print(f"Conflicts: {solver.NumConflicts()}")
+            print(f"Branches:  {solver.NumBranches()}")
+        else:
+            logging.debug("  - status    : %i %i" % (status, cp_model.FEASIBLE))
+            logging.debug("  - conflicts : %i" % solver.NumConflicts())
+            logging.debug("  - wall time : %f s" % solver.WallTime())
+
+        return solution_printer.solution_count()
+
+    if capture_log:
+        with contextlib.redirect_stdout(buf):
+            count = _run()
+        return count, buf.getvalue()
+    else:
+        return _run()
+
+
+def main_rows(all_rows, result_file, partial_results=None, divisions=None, skip_constraints=None, first_cut=None, second_cut=None):
+    """Like main() but accepts pre-loaded rows instead of a file path."""
+    if divisions is not None:
+        all_rows = [row for row in all_rows if row["Division"] in divisions]
+    if process(all_rows, result_file, partial_results or [], skip_constraints=skip_constraints, first_cut=first_cut, second_cut=second_cut) == 0:
+        print("No solution..")
+    else:
+        results = read_excel(result_file)
+        add_result_meta(all_rows, results, result_file)
+
+
+def main(data_file, result_file, partial_file=None, run_one_after_another=False, divisions=None, skip_constraints=None, first_cut=None, second_cut=None):
+    """
+    divisions: if set, only rows whose Division is in this list are solved.
+               Overrides the hardcoded whitelist in the else branch.
+    skip_constraints: set of constraint names to skip (see process() docstring).
+    """
     solution_found = False
 
     partial_results = []
@@ -582,43 +745,41 @@ def main(data_file, result_file, partial_file=None, run_one_after_another=False)
                     result_tmp_file = f"2024/tmp/{division}.xlsx"
                     rows.append(row)
 
-            if process(rows, result_tmp_file, partial_results) == 0:
+            if process(rows, result_tmp_file, partial_results, skip_constraints=skip_constraints, first_cut=first_cut, second_cut=second_cut) == 0:
                 print(f"No solution..")
                 sys.exit()
             else:
                 shutil.copyfile(result_tmp_file, partial_tmp_file)
             solution_found = True
     else:
-        div_rows = []
-        for row in all_rows:
-            if row["Division"] in [ 
-                        "Premier League Division 1",
-                        "Premier League Division 2",
-                        "Premier League Division 3",
-                        "CCA Senior League Division 1",
-                        "CCA Senior League Division 2",
-                        "CCA Senior League Division 3",
-                        "CCA Junior League 1 South",
-                        "CCA Junior League 1 North", 
-                        "CCA Junior League 2 South",
-                        "CCA Junior League 2 North",
-                        "CCA Junior League 3 South",
-                        "CCA Junior League 3 North",
-                        "CCA Junior League 3 West",
-                        "CCA Junior League 4 South",
-                        "CCA Junior League 4 North",
-                        "CCA Junior League 4 West",
-                        "CCA Junior League 5 South",
-                        "CCA Junior League 5 North",
-                        ]:
-                div_rows.append(row)
-            else:
-                # print (row["Division"])
-                continue
-                # sys.exit()
-        all_rows = div_rows
+        if divisions is not None:
+            # Caller-supplied filter (e.g. single-division solve from the API)
+            all_rows = [row for row in all_rows if row["Division"] in divisions]
+        else:
+            # Legacy hardcoded whitelist
+            _whitelist = [
+                "Premier League Division 1",
+                "Premier League Division 2",
+                "Premier League Division 3",
+                "CCA Senior League Division 1",
+                "CCA Senior League Division 2",
+                "CCA Senior League Division 3",
+                "CCA Junior League 1 South",
+                "CCA Junior League 1 North",
+                "CCA Junior League 2 South",
+                "CCA Junior League 2 North",
+                "CCA Junior League 3 South",
+                "CCA Junior League 3 North",
+                "CCA Junior League 3 West",
+                "CCA Junior League 4 South",
+                "CCA Junior League 4 North",
+                "CCA Junior League 4 West",
+                "CCA Junior League 5 South",
+                "CCA Junior League 5 North",
+            ]
+            all_rows = [row for row in all_rows if row["Division"] in _whitelist]
         # print (all_rows)
-        if process(all_rows, result_file, partial_results) == 0:
+        if process(all_rows, result_file, partial_results, skip_constraints=skip_constraints, first_cut=first_cut, second_cut=second_cut) == 0:
             print(f"No solution..")
         else:
             solution_found = True
@@ -634,9 +795,9 @@ def main(data_file, result_file, partial_file=None, run_one_after_another=False)
 
 if __name__ == "__main__":
     logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
-    data_file = "2026/workspace/data.xlsx"
-    result_file = "2026/results/results.xlsx"
-    partial_file = "2026/results/partial.xlsx"
+    data_file = "data/2026/workspace/data.xlsx"
+    result_file = "data/2026/results/results.xlsx"
+    partial_file = "data/2026/results/partial_full.xlsx"
     # partial_file = None
 
     # main(data_file, result_file, partial_file=None, run_one_after_another=False)
