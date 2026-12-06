@@ -1151,17 +1151,19 @@ async def stop_solve(year: int, division: str = ""):
 # Diagnose
 # ---------------------------------------------------------------------------
 
-# Incremental mode steps: each entry is (label, set_of_constraints_to_apply)
-# "core" groups home_opposition + ground + teams_on_a_day together
-INCREMENTAL_STEPS = [
-    ("core",         {"home_opposition", "ground", "teams_on_a_day"}),
-    ("availability", {"invalid"}),
-    ("must_home",    {"must_home"}),
-    ("must",         {"must"}),
-    ("distribution", {"distribution"}),
-    ("gap",          {"gap"}),
-    ("consecutive",  {"consecutive"}),
+# Groups used consistently across both skip and incremental modes
+# Each entry: (label, set_of_constraints_in_group)
+CONSTRAINT_GROUPS = [
+    ("Core",         {"home_opposition", "ground", "teams_on_a_day"}),
+    ("Availability", {"invalid", "must_home"}),
+    ("Must",         {"must"}),
+    ("Distribution", {"distribution"}),
+    ("Gap",          {"gap"}),
+    ("Consecutive",  {"consecutive"}),
 ]
+
+# Incremental: each step adds one group's constraints cumulatively
+INCREMENTAL_STEPS = [(label, constraints) for label, constraints in CONSTRAINT_GROUPS]
 
 
 @app.get("/api/seasons/{year}/diagnose")
@@ -1218,7 +1220,7 @@ async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False)
             applied |= constraints
             tests.append((f"add: {label}", all_c - applied))
     else:
-        tests = [("all constraints", set())] + [(f"skip: {c}", {c}) for c in CONSTRAINT_NAMES]
+        tests = [("all constraints", set())] + [(f"skip: {label}", constraints) for label, constraints in CONSTRAINT_GROUPS]
 
     # Each test runs as an isolated subprocess — no shared OR-Tools state, safe to parallelise
     sem = asyncio.Semaphore(6)

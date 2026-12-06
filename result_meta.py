@@ -5,18 +5,17 @@ from utils import *
 def add_result_meta(rows, results, result_file):
     def _get_short_name(division):
         m = re.search("[0-9]", division)
-        if m != None:
-            nb = m.group(0)
-        m = re.search("Junior|Senior|Premier", division)
-        if m != None:
-            div = m.group(0)
+        nb = m.group(0) if m else ""
+        m = re.search("Junior|Senior|Premier|Onyx", division)
+        div = m.group(0) if m else division.split()[0]
         m = re.search("South|North|West", division)
-        if m != None:
-            zone = m.group(0)
-        try:
+        zone = m.group(0) if m else ""
+        if zone:
             return f"{div}-{nb}-{zone}"
-        except:
+        elif nb:
             return f"{div}-{nb}"
+        else:
+            return div
 
     def _get_all_matches(team_name, results, type="Home"):
         def conv_date(str):

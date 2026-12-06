@@ -20,6 +20,8 @@ const state = {
   sortDir: 1,          // 1 = asc, -1 = desc
   diagStatus: "idle",  // idle | running | done | interrupted
   diagMode: "skip",    // skip | incremental
+  solveLog: "",        // preserved across tab re-renders
+  solveStatus: "",     // preserved across tab re-renders
 };
 
 // ---------------------------------------------------------------------------
@@ -71,6 +73,8 @@ async function selectSeason(year) {
   state.importResult = null;
   state.divisionFilter = "";
   state.searchFilter = "";
+  state.solveLog = "";
+  state.solveStatus = "";
   renderSidebar();
   await loadTeams();
   await loadGrounds();
@@ -937,28 +941,50 @@ async function runValidation() {
 // ---------------------------------------------------------------------------
 // Solve tab
 // ---------------------------------------------------------------------------
+// Individual constraint definitions (used for solver skip checkboxes)
 const CONSTRAINT_DEFS = [
-  { id: "distribution", label: "Half-season distribution",   desc: "Spread H/A matches across two halves" },
-  { id: "gap",          label: "3-week gap",                 desc: "Same pairing can't play within 3 consecutive weeks" },
-  { id: "consecutive",  label: "Max consecutive H/A",        desc: "Limit consecutive home or away runs" },
-  { id: "invalid",      label: "Availability",               desc: "Block dates marked No Play / No Home / Off Request in constraint grid" },
-  { id: "must_home",    label: "Must Home dates",            desc: "Force Home dates from constraint grid" },
-  { id: "ground",       label: "Ground clash",               desc: "At most one match per ground per date" },
-  { id: "teams_on_a_day", label: "One match per day",        desc: "Team plays at most one match per date" },
-  { id: "must",         label: "Locked fixtures (partial)",  desc: "Lock in fixtures from partial results file" },
-  { id: "home_opposition", label: "Home/away balance",       desc: "Every pairing plays once home and once away" },
+  { id: "home_opposition", label: "Home/Away",    group: "Core",         desc: "Every pairing plays once home and once away" },
+  { id: "ground",          label: "Ground",       group: "Core",         desc: "At most one match per ground per date" },
+  { id: "teams_on_a_day",  label: "One Per Day",  group: "Core",         desc: "Team plays at most one match per date" },
+  { id: "invalid",         label: "Availability", group: "Availability", desc: "Block dates marked No Play / No Home / Off Request" },
+  { id: "must_home",       label: "Must Home",    group: "Availability", desc: "Force dates marked Home in the constraint grid" },
+  { id: "must",            label: "Must",         group: "Must",         desc: "Lock in fixtures from partial results file" },
+  { id: "distribution",    label: "Distribution", group: null,           desc: "Spread H/A matches across two halves of the season" },
+  { id: "gap",             label: "Gap",          group: null,           desc: "Same pairing can't play within 3 consecutive weeks" },
+  { id: "consecutive",     label: "Consecutive",  group: null,           desc: "Limit consecutive home or away runs (Max Consecutive column)" },
+];
+
+// Groups used in diagnostic table columns (matches API CONSTRAINT_GROUPS)
+const CONSTRAINT_GROUPS = [
+  { key: "Core",         title: "home_opposition + ground + teams_on_a_day — basic fixture structure: everyone plays everyone, no double-booking" },
+  { key: "Availability", title: "invalid + must_home — blocks No Play / No Home / Off Request dates and forces Home dates" },
+  { key: "Must",         title: "must — locks in partial/pre-set fixtures" },
+  { key: "Distribution", title: "distribution — spreads H vs A matches across the two halves of the season" },
+  { key: "Gap",          title: "gap — same two teams can't play within 3 consecutive weeks" },
+  { key: "Consecutive",  title: "consecutive — limits back-to-back home or away runs (Max Consecutive)" },
 ];
 
 function renderSolveTab() {
   const divs = getDivisions();
-  const checkboxes = CONSTRAINT_DEFS.map(c => `
-    <label style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;cursor:pointer;border-bottom:1px solid #f8f9fa">
+  // Render checkboxes grouped — group header shown when group changes
+  let lastGroup = null;
+  const checkboxes = CONSTRAINT_DEFS.map(c => {
+    let header = "";
+    if (c.group && c.group !== lastGroup) {
+      lastGroup = c.group;
+      const grpInfo = CONSTRAINT_GROUPS.find(g => g.key === c.group);
+      header = `<div style="font-size:11px;font-weight:700;color:#6c757d;text-transform:uppercase;letter-spacing:.05em;padding:8px 0 2px;margin-top:4px" title="${grpInfo?.title || ''}">${c.group}</div>`;
+    } else if (!c.group && lastGroup) {
+      lastGroup = null;
+    }
+    return `${header}<label style="display:flex;align-items:flex-start;gap:8px;padding:4px 0 4px 12px;cursor:pointer;border-bottom:1px solid #f8f9fa">
       <input type="checkbox" id="skip_${c.id}" style="margin-top:2px">
       <span>
         <span style="font-weight:500;font-size:13px">${c.label}</span>
         <span style="color:#6c757d;font-size:12px;margin-left:6px">${c.desc}</span>
       </span>
-    </label>`).join("");
+    </label>`;
+  }).join("");
   return `
     <div class="card">
       <div class="card-title">Run Solver</div>
@@ -973,7 +999,7 @@ function renderSolveTab() {
         </select>
         <button class="btn btn-primary" id="btn-solve" onclick="startSolve()">Start Solver</button>
         <button class="btn btn-secondary" id="btn-stop-solve" onclick="stopSolve()" style="display:none">Stop</button>
-        <span id="solve-status"></span>
+        <span id="solve-status">${state.solveStatus || ""}</span>
       </div>
       <details style="margin-bottom:16px">
         <summary style="cursor:pointer;font-size:13px;font-weight:600;color:#495057;padding:6px 0">
@@ -981,7 +1007,7 @@ function renderSolveTab() {
         </summary>
         <div style="padding:8px 0 4px">${checkboxes}</div>
       </details>
-      <div class="log-box" id="log-box"></div>
+      <div class="log-box" id="log-box">${state.solveLog ? state.solveLog.replace(/&/g,"&amp;").replace(/</g,"&lt;") : ""}</div>
     </div>
 
     <div class="card" style="margin-top:16px">
@@ -1035,8 +1061,10 @@ async function startSolve() {
     return;
   }
 
+  state.solveLog = "";
+  state.solveStatus = '<span class="badge badge-yellow">Running…</span>';
   const logBox = document.getElementById("log-box");
-  logBox.textContent = "";
+  if (logBox) logBox.textContent = "";
 
   const streamUrl = division
     ? `/api/seasons/${state.currentYear}/solve/stream?division=${encodeURIComponent(division)}`
@@ -1047,23 +1075,28 @@ async function startSolve() {
   solveEventSource.onmessage = (e) => {
     const line = e.data;
     if (line.startsWith("__DONE__")) {
-      const stopped = line.includes("exit=-");  // negative exit = killed
+      const stopped = line.includes("exit=-");
       const success = line.includes("exit=0");
-      statusEl.innerHTML = stopped
+      state.solveStatus = stopped
         ? '<span class="badge badge-yellow">Stopped</span>'
         : success
           ? '<span class="badge badge-green">Done</span>'
           : '<span class="badge badge-red">Failed</span>';
+      const el = document.getElementById("solve-status");
+      if (el) el.innerHTML = state.solveStatus;
       _solveFinished();
       solveEventSource.close();
       if (success) loadSeasons();
     } else {
-      logBox.textContent += line + "\n";
-      logBox.scrollTop = logBox.scrollHeight;
+      state.solveLog += line + "\n";
+      const lb = document.getElementById("log-box");
+      if (lb) { lb.textContent = state.solveLog; lb.scrollTop = lb.scrollHeight; }
     }
   };
   solveEventSource.onerror = () => {
-    statusEl.innerHTML = '<span class="badge badge-red">Connection lost</span>';
+    state.solveStatus = '<span class="badge badge-red">Connection lost</span>';
+    const el = document.getElementById("solve-status");
+    if (el) el.innerHTML = state.solveStatus;
     _solveFinished();
   };
 }
@@ -1088,7 +1121,15 @@ async function setDiagMode(mode) {
   state.diagMode = mode;
   Object.keys(_diagData).forEach(k => delete _diagData[k]);
   state.diagStatus = "idle";
-  renderTab();
+  // Update button styles in-place — don't re-render the whole tab (would clear solve log)
+  const skipBtn = document.getElementById("btn-mode-skip");
+  const incBtn  = document.getElementById("btn-mode-inc");
+  if (skipBtn) { skipBtn.style.background = mode === "skip" ? "#2563eb" : "#fff"; skipBtn.style.color = mode === "skip" ? "#fff" : "#495057"; }
+  if (incBtn)  { incBtn.style.background  = mode === "incremental" ? "#2563eb" : "#fff"; incBtn.style.color = mode === "incremental" ? "#fff" : "#495057"; }
+  const diagResults = document.getElementById("diag-results");
+  if (diagResults) diagResults.innerHTML = "";
+  const diagStatus = document.getElementById("diag-status");
+  if (diagStatus) diagStatus.innerHTML = "";
   await loadDiagnosticState();
 }
 
@@ -1183,27 +1224,18 @@ function _connectDiagStream() {
 }
 
 function renderDiagTable(el) {
-  const INCREMENTAL_STEPS = [
-    { key: "core",         label: "Core",         title: "home_opposition + ground + teams_on_a_day — basic fixture structure: everyone plays everyone, no double-booking" },
-    { key: "availability", label: "Availability", title: "invalid — blocks No Play / No Home / Off Request dates" },
-    { key: "must_home",    label: "Must Home",    title: "must_home — forces dates marked 'Home' in the data" },
-    { key: "must",         label: "Must",         title: "must — locks in partial/pre-set fixtures" },
-    { key: "distribution", label: "Distribution", title: "distribution — spreads H vs A matches across the two halves of the season" },
-    { key: "gap",          label: "Gap",          title: "gap — same two teams can't play within 3 consecutive weeks" },
-    { key: "consecutive",  label: "Consecutive",  title: "consecutive — limits back-to-back home or away runs (Max Consecutive)" },
-  ];
-  let tests, testLabels, testTitles;
-  if (state.diagMode === "incremental") {
-    tests = INCREMENTAL_STEPS.map(s => `add: ${s.key}`);
-    testLabels = {};
-    testTitles = {};
-    INCREMENTAL_STEPS.forEach(s => { testLabels[`add: ${s.key}`] = s.label; testTitles[`add: ${s.key}`] = s.title; });
-  } else {
-    tests = ["all constraints", ...CONSTRAINT_DEFS.map(c => `skip: ${c.id}`)];
-    testLabels = { "all constraints": "All" };
-    testTitles = { "all constraints": "All constraints applied" };
-    CONSTRAINT_DEFS.forEach(c => { testLabels[`skip: ${c.id}`] = c.label.split(' ')[0]; testTitles[`skip: ${c.id}`] = c.desc || c.label; });
-  }
+  // Both modes use CONSTRAINT_GROUPS — same labels, same grouping
+  const testLabels = { "all constraints": "None" };
+  const testTitles = { "all constraints": "Skip nothing — all constraints applied (baseline)" };
+  CONSTRAINT_GROUPS.forEach(g => {
+    testLabels[`add: ${g.key}`]  = g.key;
+    testLabels[`skip: ${g.key}`] = g.key;
+    testTitles[`add: ${g.key}`]  = g.title;
+    testTitles[`skip: ${g.key}`] = g.title;
+  });
+  const tests = state.diagMode === "incremental"
+    ? CONSTRAINT_GROUPS.map(g => `add: ${g.key}`)
+    : ["all constraints", ...CONSTRAINT_GROUPS.map(g => `skip: ${g.key}`)];
 
   const allKeys = Object.keys(_diagData);
   if (!allKeys.length) return;
