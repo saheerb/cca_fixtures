@@ -8,6 +8,7 @@ from result_meta import add_result_meta
 import logging
 import os
 import time
+from collections import defaultdict
 
 global_solution_cnt = 0
 
@@ -124,175 +125,129 @@ def must_constraint(model, matches, partial_results):
         model.AddExactlyOne(matches[g, h, o, d])
 
 
+def _build_lookup_caches(rows):
+    """Pre-build O(N) lookup structures once to avoid repeated linear scans inside constraint loops."""
+    all_dates = get_all_dates(rows)
+    all_divisions = get_all_divisions(rows)
+    row_lookup = {team_name(r): r for r in rows}
+    team_grounds_cache = {}
+    for r in rows:
+        t = team_name(r)
+        alt = str(r.get("Alternative Grounds", "") or "")
+        team_grounds_cache[t] = ([r["Ground"]] + [g.strip() for g in alt.split(",") if g.strip()]) if alt else [r["Ground"]]
+    div_teams = {div: get_all_teams(rows, div) for div in all_divisions}
+    return all_dates, all_divisions, row_lookup, team_grounds_cache, div_teams
+
+
 def make_variables(model, rows):
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
     matches = {}
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            for o in get_all_teams(rows, division):
-                for g in get_grounds(rows, h):
-                    for d in get_all_dates(rows):
-                        matches[g, h, o, d] = model.NewBoolVar(
-                            f"match_g{g}_h{h}_o{o}d_{d}"
-                        )
-    print (len(matches))
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        matches[g, h, o, d] = model.NewBoolVar(f"match_g{g}_h{h}_o{o}d_{d}")
+    print(len(matches))
     return matches
 
 def home_oppostion_match_date_distribution(model, rows, matches, partial_results, first_cut=None, second_cut=None):
-    first_half = {}
-    second_half = {}
-    all_dates = get_all_dates(rows)
-    teams_in_result = get_all_teams_in_result(partial_results)
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            # find the midpoint
-            # if there is partial result 
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    teams_in_result = set(get_all_teams_in_result(partial_results))
+    first_half = defaultdict(list)
+    second_half = defaultdict(list)
+
+    for division in all_divisions:
+        for h in div_teams[division]:
             if h in teams_in_result:
                 continue
-                # continue
-            # first available x/2 dates
-            # mid_date = get_mid_point(h, rows)
             fc, sc = get_halves(h, rows, first_cut=first_cut, second_cut=second_cut)
-
-            for o in get_all_teams(rows, division):
-                # if there is partial result 
+            for o in div_teams[division]:
                 if o in teams_in_result:
                     continue
                 if h == o:
                     continue
-                for g in get_grounds(rows, h):
+                for g in team_grounds_cache[h]:
                     for d in all_dates:
-                        try:
-                            first_half[f"{h}_{o}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            first_half[f"{h}_{o}"] = []
-                            first_half[f"{h}_{o}"].append(matches[g, h, o, d])
-
+                        first_half[f"{h}_{o}"].append(matches[g, h, o, d])
                         if fc == d:
                             break
-
                     for d in all_dates[::-1]:
-                        try:
-                            second_half[f"{h}_{o}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            second_half[f"{h}_{o}"] = []
-                            second_half[f"{h}_{o}"].append(matches[g, h, o, d])
-
+                        second_half[f"{h}_{o}"].append(matches[g, h, o, d])
                         if sc == d:
                             break
 
-    # print (team_states)
-    # for team_state in team_states.values():
-    #     # print (team_state)
-    #     model.AddAtMostOne(team_state)
-    
-
     for k in first_half.keys():
-        h,o=k.split("_")
+        h, o = k.split("_")
         merged = first_half[f"{h}_{o}"] + first_half[f"{o}_{h}"]
         model.AddAtMostOne(merged)
     for k in second_half.keys():
-        h,o=k.split("_")
+        h, o = k.split("_")
         merged = second_half[f"{h}_{o}"] + second_half[f"{o}_{h}"]
         model.AddAtMostOne(merged)
-        # time.sleep(1)
 
 
 def home_opposition_match_date_gap(model, rows, matches, partial_results):
-    # setting this too high wont really work 
     consecutives = 3
-    team_states = {}
-    all_dates = get_all_dates(rows)
-    teams_in_result = get_all_teams_in_result(partial_results)
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            for o in get_all_teams(rows, division):
-                for g in get_grounds(rows, h):
-                    for d in all_dates:
-                        try:
-                            team_states[f"{h}_{o}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            team_states[f"{h}_{o}_{d}"] = []
-                            team_states[f"{h}_{o}_{d}"].append(matches[g, h, o, d])
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    teams_in_result = set(get_all_teams_in_result(partial_results))
+    team_states = defaultdict(list)
 
-        for home_team in get_all_teams(rows, division):
-            # if there is partial result 
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        team_states[f"{h}_{o}_{d}"].append(matches[g, h, o, d])
+
+        for home_team in div_teams[division]:
             if home_team in teams_in_result:
-              continue
-            for away_team in get_all_teams(rows, division):
-              # if there is partial result 
-              if away_team in teams_in_result:
                 continue
-              if home_team == away_team:
-                  continue
-              for date_index in range(len(all_dates) - consecutives):
-                  matches_in_consecutive_window = []
-                  for i in range(consecutives + 1):
-                    matches_in_consecutive_window += team_states[
-                        f"{home_team}_{away_team}_{all_dates[date_index + i]}"
-                    ]
-                    matches_in_consecutive_window += team_states[
-                        f"{away_team}_{home_team}_{all_dates[date_index + i]}"
-                    ]
-                  home_oppostions = []
-                  for a_home_oppostion_match in matches_in_consecutive_window:
-                      home_oppostions.append(a_home_oppostion_match)
-                  # model.AddExactlyOne(home_oppostions)
-                  model.AddAtMostOne(home_oppostions)
-                  # model.Minimize(sum(home_oppostions))
+            for away_team in div_teams[division]:
+                if away_team in teams_in_result:
+                    continue
+                if home_team == away_team:
+                    continue
+                for date_index in range(len(all_dates) - consecutives):
+                    matches_in_window = []
+                    for i in range(consecutives + 1):
+                        matches_in_window += team_states[f"{home_team}_{away_team}_{all_dates[date_index + i]}"]
+                        matches_in_window += team_states[f"{away_team}_{home_team}_{all_dates[date_index + i]}"]
+                    model.AddAtMostOne(matches_in_window)
 
 
 def consecutive_home_or_aways(model, rows, matches, partial_results):
-    home_states = {}
-    away_states = {}
     default_consecutives = 3
-    teams_in_result = get_all_teams_in_result(partial_results)
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            for o in get_all_teams(rows, division):
-                for g in get_grounds(rows, h):
-                    for d in get_all_dates(rows):
-                        try:
-                            home_states[f"{h}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            home_states[f"{h}_{d}"] = []
-                            home_states[f"{h}_{d}"].append(matches[g, h, o, d])
+    all_dates, all_divisions, row_lookup, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    teams_in_result = set(get_all_teams_in_result(partial_results))
+    home_states = defaultdict(list)
+    away_states = defaultdict(list)
 
-                        try:
-                            away_states[f"{o}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            away_states[f"{o}_{d}"] = []
-                            away_states[f"{o}_{d}"].append(matches[g, h, o, d])
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        home_states[f"{h}_{d}"].append(matches[g, h, o, d])
+                        away_states[f"{o}_{d}"].append(matches[g, h, o, d])
 
-    all_dates = get_all_dates(rows)
     for the_matches in [home_states, away_states]:
-        for division in get_all_divisions(rows):
-            for team in get_all_teams(rows, division):
-                # something already in result won't cut it
+        for division in all_divisions:
+            for team in div_teams[division]:
                 if team in teams_in_result:
                     continue
                 try:
-                    consecutives = int(get_row_for_team(rows, team)["Max Consecutive"])
-                except:
+                    consecutives = int(row_lookup[team]["Max Consecutive"])
+                except Exception:
                     consecutives = default_consecutives
 
                 for date_index in range(len(all_dates) - consecutives):
-                    matches_in_consecutive_window = []
+                    matches_in_window = []
                     for i in range(consecutives + 1):
-                        try:
-                            for a_match in the_matches[
-                                f"{team}_{all_dates[date_index + i]}"
-                            ]:
-                                matches_in_consecutive_window.append(a_match)
-                        except KeyError:
-                            pass
+                        matches_in_window += the_matches.get(f"{team}_{all_dates[date_index + i]}", [])
 
-                    # model.Minimize(sum(matches_in_consecutive_window))
-                    model.AddBoolOr(matches_in_consecutive_window)
-
-                    negated_match = []
-                    for a_negated_match in matches_in_consecutive_window:
-                        negated_match.append(a_negated_match.Not())
-                    model.AddBoolOr(negated_match)
+                    model.AddBoolOr(matches_in_window)
+                    model.AddBoolOr([m.Not() for m in matches_in_window])
 
 
 # def number_of_matches_constraint(model, rows, valid_states, matches):
@@ -331,23 +286,15 @@ def teams_on_a_day_constraint(model, rows, matches):
     # team plays atmost one match in a day
     # regardless of ground or opposition
     logging.debug("teams_on_a_day_constraint constraint")
-    constraints = {}
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            for o in get_all_teams(rows, division):
-                for g in get_grounds(rows, h):
-                    for d in get_all_dates(rows):
-                        try:
-                            constraints[f"{h}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            constraints[f"{h}_{d}"] = []
-                            constraints[f"{h}_{d}"].append(matches[g, h, o, d])
-
-                        try:
-                            constraints[f"{o}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            constraints[f"{o}_{d}"] = []
-                            constraints[f"{o}_{d}"].append(matches[g, h, o, d])
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    constraints = defaultdict(list)
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        constraints[f"{h}_{d}"].append(matches[g, h, o, d])
+                        constraints[f"{o}_{d}"].append(matches[g, h, o, d])
 
     for constraint in constraints.values():
         model.AddAtMostOne(constraint)
@@ -355,17 +302,14 @@ def teams_on_a_day_constraint(model, rows, matches):
 
 def ground_constraint(model, rows, matches):
     logging.debug("setting ground constraint")
-    constraints = {}
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            for o in get_all_teams(rows, division):
-                for g in get_grounds(rows, h):
-                    for d in get_all_dates(rows):
-                        try:
-                            constraints[f"{g}_{d}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            constraints[f"{g}_{d}"] = []
-                            constraints[f"{g}_{d}"].append(matches[g, h, o, d])
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    constraints = defaultdict(list)
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        constraints[f"{g}_{d}"].append(matches[g, h, o, d])
 
     for constraint in constraints.values():
         model.AddAtMostOne(constraint)
@@ -456,50 +400,41 @@ def ground_constraint(model, rows, matches):
 
 
 def invlalid_constraints(models, rows, matches):
-    logging.debug ("Invalid constraints")
+    logging.debug("Invalid constraints")
+    all_dates, all_divisions, row_lookup, team_grounds_cache, div_teams = _build_lookup_caches(rows)
 
-    for division in get_all_divisions(rows):
-        for h in get_all_teams(rows, division):
-            home_row = get_row_for_team(rows, h)
-            for o in get_all_teams(rows, division):
-                away_row = get_row_for_team(rows, o)
-                for g in get_grounds(rows, h):
-                    for d in get_all_dates(rows):
-                        if h == o:
+    for division in all_divisions:
+        for h in div_teams[division]:
+            home_row = row_lookup[h]
+            for o in div_teams[division]:
+                if h == o:
+                    for g in team_grounds_cache[h]:
+                        for d in all_dates:
                             models.AddBoolOr(matches[g, h, o, d].Not())
-                        elif home_row[d] in ["No Play", "Off Request", "No Home"]:
-                            # if  home_row[d] in ["No Home"] and g == "Saffron Walden County High School" and h=="Saffron Walden CC - 4th XI":
-                            #   print (matches[g,h,o,d])
+                    continue
+                away_row = row_lookup[o]
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        if home_row[d] in ("No Play", "Off Request", "No Home"):
                             models.AddBoolOr(matches[g, h, o, d].Not())
-                        elif away_row[d] in ["No Play", "Off Request"]:
+                        elif away_row[d] in ("No Play", "Off Request"):
                             models.AddBoolOr(matches[g, h, o, d].Not())
 
 
 def home_opposition_constraint(model, rows, matches):
     logging.debug("setting constraints home-opposition constraint")
-    constraints = {}
-    # all teams play exactly one match against all oppositions
-    # regardless of ground or days
-    for division in get_all_divisions(rows):
-        # print (division)
-        for h in get_all_teams(rows, division):
-            # print (h)
-            for o in get_all_teams(rows, division):
-                # print (o)
-                for g in get_grounds(rows, h):
-                    # print (g)
-                    if h == o:
-                        continue
-                    for d in get_all_dates(rows):
-                        # print (d)
-                        try:
-                            constraints[f"{h}_{o}"].append(matches[g, h, o, d])
-                        except KeyError:
-                            constraints[f"{h}_{o}"] = []
-                            constraints[f"{h}_{o}"].append(matches[g, h, o, d])
+    all_dates, all_divisions, _, team_grounds_cache, div_teams = _build_lookup_caches(rows)
+    constraints = defaultdict(list)
+    for division in all_divisions:
+        for h in div_teams[division]:
+            for o in div_teams[division]:
+                if h == o:
+                    continue
+                for g in team_grounds_cache[h]:
+                    for d in all_dates:
+                        constraints[f"{h}_{o}"].append(matches[g, h, o, d])
 
     for constraint in constraints.values():
-        # print (constraint)
         model.AddExactlyOne(constraint)
 
 

@@ -369,7 +369,6 @@ def get_all_teams(rows, division=""):
             if division != "" and row["Division"] != division:
                 continue
             teams.append(the_team)
-    random.shuffle(teams)
     return teams
 
 
@@ -413,17 +412,13 @@ def get_all_matches(team_name, results, type="Home"):
 
 # @staticmethod
 def get_all_dates(rows):
+    # All rows share the same column set — only scan the first row instead of all rows
+    if not rows:
+        return []
     dates = []
-    for row in rows:
-        for the_date in row:
-            if (
-                re.match(r"[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]", the_date)
-                is not None
-            ):
-                if the_date not in dates:
-                    dates.append(the_date)
-    # print (dates)
-    # sys.exit(0)
+    for the_date in rows[0]:
+        if re.match(r"[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]", the_date) is not None:
+            dates.append(the_date)
     return dates
     #   # do only for one row
     #   break
