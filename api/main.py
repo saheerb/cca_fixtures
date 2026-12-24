@@ -32,6 +32,15 @@ import db as _db
 app = FastAPI(title="CCA Scheduler")
 app.mount("/static", StaticFiles(directory=os.path.join(ROOT, "web")), name="static")
 
+@app.on_event("startup")
+async def _startup():
+    db_url = os.environ.get("DATABASE_URL")
+    if db_url:
+        conn = _db._get_conn()
+        print(f"[startup] DATABASE_URL set — DB {'connected' if conn else 'FAILED to connect'}")
+    else:
+        print(f"[startup] DATABASE_URL not set — using local files only")
+
 DATA_DIR = os.path.join(ROOT, "data")
 
 # In-memory solver state per year
@@ -923,10 +932,7 @@ async def import_docs(
 @app.get("/api/seasons/{year}/teams")
 async def get_teams(year: int):
     read_season(year)  # validate season exists
-    tf = teams_file(year)
-    if not os.path.exists(tf):
-        return []
-    return _read_yaml(tf)
+    return load_teams(year)
 
 
 @app.get("/api/seasons/{year}/teams/constraints-analysis")
