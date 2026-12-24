@@ -472,14 +472,12 @@ function renderSetupTab() {
 
     </div>
 
+    ${localStorage.getItem("showAdvancedTools") === "true" ? `
     <div style="display:flex;gap:10px;align-items:center">
-      ${localStorage.getItem("showAdvancedTools") === "true" ? `
-        <button class="btn btn-secondary" onclick="importFromXlsx()" title="Load teams and constraints from existing data.xlsx">Import xlsx</button>
-        <button class="btn btn-secondary" onclick="downloadXlsx()" title="Save and download as data.xlsx">Export xlsx</button>` : ""}
-      <button class="btn btn-primary" onclick="saveTeams()">Save</button>
-      <span id="dirty-indicator" style="color:#fd7e14;font-size:13px;font-weight:600;${state.isDirty ? '' : 'display:none'}">● Unsaved changes</span>
+      <button class="btn btn-secondary" onclick="importFromXlsx()" title="Load teams and constraints from existing data.xlsx">Import xlsx</button>
+      <button class="btn btn-secondary" onclick="downloadXlsx()" title="Save and download as data.xlsx">Export xlsx</button>
       <span id="save-status" class="text-sm"></span>
-    </div>
+    </div>` : ""}
   `;
 }
 
