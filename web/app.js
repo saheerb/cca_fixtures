@@ -236,7 +236,7 @@ function renderMain() {
     <div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
         <h2 style="font-size:18px;font-weight:700">${state.currentYear} Season</h2>
-        <span class="badge badge-blue">${season.status || "setup"}</span>
+        <span class="badge badge-blue">${({setup:"No data yet", teams_fetched:"Teams loaded", docs_imported:"Constraints imported", xlsx_ready:"Ready"}[season.status] || season.status || "No data yet")}</span>
       </div>
       <div class="tabs">
         ${tabs.map(t => `
