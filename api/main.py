@@ -1383,12 +1383,16 @@ async def solve_stream(year: int, division: str = ""):
 async def solve_status(year: int, division: str = ""):
     scope = division.strip() or "all"
     st = solver_state.get((year, scope))
-    if st:
-        return {"status": st.get("status", "idle"), "logs": st.get("logs", []), "exit_code": st.get("exit_code")}
-    # No in-memory state — check DB flag (covers solves started on a different API instance)
+    # If this instance is actively running, trust in-memory state
+    if st and st.get("status") == "running":
+        return {"status": "running", "logs": st.get("logs", []), "exit_code": None}
+    # Otherwise check DB flag — covers solves started on a different API instance (e.g. local)
     season = _db.get_season(year)
     if season and season.get("solving"):
         return {"status": "running", "logs": [], "exit_code": None}
+    # Fall back to in-memory terminal state if present
+    if st:
+        return {"status": st.get("status", "idle"), "logs": st.get("logs", []), "exit_code": st.get("exit_code")}
     return {"status": "idle", "logs": [], "exit_code": None}
 
 
