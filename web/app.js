@@ -73,6 +73,18 @@ async function api(method, path, body) {
 }
 
 // ---------------------------------------------------------------------------
+// Sidebar
+// ---------------------------------------------------------------------------
+function openSidebar() {
+  document.getElementById("app-sidebar").style.transform = "translateX(0)";
+  document.getElementById("sidebar-backdrop").style.display = "block";
+}
+function closeSidebar() {
+  document.getElementById("app-sidebar").style.transform = "translateX(-100%)";
+  document.getElementById("sidebar-backdrop").style.display = "none";
+}
+
+// ---------------------------------------------------------------------------
 // Seasons
 // ---------------------------------------------------------------------------
 async function loadSeasons() {
@@ -92,6 +104,7 @@ function renderSidebar() {
 
 async function selectSeason(year) {
   if (year !== state.currentYear && !confirmLeaveIfDirty()) return;
+  closeSidebar();
   localStorage.setItem("selectedYear", year);
   state.currentYear = year;
   state.isDirty = false;
@@ -235,6 +248,7 @@ function renderMain() {
   document.getElementById("main-content").innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <button onclick="openSidebar()" title="Switch season" style="background:none;border:none;cursor:pointer;font-size:20px;color:#6c757d;padding:0;line-height:1" aria-label="Open sidebar">☰</button>
         <h2 style="font-size:18px;font-weight:700">${state.currentYear} Season</h2>
       </div>
       <div class="tabs">
