@@ -456,14 +456,6 @@ function renderSetupTab() {
         </div>
       </div>
 
-      <div class="step">
-        <div class="step-num ${dates.length ? "done" : ""}">3</div>
-        <div class="step-body">
-          <div class="step-title">Edit Constraint Grid</div>
-          <div class="step-desc">Review and adjust constraints. Click any date cell to cycle: available → No Play → No Home → Home → Off Request</div>
-          ${dates.length ? renderGrid(divs, dates) : "<div class='text-sm'>No teams loaded yet.</div>"}
-        </div>
-      </div>
     </div>
 
     <div style="display:flex;gap:10px;align-items:center">
