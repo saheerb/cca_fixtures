@@ -318,12 +318,6 @@ async def index():
     return HTMLResponse(html)
 
 
-@app.get("/team")
-async def team_page():
-    from fastapi.responses import RedirectResponse
-    return RedirectResponse("/")
-
-
 # ---------------------------------------------------------------------------
 # Auth — Google Sign-In token verification
 # ---------------------------------------------------------------------------
@@ -346,6 +340,7 @@ def _get_auth_config():
         # legacy fallback
         for e in (s.get("admin_access") or []):
             email_role.setdefault(e.lower(), "admin")
+        # legacy fallback: old "team_access" key → constraint_editor
         for e in (s.get("team_access") or []):
             email_role.setdefault(e.lower(), "constraint_editor")
     return client_id, email_role

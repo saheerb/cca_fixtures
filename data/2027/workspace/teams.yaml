@@ -1,16 +1,13 @@
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Burwell and Exning CC
+- club: Burwell and Exning CC
   team: 1st XI
-  team_url: https://burwellandexning.play-cricket.com/Teams/224864
-  ground_url: https://burwellandexning.play-cricket.com/grounds/52981
   ground: Exning Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://burwellandexning.play-cricket.com/Teams/224864
   pc_ground: Mingay Park
-  pc_ground_id: ''
+  ground_url: https://burwellandexning.play-cricket.com/grounds/52981
   constraints:
-    2027/04/24: ''
+    2027/04/24: Off Request
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -29,17 +26,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Cambridge St. Giles CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge St. Giles CC
   team: 1st XI
-  team_url: https://cambstgiles.play-cricket.com/Teams/41048
-  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   ground: Dry Drayton Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://cambstgiles.play-cricket.com/Teams/41048
   pc_ground: Fenners and Dry Drayton
-  pc_ground_id: ''
+  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -60,17 +57,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Eaton Socon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Eaton Socon CC
   team: 1st XI
+  ground: The Terry Day Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
   team_url: https://eatonsoconcc.play-cricket.com/Teams/8884
-  ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
-  ground: The Terry Day Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
   pc_ground: Eaton Socon
-  pc_ground_id: ''
+  ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -91,17 +88,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Foxton Granta CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Foxton Granta CC
   team: 1st XI
+  ground: Foxton Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
   team_url: https://foxtongranta.play-cricket.com/Teams/297457
-  ground_url: https://foxtongranta.play-cricket.com/grounds/57898
-  ground: Foxton Recreation Ground
-  alternative_grounds: Cokenach Cricket Club
-  max_consecutive: ''
   pc_ground: Foxton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://foxtongranta.play-cricket.com/grounds/57898
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -122,17 +119,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Godmanchester Town CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Cokenach Cricket Club
+- club: Godmanchester Town CC
   team: 1st XI
-  team_url: https://godmanchester.play-cricket.com/Teams/155593
-  ground_url: https://godmanchester.play-cricket.com/grounds/13414
   ground: The Parks
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://godmanchester.play-cricket.com/Teams/155593
   pc_ground: Godmanchester
-  pc_ground_id: ''
+  ground_url: https://godmanchester.play-cricket.com/grounds/13414
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -153,17 +150,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Kimbolton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Kimbolton CC
   team: 1st XI
-  team_url: https://kimbolton.play-cricket.com/Teams/26129
-  ground_url: https://kimbolton.play-cricket.com/grounds/13747
   ground: Kimbolton CC
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://kimbolton.play-cricket.com/Teams/26129
   pc_ground: Kimbolton
-  pc_ground_id: ''
+  ground_url: https://kimbolton.play-cricket.com/grounds/13747
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -184,17 +181,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Newmarket CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Newmarket CC
   team: 1st XI
-  team_url: https://newmarketcricketclub.play-cricket.com/Teams/277270
-  ground_url: https://newmarketcricketclub.play-cricket.com/grounds/57255
   ground: Dullingham Sports Field
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://newmarketcricketclub.play-cricket.com/Teams/277270
   pc_ground: Dullingham Sports Field
-  pc_ground_id: ''
+  ground_url: https://newmarketcricketclub.play-cricket.com/grounds/57255
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -215,17 +212,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Saffron Walden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Saffron Walden CC
   team: 1st XI
+  ground: Anglo American Playing Fields
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
   team_url: https://saffronwalden.play-cricket.com/Teams/72208
-  ground_url: https://saffronwalden.play-cricket.com/grounds/11219
-  ground: Anglo American Playing Fields
-  alternative_grounds: ''
-  max_consecutive: ''
   pc_ground: Anglo American Playing Fields
-  pc_ground_id: ''
+  ground_url: https://saffronwalden.play-cricket.com/grounds/11219
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -246,48 +243,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Southill Park CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Southill Park CC
   team: 1st XI
-  team_url: https://southillpark.play-cricket.com/Teams/155377
-  ground_url: https://southillpark.play-cricket.com/grounds/2557
   ground: Southill Park CG
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Southill Park CG
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 1
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
-  club: Wisbech Town CC
+  division: Onyx League 1
+  team_url: https://southillpark.play-cricket.com/Teams/155377
+  pc_ground: Southill Park CG
+  ground_url: https://southillpark.play-cricket.com/grounds/2557
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wisbech Town CC
   team: 1st XI
-  team_url: https://wisbech.play-cricket.com/Teams/14509
-  ground_url: https://wisbech.play-cricket.com/grounds/11646
   ground: Wisbech Town CC
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144480
+  division: Onyx League 1
+  team_url: https://wisbech.play-cricket.com/Teams/14509
   pc_ground: Wisbech Town CC
-  pc_ground_id: ''
+  ground_url: https://wisbech.play-cricket.com/grounds/11646
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -308,17 +305,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Barnack CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Barnack CC
   team: 1st XI
-  team_url: https://barnack.play-cricket.com/Teams/59482
-  ground_url: https://barnack.play-cricket.com/grounds/1755
   ground: Barnack Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://barnack.play-cricket.com/Teams/59482
   pc_ground: Barnack Cricket Club
-  pc_ground_id: ''
+  ground_url: https://barnack.play-cricket.com/grounds/1755
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -339,17 +336,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Blunham CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Blunham CC
   team: 1st XI
-  team_url: https://blunham.play-cricket.com/Teams/47064
-  ground_url: https://blunham.play-cricket.com/grounds/14842
   ground: Blunham Playing Fields
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://blunham.play-cricket.com/Teams/47064
   pc_ground: Blunham Playing Fields
-  pc_ground_id: ''
+  ground_url: https://blunham.play-cricket.com/grounds/14842
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -370,17 +367,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Cambourne CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne CC
   team: 1st XI
-  team_url: https://cambournecc.play-cricket.com/Teams/61290
-  ground_url: https://cambournecc.play-cricket.com/grounds/37673
   ground: Upper Cambourne
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://cambournecc.play-cricket.com/Teams/61290
   pc_ground: Upper Cambourne
-  pc_ground_id: ''
+  ground_url: https://cambournecc.play-cricket.com/grounds/37673
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -401,17 +398,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Cambridge NCI CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge NCI CC
   team: 1st XI
-  team_url: https://ncissc.play-cricket.com/Teams/9821
-  ground_url: https://ncissc.play-cricket.com/grounds/16629
   ground: Fitzwilliam College
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://ncissc.play-cricket.com/Teams/9821
   pc_ground: Fitzwilliam College
-  pc_ground_id: ''
+  ground_url: https://ncissc.play-cricket.com/grounds/16629
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -432,17 +429,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Eaton Socon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Eaton Socon CC
   team: 2nd XI
-  team_url: https://eatonsoconcc.play-cricket.com/Teams/8885
-  ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
   ground: The Terry Day Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://eatonsoconcc.play-cricket.com/Teams/8885
   pc_ground: Eaton Socon
-  pc_ground_id: ''
+  ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -463,17 +460,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Elstow CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Elstow CC
   team: 1st XI
-  team_url: https://elstow.play-cricket.com/Teams/64207
-  ground_url: https://elstow.play-cricket.com/grounds/7981
   ground: The Warren Playing Fields
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://elstow.play-cricket.com/Teams/64207
   pc_ground: Elstow
-  pc_ground_id: ''
+  ground_url: https://elstow.play-cricket.com/grounds/7981
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -494,17 +491,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Histon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Histon CC
   team: 1st XI
-  team_url: https://histoncc.play-cricket.com/Teams/18966
-  ground_url: https://histoncc.play-cricket.com/grounds/10999
   ground: Histon Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://histoncc.play-cricket.com/Teams/18966
   pc_ground: Histon Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://histoncc.play-cricket.com/grounds/10999
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -525,17 +522,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Old Leysians CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Old Leysians CC
   team: 1st XI
-  team_url: https://oldleysians.play-cricket.com/Teams/121316
-  ground_url: https://oldleysians.play-cricket.com/grounds/45523
   ground: The Leys School 1st XI pitch
-  alternative_grounds: Fitzwilliam College
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://oldleysians.play-cricket.com/Teams/121316
   pc_ground: The Leys School
-  pc_ground_id: ''
+  ground_url: https://oldleysians.play-cricket.com/grounds/45523
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -556,48 +553,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Saffron Walden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Fitzwilliam College
+- club: Saffron Walden CC
   team: 2nd XI
-  team_url: https://saffronwalden.play-cricket.com/Teams/72210
-  ground_url: https://saffronwalden.play-cricket.com/grounds/11219
   ground: Anglo American Playing Fields
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Anglo American Playing Fields
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 2
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
-  club: Sawston and Babraham CC
+  division: Onyx League 2
+  team_url: https://saffronwalden.play-cricket.com/Teams/72210
+  pc_ground: Anglo American Playing Fields
+  ground_url: https://saffronwalden.play-cricket.com/grounds/11219
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Sawston and Babraham CC
   team: 2nd XI
-  team_url: https://sawstonbabraham.play-cricket.com/Teams/180942
-  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47496
   ground: Spicers Sports Ground
-  alternative_grounds: The Churchman Ground and Pavilion (Babraham)
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144482
+  division: Onyx League 2
+  team_url: https://sawstonbabraham.play-cricket.com/Teams/180942
   pc_ground: Spicers Sports Ground
-  pc_ground_id: ''
+  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47496
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -618,17 +615,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Biggleswade CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: The Churchman Ground and Pavilion (Babraham)
+- club: Biggleswade CC
   team: 1st XI
-  team_url: https://biggleswade.play-cricket.com/Teams/88769
-  ground_url: https://biggleswade.play-cricket.com/grounds/18365
   ground: Fairfield
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://biggleswade.play-cricket.com/Teams/88769
   pc_ground: Fairfield
-  pc_ground_id: ''
+  ground_url: https://biggleswade.play-cricket.com/grounds/18365
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -649,17 +646,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Buckden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Buckden CC
   team: 1st XI
-  team_url: https://buckden.play-cricket.com/Teams/40507
-  ground_url: ''
   ground: Buckden Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://buckden.play-cricket.com/Teams/40507
   pc_ground: Buckden Cricket Club
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -680,110 +677,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Cambridge Old Monks CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge Old Monks CC
   team: 1st XI
-  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/323460
-  ground_url: ''
   ground: Girton college sports ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/323460
   pc_ground: Monks
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: City of Ely CC
-  team: 1st XI
-  team_url: https://cityofely.play-cricket.com/Teams/23142
-  ground_url: https://cityofely.play-cricket.com/grounds/25056
-  ground: The Paradise Centre
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Paradise Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Foxton Granta CC
-  team: 2nd XI
-  team_url: https://foxtongranta.play-cricket.com/Teams/297458
-  ground_url: https://foxtongranta.play-cricket.com/grounds/57898
-  ground: Foxton Recreation Ground
-  alternative_grounds: Cokenach Cricket Club
-  max_consecutive: ''
-  pc_ground: Foxton Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: LGR XI CC
-  team: 1st XI
-  team_url: https://lgrxicc.play-cricket.com/Teams/304627
   ground_url: ''
-  ground: Greenfields Sawtry
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: LGR CC
-  pc_ground_id: ''
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -804,17 +708,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: March Town CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: City of Ely CC
   team: 1st XI
-  team_url: https://marchtown.play-cricket.com/Teams/35165
-  ground_url: https://marchtown.play-cricket.com/grounds/10158
-  ground: March Town Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: March Town Cricket Club
-  pc_ground_id: ''
+  ground: The Paradise Centre
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://cityofely.play-cricket.com/Teams/23142
+  pc_ground: Paradise Ground
+  ground_url: https://cityofely.play-cricket.com/grounds/25056
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -835,17 +739,110 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Ramsey CC, Hunts
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Foxton Granta CC
   team: 2nd XI
-  team_url: https://ramseycchunts.play-cricket.com/Teams/78071
-  ground_url: https://ramseycchunts.play-cricket.com/grounds/14834
+  ground: Foxton Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://foxtongranta.play-cricket.com/Teams/297458
+  pc_ground: Foxton Recreation Ground
+  ground_url: https://foxtongranta.play-cricket.com/grounds/57898
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Cokenach Cricket Club
+- club: LGR XI CC
+  team: 1st XI
+  ground: Greenfields Sawtry
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://lgrxicc.play-cricket.com/Teams/304627
+  pc_ground: LGR CC
+  ground_url: ''
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: March Town CC
+  team: 1st XI
+  ground: March Town Cricket Club
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://marchtown.play-cricket.com/Teams/35165
+  pc_ground: March Town Cricket Club
+  ground_url: https://marchtown.play-cricket.com/grounds/10158
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ramsey CC, Hunts
+  team: 2nd XI
   ground: The Cricketfield
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://ramseycchunts.play-cricket.com/Teams/78071
   pc_ground: Abbey College
-  pc_ground_id: ''
+  ground_url: https://ramseycchunts.play-cricket.com/grounds/14834
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -866,48 +863,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: Onyx League 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Upwood CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Upwood CC
   team: 1st XI
-  team_url: https://upwood.play-cricket.com/Teams/11684
-  ground_url: https://upwood.play-cricket.com/grounds/10469
   ground: Upwood Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Upwood Cricket Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: ''
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: Onyx League 3
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
-  club: Waresley CC
-  team: 1st XI
-  team_url: https://waresley.play-cricket.com/Teams/38553
-  ground_url: https://waresley.play-cricket.com/grounds/9461
-  ground: Waresley Park Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Waresley Park Cricket Ground
-  pc_ground_id: ''
+  division: Onyx League 3
+  team_url: https://upwood.play-cricket.com/Teams/11684
+  pc_ground: Upwood Cricket Ground
+  ground_url: https://upwood.play-cricket.com/grounds/10469
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -928,17 +894,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Abington CC, Cambs
-  team: 1st XI
-  team_url: https://abington.play-cricket.com/Teams/29732
-  ground_url: https://abington.play-cricket.com/grounds/13558
-  ground: Gt Abington
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Gt Abington
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Waresley CC
+  team: 1st XI
+  ground: Waresley Park Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/144483
+  division: Onyx League 3
+  team_url: https://waresley.play-cricket.com/Teams/38553
+  pc_ground: Waresley Park Cricket Ground
+  ground_url: https://waresley.play-cricket.com/grounds/9461
+  constraints:
+    2027/04/24: ''
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Abington CC, Cambs
+  team: 1st XI
+  ground: Gt Abington
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://abington.play-cricket.com/Teams/29732
+  pc_ground: Gt Abington
+  ground_url: https://abington.play-cricket.com/grounds/13558
   constraints:
     2027/04/24: Home
     2027/05/01: ''
@@ -959,17 +956,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Audley Wenden CC
-  team: 1st XI
-  team_url: https://audleywenden.play-cricket.com/Teams/377531
-  ground_url: https://audleywenden.play-cricket.com/grounds/60845
-  ground: Audley End House
-  alternative_grounds: Wenden Cricket Club
-  max_consecutive: '9'
-  pc_ground: Audley End House
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Audley Wenden CC
+  team: 1st XI
+  ground: Audley End House
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://audleywenden.play-cricket.com/Teams/377531
+  pc_ground: Audley End House
+  ground_url: https://audleywenden.play-cricket.com/grounds/60845
   constraints:
     2027/04/24: No Play
     2027/05/01: No Home
@@ -990,17 +987,17 @@
     2027/08/14: No Home
     2027/08/21: No Home
     2027/08/28: No Home
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Bluntisham CC
-  team: 1st XI
-  team_url: https://bluntisham.play-cricket.com/Teams/41728
-  ground_url: https://bluntisham.play-cricket.com/grounds/13076
-  ground: Bluntisham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Bluntisham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: '9'
+  alternative_grounds: Wenden Cricket Club
+- club: Bluntisham CC
+  team: 1st XI
+  ground: Bluntisham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://bluntisham.play-cricket.com/Teams/41728
+  pc_ground: Bluntisham Recreation Ground
+  ground_url: https://bluntisham.play-cricket.com/grounds/13076
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1021,17 +1018,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Cambridge St. Giles CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge St. Giles CC
   team: 2nd XI
-  team_url: https://cambstgiles.play-cricket.com/Teams/41049
-  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   ground: Dry Drayton Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://cambstgiles.play-cricket.com/Teams/41049
   pc_ground: Fenners and Dry Drayton
-  pc_ground_id: ''
+  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1052,79 +1049,79 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Cottenham CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cottenham CC
   team: 1st XI
-  team_url: https://cottenham.play-cricket.com/Teams/43226
-  ground_url: ''
   ground: Cottenham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://cottenham.play-cricket.com/Teams/43226
   pc_ground: Cottenham Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Milton CC, Cambs
-  team: 1st XI
-  team_url: https://miltoncambs.play-cricket.com/Teams/9865
-  ground_url: https://miltoncambs.play-cricket.com/grounds/12581
-  ground: Sycamores Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Sycamores Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Northstowe and Longstanton Grasshoppers CC
-  team: 1st XI
-  team_url: https://nandlgcc.play-cricket.com/Teams/427135
   ground_url: ''
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Milton CC, Cambs
+  team: 1st XI
+  ground: Sycamores Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://miltoncambs.play-cricket.com/Teams/9865
+  pc_ground: Sycamores Recreation Ground
+  ground_url: https://miltoncambs.play-cricket.com/grounds/12581
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Northstowe and Longstanton Grasshoppers CC
+  team: 1st XI
   ground: Longstanton
-  alternative_grounds: Fen Ditton
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://nandlgcc.play-cricket.com/Teams/427135
   pc_ground: Longstanton
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1145,17 +1142,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Royston CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Fen Ditton
+- club: Royston CC, Cambs
   team: 1st XI
-  team_url: https://royston.play-cricket.com/Teams/38757
-  ground_url: https://royston.play-cricket.com/grounds/137
   ground: Therfield Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://royston.play-cricket.com/Teams/38757
   pc_ground: Therfield Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://royston.play-cricket.com/grounds/137
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1176,17 +1173,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Telugu Association of Cambridge CC
-  team: 1st XI
-  team_url: https://tac.play-cricket.com/Teams/223446
-  ground_url: https://tac.play-cricket.com/grounds/53014
-  ground: Reach cricket ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Reach cricket ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Telugu Association of Cambridge CC
+  team: 1st XI
+  ground: Reach cricket ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://tac.play-cricket.com/Teams/223446
+  pc_ground: Reach cricket ground
+  ground_url: https://tac.play-cricket.com/grounds/53014
   constraints:
     2027/04/24: No Home
     2027/05/01: ''
@@ -1207,17 +1204,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 1
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
-  club: Thriplow CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Thriplow CC
   team: 1st XI
-  team_url: https://thriplow.play-cricket.com/Teams/51520
-  ground_url: https://thriplow.play-cricket.com/grounds/4585
   ground: Thriplow
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143861
+  division: CCA Senior League Division 1
+  team_url: https://thriplow.play-cricket.com/Teams/51520
   pc_ground: Thriplow
-  pc_ground_id: ''
+  ground_url: https://thriplow.play-cricket.com/grounds/4585
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1238,17 +1235,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Burwell and Exning CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Burwell and Exning CC
   team: 2nd XI
-  team_url: https://burwellandexning.play-cricket.com/Teams/224865
-  ground_url: https://burwellandexning.play-cricket.com/grounds/52979
   ground: Exning Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://burwellandexning.play-cricket.com/Teams/224865
   pc_ground: Mingay Park
-  pc_ground_id: ''
+  ground_url: https://burwellandexning.play-cricket.com/grounds/52979
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1269,17 +1266,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Cam Kerala CC
-  team: 1st XI
-  team_url: https://camkerala.play-cricket.com/Teams/145322
-  ground_url: https://camkerala.play-cricket.com/grounds/59505
-  ground: Trinity Hall College Sports Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Trinity Hall College Sports Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cam Kerala CC
+  team: 1st XI
+  ground: Trinity Hall College Sports Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://camkerala.play-cricket.com/Teams/145322
+  pc_ground: Trinity Hall College Sports Ground
+  ground_url: https://camkerala.play-cricket.com/grounds/59505
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -1300,17 +1297,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Cambourne CC
-  team: 2nd XI
-  team_url: https://cambournecc.play-cricket.com/Teams/71511
-  ground_url: https://cambournecc.play-cricket.com/grounds/37673
-  ground: Upper Cambourne
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Upper Cambourne
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne CC
+  team: 2nd XI
+  ground: Upper Cambourne
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://cambournecc.play-cricket.com/Teams/71511
+  pc_ground: Upper Cambourne
+  ground_url: https://cambournecc.play-cricket.com/grounds/37673
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1331,17 +1328,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Chatteris CC
-  team: 1st XI
-  team_url: https://chatteriscc.play-cricket.com/Teams/50180
-  ground_url: https://chatteriscc.play-cricket.com/grounds/48356
-  ground: Chatteris Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Chatteris Cricket Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Chatteris CC
+  team: 1st XI
+  ground: Chatteris Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://chatteriscc.play-cricket.com/Teams/50180
+  pc_ground: Chatteris Cricket Ground
+  ground_url: https://chatteriscc.play-cricket.com/grounds/48356
   constraints:
     2027/04/24: No Play
     2027/05/01: No Home
@@ -1362,17 +1359,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Chippenham CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Chippenham CC, Cambs
   team: 1st XI
-  team_url: https://chippenhamcc.play-cricket.com/Teams/119246
-  ground_url: https://chippenhamcc.play-cricket.com/grounds/9202
   ground: Chippenham Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://chippenhamcc.play-cricket.com/Teams/119246
   pc_ground: Chippenham Park
-  pc_ground_id: ''
+  ground_url: https://chippenhamcc.play-cricket.com/grounds/9202
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1393,17 +1390,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Fulbourn Institute CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Fulbourn Institute CC
   team: 1st XI
-  team_url: https://fulbourninstitute.play-cricket.com/Teams/32550
-  ground_url: https://fulbourninstitute.play-cricket.com/grounds/9770
   ground: Fulbourn Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://fulbourninstitute.play-cricket.com/Teams/32550
   pc_ground: Fulbourn Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://fulbourninstitute.play-cricket.com/grounds/9770
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1424,17 +1421,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Godolphin CC
-  team: 1st XI
-  team_url: https://godolphin.play-cricket.com/Teams/92927
-  ground_url: https://godolphin.play-cricket.com/grounds/30724
-  ground: Godolphin Stables
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Godolphin Stables
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Godolphin CC
+  team: 1st XI
+  ground: Godolphin Stables
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://godolphin.play-cricket.com/Teams/92927
+  pc_ground: Godolphin Stables
+  ground_url: https://godolphin.play-cricket.com/grounds/30724
   constraints:
     2027/04/24: Home
     2027/05/01: ''
@@ -1455,17 +1452,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Horseheath CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Horseheath CC
   team: 1st XI
-  team_url: https://horseheath.play-cricket.com/Teams/134360
-  ground_url: https://horseheath.play-cricket.com/grounds/42265
   ground: Horseheath Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://horseheath.play-cricket.com/Teams/134360
   pc_ground: Horseheath Cricket Ground
-  pc_ground_id: ''
+  ground_url: https://horseheath.play-cricket.com/grounds/42265
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1486,17 +1483,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Wilbrahams CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wilbrahams CC
   team: 1st XI
-  team_url: https://wilbrahams.play-cricket.com/Teams/61651
-  ground_url: https://wilbrahams.play-cricket.com/grounds/2654
   ground: Wilbraham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://wilbrahams.play-cricket.com/Teams/61651
   pc_ground: Wilbraham Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://wilbrahams.play-cricket.com/grounds/2654
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1517,17 +1514,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 2
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
-  club: Wilburton CC
-  team: 1st XI
-  team_url: https://wilburton.play-cricket.com/Teams/60408
-  ground_url: https://wilburton.play-cricket.com/grounds/2191
-  ground: The Piece Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: The Piece Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wilburton CC
+  team: 1st XI
+  ground: The Piece Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143864
+  division: CCA Senior League Division 2
+  team_url: https://wilburton.play-cricket.com/Teams/60408
+  pc_ground: The Piece Ground
+  ground_url: https://wilburton.play-cricket.com/grounds/2191
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1548,17 +1545,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Buntingford CC
-  team: 1st XI
-  team_url: https://buntingford.play-cricket.com/Teams/134496
-  ground_url: ''
-  ground: Buntingford Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Buntingford Pavilion
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Buntingford CC
+  team: 1st XI
+  ground: Buntingford Pavilion
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://buntingford.play-cricket.com/Teams/134496
+  pc_ground: Buntingford Pavilion
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1579,17 +1576,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Cambridge NCI CC
-  team: 2nd XI
-  team_url: https://ncissc.play-cricket.com/Teams/9822
-  ground_url: https://ncissc.play-cricket.com/grounds/16629
-  ground: Fitzwilliam College
-  alternative_grounds: Parkers Piece
-  max_consecutive: ''
-  pc_ground: Fitzwilliam College
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge NCI CC
+  team: 2nd XI
+  ground: Fitzwilliam College
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://ncissc.play-cricket.com/Teams/9822
+  pc_ground: Fitzwilliam College
+  ground_url: https://ncissc.play-cricket.com/grounds/16629
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1610,17 +1607,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Cambridge Old Monks CC
-  team: 2nd XI
-  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/323461
-  ground_url: https://cambridgeoldmonks.play-cricket.com/grounds/62106
-  ground: Hauxton Sports Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Hauxton Sports Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Parkers Piece
+- club: Cambridge Old Monks CC
+  team: 2nd XI
+  ground: Hauxton Sports Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/323461
+  pc_ground: Hauxton Sports Ground
+  ground_url: https://cambridgeoldmonks.play-cricket.com/grounds/62106
   constraints:
     2027/04/24: No Home
     2027/05/01: ''
@@ -1641,17 +1638,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Girton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Girton CC
   team: 1st XI
-  team_url: https://girton.play-cricket.com/Teams/42059
-  ground_url: https://girton.play-cricket.com/grounds/6670
   ground: Girton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://girton.play-cricket.com/Teams/42059
   pc_ground: Girton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://girton.play-cricket.com/grounds/6670
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1672,17 +1669,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Histon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Histon CC
   team: 2nd XI
-  team_url: https://histoncc.play-cricket.com/Teams/18967
-  ground_url: https://histoncc.play-cricket.com/grounds/10999
   ground: Histon Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://histoncc.play-cricket.com/Teams/18967
   pc_ground: Histon Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://histoncc.play-cricket.com/grounds/10999
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1703,17 +1700,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Linton Village CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Linton Village CC
   team: 1st XI
-  team_url: https://lintonvillage.play-cricket.com/Teams/9962
-  ground_url: https://lintonvillage.play-cricket.com/grounds/5934
   ground: Linton Recreation Ground
-  alternative_grounds: Weston Colville Cricket Ground
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://lintonvillage.play-cricket.com/Teams/9962
   pc_ground: Linton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://lintonvillage.play-cricket.com/grounds/5934
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1734,17 +1731,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Madingley CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Weston Colville Cricket Ground
+- club: Madingley CC
   team: 1st XI
-  team_url: https://madingley.play-cricket.com/Teams/53396
-  ground_url: https://madingley.play-cricket.com/grounds/35264
   ground: Kings and Selwyn College
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://madingley.play-cricket.com/Teams/53396
   pc_ground: Kings and Selwyn College
-  pc_ground_id: ''
+  ground_url: https://madingley.play-cricket.com/grounds/35264
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1765,17 +1762,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Newmarket CC
-  team: 2nd XI
-  team_url: https://newmarketcricketclub.play-cricket.com/Teams/299109
-  ground_url: https://newmarketcricketclub.play-cricket.com/grounds/57255
-  ground: Dullingham Sports Field
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Dullingham Sports Field
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Newmarket CC
+  team: 2nd XI
+  ground: Dullingham Sports Field
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://newmarketcricketclub.play-cricket.com/Teams/299109
+  pc_ground: Dullingham Sports Field
+  ground_url: https://newmarketcricketclub.play-cricket.com/grounds/57255
   constraints:
     2027/04/24: Home
     2027/05/01: ''
@@ -1796,17 +1793,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Saffron Walden CC
-  team: 3rd XI
-  team_url: https://saffronwalden.play-cricket.com/Teams/72209
-  ground_url: https://saffronwalden.play-cricket.com/grounds/3112
-  ground: SWCHS
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: SWCHS
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Saffron Walden CC
+  team: 3rd XI
+  ground: SWCHS
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://saffronwalden.play-cricket.com/Teams/72209
+  pc_ground: SWCHS
+  ground_url: https://saffronwalden.play-cricket.com/grounds/3112
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1827,17 +1824,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: No Home
-- division: CCA Senior League Division 3
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
-  club: Whittlesford CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Whittlesford CC
   team: 1st XI
-  team_url: https://whittlesford.play-cricket.com/Teams/34244
-  ground_url: https://whittlesford.play-cricket.com/grounds/9240
   ground: The Lawn
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143875
+  division: CCA Senior League Division 3
+  team_url: https://whittlesford.play-cricket.com/Teams/34244
   pc_ground: The Lawn
-  pc_ground_id: ''
+  ground_url: https://whittlesford.play-cricket.com/grounds/9240
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1858,17 +1855,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Bottisham and Lode CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Bottisham and Lode CC
   team: 1st XI
-  team_url: https://bottishamlode.play-cricket.com/Teams/60932
-  ground_url: https://bottishamlode.play-cricket.com/grounds/9660
   ground: Fassage Hall
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://bottishamlode.play-cricket.com/Teams/60932
   pc_ground: Fassage Hall
-  pc_ground_id: ''
+  ground_url: https://bottishamlode.play-cricket.com/grounds/9660
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1889,17 +1886,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Cam Kerala CC
-  team: 2nd XI
-  team_url: https://camkerala.play-cricket.com/Teams/206892
-  ground_url: https://camkerala.play-cricket.com/grounds/59505
-  ground: Trinity Hall College Sports Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Trinity Hall College Sports Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cam Kerala CC
+  team: 2nd XI
+  ground: Trinity Hall College Sports Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://camkerala.play-cricket.com/Teams/206892
+  pc_ground: Trinity Hall College Sports Ground
+  ground_url: https://camkerala.play-cricket.com/grounds/59505
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -1920,17 +1917,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Cambridge Tamil Sangam CC
-  team: 1st XI
-  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/337976
-  ground_url: ''
-  ground: Waterbeach Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Waterbeach Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge Tamil Sangam CC
+  team: 1st XI
+  ground: Waterbeach Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/337976
+  pc_ground: Waterbeach Recreation Ground
+  ground_url: ''
   constraints:
     2027/04/24: No Home
     2027/05/01: ''
@@ -1951,17 +1948,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Cherry Hinton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cherry Hinton CC
   team: 1st XI
-  team_url: https://cherryhinton.play-cricket.com/Teams/37744
-  ground_url: https://cherryhinton.play-cricket.com/grounds/6886
   ground: Stow-cum-Quy Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://cherryhinton.play-cricket.com/Teams/37744
   pc_ground: Stow-cum-Quy Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://cherryhinton.play-cricket.com/grounds/6886
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -1982,17 +1979,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: City of Ely CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: City of Ely CC
   team: 2nd XI
-  team_url: https://cityofely.play-cricket.com/Teams/50532
-  ground_url: https://cityofely.play-cricket.com/grounds/25056
   ground: The Paradise Centre
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://cityofely.play-cricket.com/Teams/50532
   pc_ground: Paradise Ground
-  pc_ground_id: ''
+  ground_url: https://cityofely.play-cricket.com/grounds/25056
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2013,17 +2010,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Godmanchester Town CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Godmanchester Town CC
   team: 2nd XI
-  team_url: https://godmanchester.play-cricket.com/Teams/162013
-  ground_url: https://godmanchester.play-cricket.com/grounds/13414
   ground: The Parks
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://godmanchester.play-cricket.com/Teams/162013
   pc_ground: Godmanchester
-  pc_ground_id: ''
+  ground_url: https://godmanchester.play-cricket.com/grounds/13414
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2044,17 +2041,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Haddenham CC, Cambs
-  team: 1st XI
-  team_url: https://haddenhamcambs.play-cricket.com/Teams/113500
-  ground_url: https://haddenhamcambs.play-cricket.com/grounds/56316
-  ground: Haddenham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Haddenham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Haddenham CC, Cambs
+  team: 1st XI
+  ground: Haddenham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://haddenhamcambs.play-cricket.com/Teams/113500
+  pc_ground: Haddenham Recreation Ground
+  ground_url: https://haddenhamcambs.play-cricket.com/grounds/56316
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2075,17 +2072,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Kimbolton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Kimbolton CC
   team: 2nd XI
-  team_url: https://kimbolton.play-cricket.com/Teams/207084
-  ground_url: https://kimbolton.play-cricket.com/grounds/13747
   ground: Kimbolton CC
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://kimbolton.play-cricket.com/Teams/207084
   pc_ground: Kimbolton
-  pc_ground_id: ''
+  ground_url: https://kimbolton.play-cricket.com/grounds/13747
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2106,48 +2103,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Serandib CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Serandib CC
   team: 1st XI
-  team_url: https://serandib.play-cricket.com/Teams/403782
-  ground_url: https://serandib.play-cricket.com/grounds/61997
   ground: Papworth Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Papworth Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 1 North
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
-  club: Wisbech Town CC
+  division: CCA Junior League 1 North
+  team_url: https://serandib.play-cricket.com/Teams/403782
+  pc_ground: Papworth Recreation Ground
+  ground_url: https://serandib.play-cricket.com/grounds/61997
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wisbech Town CC
   team: 2nd XI
-  team_url: https://wisbech.play-cricket.com/Teams/14510
-  ground_url: https://wisbech.play-cricket.com/grounds/11646
   ground: Wisbech Town CC
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143903
+  division: CCA Junior League 1 North
+  team_url: https://wisbech.play-cricket.com/Teams/14510
   pc_ground: Wisbech Town CC
-  pc_ground_id: ''
+  ground_url: https://wisbech.play-cricket.com/grounds/11646
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2168,17 +2165,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Barley CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Barley CC, Cambs
   team: 1st XI
-  team_url: https://barley.play-cricket.com/Teams/54034
-  ground_url: https://barley.play-cricket.com/grounds/3809
   ground: Barley Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://barley.play-cricket.com/Teams/54034
   pc_ground: Barley Cricket Ground
-  pc_ground_id: ''
+  ground_url: https://barley.play-cricket.com/grounds/3809
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2199,17 +2196,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Birchanger CC
-  team: 1st XI
-  team_url: https://birchanger.play-cricket.com/Teams/85067
-  ground_url: ''
-  ground: Birchanger Sports Club
-  alternative_grounds: ''
+  pc_ground_id: ''
   max_consecutive: ''
+  alternative_grounds: ''
+- club: Birchanger CC
+  team: 1st XI
+  ground: Birchanger Sports Club
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://birchanger.play-cricket.com/Teams/85067
   pc_ground: Birchanger Sports Club
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2230,17 +2227,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Camden CC
-  team: 1st XI
-  team_url: https://camden.play-cricket.com/Teams/14204
-  ground_url: https://camden.play-cricket.com/grounds/38883
-  ground: Queens and Robinson
-  alternative_grounds: ''
-  max_consecutive: '9'
-  pc_ground: Queens and Robinson
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Camden CC
+  team: 1st XI
+  ground: Queens and Robinson
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://camden.play-cricket.com/Teams/14204
+  pc_ground: Queens and Robinson
+  ground_url: https://camden.play-cricket.com/grounds/38883
   constraints:
     2027/04/24: No Home
     2027/05/01: No Home
@@ -2261,17 +2258,17 @@
     2027/08/14: ''
     2027/08/21: No Home
     2027/08/28: No Home
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Chesterfords CC
-  team: 1st XI
-  team_url: https://chesterfords.play-cricket.com/Teams/132997
-  ground_url: https://chesterfords.play-cricket.com/grounds/29740
-  ground: Great Chesterford Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Great Chesterford Recreation Ground
   pc_ground_id: ''
+  max_consecutive: '9'
+  alternative_grounds: ''
+- club: Chesterfords CC
+  team: 1st XI
+  ground: Great Chesterford Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://chesterfords.play-cricket.com/Teams/132997
+  pc_ground: Great Chesterford Recreation Ground
+  ground_url: https://chesterfords.play-cricket.com/grounds/29740
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2292,17 +2289,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Great Chishill CC
-  team: 1st XI
-  team_url: https://gchishill.play-cricket.com/Teams/63027
-  ground_url: https://gchishill.play-cricket.com/grounds/7268
-  ground: Great Chishill
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Great Chishill
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Great Chishill CC
+  team: 1st XI
+  ground: Great Chishill
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://gchishill.play-cricket.com/Teams/63027
+  pc_ground: Great Chishill
+  ground_url: https://gchishill.play-cricket.com/grounds/7268
   constraints:
     2027/04/24: Home
     2027/05/01: ''
@@ -2323,17 +2320,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Great Shelford CC
-  team: 1st XI
-  team_url: https://gtshelford.play-cricket.com/Teams/61999
-  ground_url: https://gtshelford.play-cricket.com/grounds/23821
-  ground: Great Shelford Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Great Shelford Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Great Shelford CC
+  team: 1st XI
+  ground: Great Shelford Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://gtshelford.play-cricket.com/Teams/61999
+  pc_ground: Great Shelford Recreation Ground
+  ground_url: https://gtshelford.play-cricket.com/grounds/23821
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2354,17 +2351,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Ickleton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ickleton CC
   team: 1st XI
-  team_url: https://ickleton.play-cricket.com/Teams/165509
-  ground_url: https://ickleton.play-cricket.com/grounds/43879
   ground: Ickleton Jubilee Oval
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://ickleton.play-cricket.com/Teams/165509
   pc_ground: Ickleton Jubilee Oval
-  pc_ground_id: ''
+  ground_url: https://ickleton.play-cricket.com/grounds/43879
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2385,17 +2382,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Little Shelford CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Little Shelford CC
   team: 1st XI
-  team_url: https://littleshelford.play-cricket.com/Teams/19931
-  ground_url: https://littleshelford.play-cricket.com/grounds/9216
   ground: The Wale
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://littleshelford.play-cricket.com/Teams/19931
   pc_ground: The Wale
-  pc_ground_id: ''
+  ground_url: https://littleshelford.play-cricket.com/grounds/9216
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2416,17 +2413,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Rickling Ramblers CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Rickling Ramblers CC
   team: 1st XI
-  team_url: https://ricklingramblers.play-cricket.com/Teams/8407
-  ground_url: https://ricklingramblers.play-cricket.com/grounds/7661
   ground: Rickling Ramblers CC
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://ricklingramblers.play-cricket.com/Teams/8407
   pc_ground: Rickling Ramblers CC
-  pc_ground_id: ''
+  ground_url: https://ricklingramblers.play-cricket.com/grounds/7661
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2447,17 +2444,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 1 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
-  club: Sawston and Babraham CC
-  team: 3rd XI
-  team_url: https://sawstonbabraham.play-cricket.com/Teams/180943
-  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47497
-  ground: Babraham Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Babraham Pavilion
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Sawston and Babraham CC
+  team: 3rd XI
+  ground: Babraham Pavilion
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143914
+  division: CCA Junior League 1 South
+  team_url: https://sawstonbabraham.play-cricket.com/Teams/180943
+  pc_ground: Babraham Pavilion
+  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47497
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2478,17 +2475,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Cam Kerala CC
-  team: 3rd XI
-  team_url: https://camkerala.play-cricket.com/Teams/257100
-  ground_url: https://camkerala.play-cricket.com/grounds/55071
-  ground: Hauxton Sports Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Hauxton Sports Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cam Kerala CC
+  team: 3rd XI
+  ground: Hauxton Sports Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://camkerala.play-cricket.com/Teams/257100
+  pc_ground: Hauxton Sports Ground
+  ground_url: https://camkerala.play-cricket.com/grounds/55071
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2509,17 +2506,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Cam Valley CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cam Valley CC
   team: 1st XI
-  team_url: https://camvalley.play-cricket.com/Teams/403774
-  ground_url: ''
   ground: Balsham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://camvalley.play-cricket.com/Teams/403774
   pc_ground: Balsham Recreation Ground
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2540,17 +2537,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Cambridge NCI CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge NCI CC
   team: 3rd XI
-  team_url: https://ncissc.play-cricket.com/Teams/20996
-  ground_url: https://ncissc.play-cricket.com/grounds/11904
   ground: Parkers Piece
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://ncissc.play-cricket.com/Teams/20996
   pc_ground: Parkers Piece
-  pc_ground_id: ''
+  ground_url: https://ncissc.play-cricket.com/grounds/11904
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2571,17 +2568,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Coton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Coton CC
   team: 1st XI
-  team_url: https://coton.play-cricket.com/Teams/8328
-  ground_url: https://coton.play-cricket.com/grounds/22885
   ground: Coton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://coton.play-cricket.com/Teams/8328
   pc_ground: Coton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://coton.play-cricket.com/grounds/22885
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2602,17 +2599,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Fen Ditton CC
-  team: 1st XI
-  team_url: https://fenditton.play-cricket.com/Teams/9842
-  ground_url: https://fenditton.play-cricket.com/grounds/3202
-  ground: Fen Ditton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Fen Ditton Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Fen Ditton CC
+  team: 1st XI
+  ground: Fen Ditton Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://fenditton.play-cricket.com/Teams/9842
+  pc_ground: Fen Ditton Recreation Ground
+  ground_url: https://fenditton.play-cricket.com/grounds/3202
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2633,17 +2630,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Fordham CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Fordham CC
   team: 1st XI
-  team_url: https://fordham.play-cricket.com/Teams/37960
-  ground_url: https://fordham.play-cricket.com/grounds/13417
   ground: Fordham Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://fordham.play-cricket.com/Teams/37960
   pc_ground: Fordham Cricket Ground
-  pc_ground_id: ''
+  ground_url: https://fordham.play-cricket.com/grounds/13417
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2664,17 +2661,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Milton CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Milton CC, Cambs
   team: 2nd XI
-  team_url: https://miltoncambs.play-cricket.com/Teams/9866
-  ground_url: https://miltoncambs.play-cricket.com/grounds/12581
   ground: Sycamores Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://miltoncambs.play-cricket.com/Teams/9866
   pc_ground: Sycamores Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://miltoncambs.play-cricket.com/grounds/12581
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2695,17 +2692,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Sutton CC, Cambs
-  team: 1st XI
-  team_url: https://suttoncc.play-cricket.com/Teams/63723
-  ground_url: https://suttoncc.play-cricket.com/grounds/5909
-  ground: Sutton Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Sutton Cricket Club
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Sutton CC, Cambs
+  team: 1st XI
+  ground: Sutton Cricket Club
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://suttoncc.play-cricket.com/Teams/63723
+  pc_ground: Sutton Cricket Club
+  ground_url: https://suttoncc.play-cricket.com/grounds/5909
   constraints:
     2027/04/24: No Play
     2027/05/01: No Home
@@ -2726,17 +2723,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
-  club: Telugu Association of Cambridge CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Telugu Association of Cambridge CC
   team: 2nd XI
-  team_url: https://tac.play-cricket.com/Teams/257098
-  ground_url: https://tac.play-cricket.com/grounds/53014
   ground: Reach cricket ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143915
+  division: CCA Junior League 2 North
+  team_url: https://tac.play-cricket.com/Teams/257098
   pc_ground: Reach cricket ground
-  pc_ground_id: ''
+  ground_url: https://tac.play-cricket.com/grounds/53014
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2757,17 +2754,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Abington CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Abington CC, Cambs
   team: 2nd XI
-  team_url: https://abington.play-cricket.com/Teams/29686
-  ground_url: https://abington.play-cricket.com/grounds/13558
   ground: Gt Abington
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://abington.play-cricket.com/Teams/29686
   pc_ground: Gt Abington
-  pc_ground_id: ''
+  ground_url: https://abington.play-cricket.com/grounds/13558
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2788,17 +2785,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Ashdon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ashdon CC
   team: 1st XI
-  team_url: https://ashdon.play-cricket.com/Teams/8145
-  ground_url: https://ashdon.play-cricket.com/grounds/12671
   ground: Waltons Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://ashdon.play-cricket.com/Teams/8145
   pc_ground: Waltons Park
-  pc_ground_id: ''
+  ground_url: https://ashdon.play-cricket.com/grounds/12671
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2819,17 +2816,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Ashwell CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ashwell CC
   team: 1st XI
-  team_url: https://ashwell.play-cricket.com/Teams/52157
-  ground_url: https://ashwell.play-cricket.com/grounds/2679
   ground: Ashwell Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://ashwell.play-cricket.com/Teams/52157
   pc_ground: Ashwell Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://ashwell.play-cricket.com/grounds/2679
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2850,17 +2847,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Aspenden, Standon and Puckeridge CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Aspenden, Standon and Puckeridge CC
   team: 1st XI
-  team_url: https://asandp.play-cricket.com/Teams/64325
-  ground_url: https://asandp.play-cricket.com/grounds/15318
   ground: The Green, Aspenden
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://asandp.play-cricket.com/Teams/64325
   pc_ground: The Green, Aspenden
-  pc_ground_id: ''
+  ground_url: https://asandp.play-cricket.com/grounds/15318
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2881,17 +2878,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Burrough Green CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Burrough Green CC
   team: 1st XI
-  team_url: https://burroughgreen.play-cricket.com/Teams/67522
-  ground_url: https://burroughgreen.play-cricket.com/grounds/16341
   ground: Burrough Green Cricket Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://burroughgreen.play-cricket.com/Teams/67522
   pc_ground: Burrough Green Cricket Pavilion
-  pc_ground_id: ''
+  ground_url: https://burroughgreen.play-cricket.com/grounds/16341
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2912,17 +2909,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Cambridge Old Monks CC
-  team: 3rd XI
-  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/403783
-  ground_url: https://cambridgeoldmonks.play-cricket.com/grounds/60266
-  ground: Calford Green
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Calford Green
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge Old Monks CC
+  team: 3rd XI
+  ground: Calford Green
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://cambridgeoldmonks.play-cricket.com/Teams/403783
+  pc_ground: Calford Green
+  ground_url: https://cambridgeoldmonks.play-cricket.com/grounds/60266
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2943,17 +2940,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Foxton Granta CC
-  team: 3rd XI
-  team_url: https://foxtongranta.play-cricket.com/Teams/297459
-  ground_url: https://foxtongranta.play-cricket.com/grounds/59077
-  ground: Cokenach Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Cokenach CC
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Foxton Granta CC
+  team: 3rd XI
+  ground: Cokenach Cricket Club
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://foxtongranta.play-cricket.com/Teams/297459
+  pc_ground: Cokenach CC
+  ground_url: https://foxtongranta.play-cricket.com/grounds/59077
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -2974,17 +2971,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Harlton CC
-  team: 1st XI
-  team_url: https://harlton.play-cricket.com/Teams/62414
-  ground_url: https://harlton.play-cricket.com/grounds/5983
-  ground: The Harlton Oval
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: The Harlton Oval
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Harlton CC
+  team: 1st XI
+  ground: The Harlton Oval
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://harlton.play-cricket.com/Teams/62414
+  pc_ground: The Harlton Oval
+  ground_url: https://harlton.play-cricket.com/grounds/5983
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3005,17 +3002,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
-  club: Helions Bumpstead CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Helions Bumpstead CC
   team: 1st XI
-  team_url: https://helionsbumpstead.play-cricket.com/Teams/52924
-  ground_url: ''
   ground: Helions Bumpstead Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143917
+  division: CCA Junior League 2 South
+  team_url: https://helionsbumpstead.play-cricket.com/Teams/52924
   pc_ground: Helions Bumpstead Recreation Ground
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3036,17 +3033,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Brampton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Brampton CC
   team: 1st XI
-  team_url: https://brampton.play-cricket.com/Teams/83212
-  ground_url: https://brampton.play-cricket.com/grounds/1092
   ground: Brampton Memorial Centre Playing Fields
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://brampton.play-cricket.com/Teams/83212
   pc_ground: Brampton Memorial Centre Playing Fields
-  pc_ground_id: ''
+  ground_url: https://brampton.play-cricket.com/grounds/1092
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3067,17 +3064,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Cambourne CC
-  team: 3rd XI
-  team_url: https://cambournecc.play-cricket.com/Teams/104360
-  ground_url: https://cambournecc.play-cricket.com/grounds/2721
-  ground: Lower Cambourne
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Lower Cambourne
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne CC
+  team: 3rd XI
+  ground: Lower Cambourne
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://cambournecc.play-cricket.com/Teams/104360
+  pc_ground: Lower Cambourne
+  ground_url: https://cambournecc.play-cricket.com/grounds/2721
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3098,17 +3095,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Cambridge St. Giles CC
-  team: 3rd XI
-  team_url: https://cambstgiles.play-cricket.com/Teams/113042
-  ground_url: https://cambstgiles.play-cricket.com/grounds/59562
-  ground: Caldecote Sports Pavillion
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Caldecote Sports Pavillion
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge St. Giles CC
+  team: 3rd XI
+  ground: Caldecote Sports Pavillion
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://cambstgiles.play-cricket.com/Teams/113042
+  pc_ground: Caldecote Sports Pavillion
+  ground_url: https://cambstgiles.play-cricket.com/grounds/59562
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3129,17 +3126,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Hemingford Park CC
-  team: 1st XI
-  team_url: https://hemingfordpark.play-cricket.com/Teams/144063
-  ground_url: https://hemingfordpark.play-cricket.com/grounds/14743
-  ground: Hemingford Park CC
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Hemingford Park CC
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Hemingford Park CC
+  team: 1st XI
+  ground: Hemingford Park CC
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://hemingfordpark.play-cricket.com/Teams/144063
+  pc_ground: Hemingford Park CC
+  ground_url: https://hemingfordpark.play-cricket.com/grounds/14743
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3160,17 +3157,17 @@
     2027/08/14: No Home
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Little Paxton CC
-  team: 1st XI
-  team_url: https://littlepaxton.play-cricket.com/Teams/111691
-  ground_url: https://littlepaxton.play-cricket.com/grounds/15701
-  ground: Little Paxton Playing Field
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Little Paxton Playing Field
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Little Paxton CC
+  team: 1st XI
+  ground: Little Paxton Playing Field
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://littlepaxton.play-cricket.com/Teams/111691
+  pc_ground: Little Paxton Playing Field
+  ground_url: https://littlepaxton.play-cricket.com/grounds/15701
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3191,17 +3188,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Northstowe and Longstanton Grasshoppers CC
-  team: 2nd XI
-  team_url: https://nandlgcc.play-cricket.com/Teams/427166
-  ground_url: ''
-  ground: Longstanton
-  alternative_grounds: Fen Ditton
-  max_consecutive: ''
-  pc_ground: Longstanton
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Northstowe and Longstanton Grasshoppers CC
+  team: 2nd XI
+  ground: Longstanton
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://nandlgcc.play-cricket.com/Teams/427166
+  pc_ground: Longstanton
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3222,17 +3219,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Over and Willingham CC
-  team: 1st XI
-  team_url: https://overandwillingham.play-cricket.com/Teams/299509
-  ground_url: https://overandwillingham.play-cricket.com/grounds/58237
-  ground: Over Green
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Over Green
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Fen Ditton
+- club: Over and Willingham CC
+  team: 1st XI
+  ground: Over Green
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://overandwillingham.play-cricket.com/Teams/299509
+  pc_ground: Over Green
+  ground_url: https://overandwillingham.play-cricket.com/grounds/58237
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3253,48 +3250,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 2 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: St Ives Town and Warboys CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: St Ives Town and Warboys CC
   team: 1st XI
-  team_url: https://stiveswarboys.play-cricket.com/Teams/238142
-  ground_url: https://stiveswarboys.play-cricket.com/grounds/54762
   ground: St Iv Outdoor Centre
-  alternative_grounds: Warboys Sportsfield
-  max_consecutive: ''
-  pc_ground: St Iv Outdoor Centre
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 2 West
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
-  club: Upwood CC
-  team: 2nd XI
-  team_url: https://upwood.play-cricket.com/Teams/11685
-  ground_url: https://upwood.play-cricket.com/grounds/10469
-  ground: Upwood Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Upwood Cricket Ground
-  pc_ground_id: ''
+  division: CCA Junior League 2 West
+  team_url: https://stiveswarboys.play-cricket.com/Teams/238142
+  pc_ground: St Iv Outdoor Centre
+  ground_url: https://stiveswarboys.play-cricket.com/grounds/54762
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3315,17 +3281,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Bluntisham CC
-  team: 2nd XI
-  team_url: https://bluntisham.play-cricket.com/Teams/41729
-  ground_url: https://bluntisham.play-cricket.com/grounds/13076
-  ground: Bluntisham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Bluntisham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Warboys Sportsfield
+- club: Upwood CC
+  team: 2nd XI
+  ground: Upwood Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143876
+  division: CCA Junior League 2 West
+  team_url: https://upwood.play-cricket.com/Teams/11685
+  pc_ground: Upwood Cricket Ground
+  ground_url: https://upwood.play-cricket.com/grounds/10469
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Bluntisham CC
+  team: 2nd XI
+  ground: Bluntisham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://bluntisham.play-cricket.com/Teams/41729
+  pc_ground: Bluntisham Recreation Ground
+  ground_url: https://bluntisham.play-cricket.com/grounds/13076
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3346,17 +3343,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Burwell and Exning CC
-  team: 3rd XI
-  team_url: https://burwellandexning.play-cricket.com/Teams/224866
-  ground_url: https://burwellandexning.play-cricket.com/grounds/52979
-  ground: Mingay Park
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Exning Estate
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Burwell and Exning CC
+  team: 3rd XI
+  ground: Mingay Park
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://burwellandexning.play-cricket.com/Teams/224866
+  pc_ground: Exning Estate
+  ground_url: https://burwellandexning.play-cricket.com/grounds/52979
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3377,17 +3374,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Cam Kerala CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cam Kerala CC
   team: 4th XI
-  team_url: https://camkerala.play-cricket.com/Teams/377629
-  ground_url: https://camkerala.play-cricket.com/grounds/58242
   ground: Fordham Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://camkerala.play-cricket.com/Teams/377629
   pc_ground: Fordham Cricket Ground
-  pc_ground_id: ''
+  ground_url: https://camkerala.play-cricket.com/grounds/58242
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -3408,17 +3405,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Cambridge Tamil Sangam CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge Tamil Sangam CC
   team: 2nd XI
-  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/377628
-  ground_url: ''
   ground: Waterbeach Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/377628
   pc_ground: Waterbeach Recreation Ground
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: ''
     2027/05/01: ''
@@ -3439,17 +3436,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Chippenham CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Chippenham CC, Cambs
   team: 2nd XI
-  team_url: https://chippenhamcc.play-cricket.com/Teams/156531
-  ground_url: https://chippenhamcc.play-cricket.com/grounds/9202
   ground: Chippenham Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://chippenhamcc.play-cricket.com/Teams/156531
   pc_ground: Chippenham Park
-  pc_ground_id: ''
+  ground_url: https://chippenhamcc.play-cricket.com/grounds/9202
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3470,17 +3467,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Little Downham CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Little Downham CC
   team: 1st XI
-  team_url: https://ldownham.play-cricket.com/Teams/53394
-  ground_url: ''
   ground: Little Downham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://ldownham.play-cricket.com/Teams/53394
   pc_ground: Little Downham Recreation Ground
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3501,17 +3498,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: March Town CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: March Town CC
   team: 2nd XI
-  team_url: https://marchtown.play-cricket.com/Teams/35166
-  ground_url: https://marchtown.play-cricket.com/grounds/10158
   ground: March Town Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://marchtown.play-cricket.com/Teams/35166
   pc_ground: March Town Cricket Club
-  pc_ground_id: ''
+  ground_url: https://marchtown.play-cricket.com/grounds/10158
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3532,48 +3529,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Needingworth CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Needingworth CC
   team: 1st XI
-  team_url: https://needingworth.play-cricket.com/Teams/60631
-  ground_url: https://needingworth.play-cricket.com/grounds/4570
   ground: Millfields
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Millfields
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 3 North
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
-  club: Ramsey CC, Hunts
+  division: CCA Junior League 3 North
+  team_url: https://needingworth.play-cricket.com/Teams/60631
+  pc_ground: Millfields
+  ground_url: https://needingworth.play-cricket.com/grounds/4570
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ramsey CC, Hunts
   team: 3rd XI
-  team_url: https://ramseycchunts.play-cricket.com/Teams/352262
-  ground_url: https://ramseycchunts.play-cricket.com/grounds/59822
   ground: Abbey College
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143927
+  division: CCA Junior League 3 North
+  team_url: https://ramseycchunts.play-cricket.com/Teams/352262
   pc_ground: The Cricketfield
-  pc_ground_id: ''
+  ground_url: https://ramseycchunts.play-cricket.com/grounds/59822
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3594,17 +3591,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Audley Wenden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Audley Wenden CC
   team: 2nd XI
-  team_url: https://audleywenden.play-cricket.com/Teams/377593
-  ground_url: https://audleywenden.play-cricket.com/grounds/60846
   ground: Wenden Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://audleywenden.play-cricket.com/Teams/377593
   pc_ground: Wenden Cricket Club
-  pc_ground_id: ''
+  ground_url: https://audleywenden.play-cricket.com/grounds/60846
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3625,17 +3622,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Barrington CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Barrington CC, Cambs
   team: 1st XI
-  team_url: https://barringtoncambs.play-cricket.com/Teams/8027
-  ground_url: https://barringtoncambs.play-cricket.com/grounds/11144
   ground: Barrington Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://barringtoncambs.play-cricket.com/Teams/8027
   pc_ground: Barrington Pavilion
-  pc_ground_id: ''
+  ground_url: https://barringtoncambs.play-cricket.com/grounds/11144
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3656,17 +3653,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Elmdon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Elmdon CC
   team: 1st XI
-  team_url: https://elmdoncc.play-cricket.com/Teams/51838
-  ground_url: https://elmdoncc.play-cricket.com/grounds/2714
   ground: Elmdon
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://elmdoncc.play-cricket.com/Teams/51838
   pc_ground: Elmdon
-  pc_ground_id: ''
+  ground_url: https://elmdoncc.play-cricket.com/grounds/2714
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3687,17 +3684,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Ickleton CC
-  team: 2nd XI
-  team_url: https://ickleton.play-cricket.com/Teams/239150
-  ground_url: https://ickleton.play-cricket.com/grounds/43879
-  ground: Ickleton Jubilee Oval
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Ickleton Jubilee Oval
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ickleton CC
+  team: 2nd XI
+  ground: Ickleton Jubilee Oval
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://ickleton.play-cricket.com/Teams/239150
+  pc_ground: Ickleton Jubilee Oval
+  ground_url: https://ickleton.play-cricket.com/grounds/43879
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3718,17 +3715,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Linton Village CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Linton Village CC
   team: 2nd XI
-  team_url: https://lintonvillage.play-cricket.com/Teams/10414
-  ground_url: https://lintonvillage.play-cricket.com/grounds/5934
   ground: Linton Recreation Ground
-  alternative_grounds: Weston Colville Cricket Ground
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://lintonvillage.play-cricket.com/Teams/10414
   pc_ground: Linton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://lintonvillage.play-cricket.com/grounds/5934
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3749,17 +3746,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Little Shelford CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Weston Colville Cricket Ground
+- club: Little Shelford CC
   team: 2nd XI
-  team_url: https://littleshelford.play-cricket.com/Teams/192204
-  ground_url: https://littleshelford.play-cricket.com/grounds/9216
   ground: The Wale
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://littleshelford.play-cricket.com/Teams/192204
   pc_ground: The Wale
-  pc_ground_id: ''
+  ground_url: https://littleshelford.play-cricket.com/grounds/9216
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3780,17 +3777,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Stapleford CC
-  team: 1st XI
-  team_url: https://staplefordcc.play-cricket.com/Teams/277194
-  ground_url: https://staplefordcc.play-cricket.com/grounds/57726
-  ground: Stapleford Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Stapleford Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Stapleford CC
+  team: 1st XI
+  ground: Stapleford Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://staplefordcc.play-cricket.com/Teams/277194
+  pc_ground: Stapleford Recreation Ground
+  ground_url: https://staplefordcc.play-cricket.com/grounds/57726
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3811,17 +3808,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Telugu Association of Cambridge CC
-  team: 3rd XI
-  team_url: https://tac.play-cricket.com/Teams/301364
-  ground_url: https://tac.play-cricket.com/grounds/57122
-  ground: Balsham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Balsham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Telugu Association of Cambridge CC
+  team: 3rd XI
+  ground: Balsham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://tac.play-cricket.com/Teams/301364
+  pc_ground: Balsham Recreation Ground
+  ground_url: https://tac.play-cricket.com/grounds/57122
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3842,17 +3839,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
-  club: Thriplow CC
-  team: 2nd XI
-  team_url: https://thriplow.play-cricket.com/Teams/51521
-  ground_url: https://thriplow.play-cricket.com/grounds/4585
-  ground: Thriplow
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Thriplow
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Thriplow CC
+  team: 2nd XI
+  ground: Thriplow
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143928
+  division: CCA Junior League 3 South
+  team_url: https://thriplow.play-cricket.com/Teams/51521
+  pc_ground: Thriplow
+  ground_url: https://thriplow.play-cricket.com/grounds/4585
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3873,17 +3870,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: No Play
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Bar Hill CC
-  team: 1st XI
-  team_url: https://barhill.play-cricket.com/Teams/13032
-  ground_url: https://barhill.play-cricket.com/grounds/7920
-  ground: Bar Hill
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Bar Hill
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Bar Hill CC
+  team: 1st XI
+  ground: Bar Hill
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://barhill.play-cricket.com/Teams/13032
+  pc_ground: Bar Hill
+  ground_url: https://barhill.play-cricket.com/grounds/7920
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3904,17 +3901,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Bassingbourn CC
-  team: 1st XI
-  team_url: https://bassingbourn.play-cricket.com/Teams/75094
-  ground_url: https://bassingbourn.play-cricket.com/grounds/8834
-  ground: Bassingbourn Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Bassingbourn Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Bassingbourn CC
+  team: 1st XI
+  ground: Bassingbourn Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://bassingbourn.play-cricket.com/Teams/75094
+  pc_ground: Bassingbourn Recreation Ground
+  ground_url: https://bassingbourn.play-cricket.com/grounds/8834
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3935,17 +3932,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Buckden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Buckden CC
   team: 2nd XI
-  team_url: https://buckden.play-cricket.com/Teams/40508
-  ground_url: https://buckden.play-cricket.com/grounds/54590
   ground: Buckden Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://buckden.play-cricket.com/Teams/40508
   pc_ground: Buckden Cricket Club
-  pc_ground_id: ''
+  ground_url: https://buckden.play-cricket.com/grounds/54590
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3966,17 +3963,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Cambourne Knights CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne Knights CC
   team: 1st XI
-  team_url: https://cambourneknights.play-cricket.com/Teams/394228
-  ground_url: ''
   ground: Bassingbourn Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://cambourneknights.play-cricket.com/Teams/394228
   pc_ground: Bassingbourn Recreation Ground
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -3997,17 +3994,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Elsworth CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Elsworth CC
   team: 1st XI
-  team_url: https://elsworth.play-cricket.com/Teams/54003
-  ground_url: https://elsworth.play-cricket.com/grounds/37079
   ground: Elsworth Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://elsworth.play-cricket.com/Teams/54003
   pc_ground: Elsworth Cricket Ground
-  pc_ground_id: ''
+  ground_url: https://elsworth.play-cricket.com/grounds/37079
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4028,17 +4025,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Longstowe CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Longstowe CC
   team: 1st XI
-  team_url: https://longstowe.play-cricket.com/Teams/12700
-  ground_url: https://longstowe.play-cricket.com/grounds/11825
   ground: Longstowe Village Hall
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://longstowe.play-cricket.com/Teams/12700
   pc_ground: Longstowe Village Hall
-  pc_ground_id: ''
+  ground_url: https://longstowe.play-cricket.com/grounds/11825
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4059,17 +4056,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Madingley CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Madingley CC
   team: 2nd XI
-  team_url: https://madingley.play-cricket.com/Teams/134617
-  ground_url: https://madingley.play-cricket.com/grounds/58436
   ground: Cambridge University Press
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://madingley.play-cricket.com/Teams/134617
   pc_ground: Cambridge University Press
-  pc_ground_id: ''
+  ground_url: https://madingley.play-cricket.com/grounds/58436
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4090,48 +4087,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 3 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Steeple Morden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Steeple Morden CC
   team: 1st XI
-  team_url: https://steeplemorden.play-cricket.com/Teams/62226
-  ground_url: ''
   ground: Steeple Morden
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Steeple Morden
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 3 West
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
-  club: Waresley CC
-  team: 2nd XI
-  team_url: https://waresley.play-cricket.com/Teams/38554
-  ground_url: https://waresley.play-cricket.com/grounds/9461
-  ground: Waresley Park Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Waresley Park Cricket Ground
-  pc_ground_id: ''
+  division: CCA Junior League 3 West
+  team_url: https://steeplemorden.play-cricket.com/Teams/62226
+  pc_ground: Steeple Morden
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4152,17 +4118,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Burwell and Exning CC
-  team: 4th XI
-  team_url: https://burwellandexning.play-cricket.com/Teams/352253
-  ground_url: ''
-  ground: Mingay Park
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Exning Estate
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Waresley CC
+  team: 2nd XI
+  ground: Waresley Park Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
+  division: CCA Junior League 3 West
+  team_url: https://waresley.play-cricket.com/Teams/38554
+  pc_ground: Waresley Park Cricket Ground
+  ground_url: https://waresley.play-cricket.com/grounds/9461
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Burwell and Exning CC
+  team: 4th XI
+  ground: Mingay Park
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://burwellandexning.play-cricket.com/Teams/352253
+  pc_ground: Exning Estate
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4183,17 +4180,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: No Play
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Cherry Hinton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cherry Hinton CC
   team: 2nd XI
-  team_url: https://cherryhinton.play-cricket.com/Teams/37745
-  ground_url: https://cherryhinton.play-cricket.com/grounds/6886
   ground: Stow-cum-Quy Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://cherryhinton.play-cricket.com/Teams/37745
   pc_ground: Stow-cum-Quy Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://cherryhinton.play-cricket.com/grounds/6886
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4214,48 +4211,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: City of Ely CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: City of Ely CC
   team: 3rd XI
-  team_url: https://cityofely.play-cricket.com/Teams/277192
-  ground_url: ''
   ground: Little Downham
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://cityofely.play-cricket.com/Teams/277192
   pc_ground: Little Downham
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Cottenham CC
-  team: 2nd XI
-  team_url: https://cottenham.play-cricket.com/Teams/43227
   ground_url: ''
-  ground: Cottenham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Cottenham Recreation Ground
-  pc_ground_id: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4276,17 +4242,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Isleham CC
-  team: 1st XI
-  team_url: https://isleham.play-cricket.com/Teams/58940
-  ground_url: https://isleham.play-cricket.com/grounds/3773
-  ground: Isleham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Isleham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cottenham CC
+  team: 2nd XI
+  ground: Cottenham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://cottenham.play-cricket.com/Teams/43227
+  pc_ground: Cottenham Recreation Ground
+  ground_url: ''
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Isleham CC
+  team: 1st XI
+  ground: Isleham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://isleham.play-cricket.com/Teams/58940
+  pc_ground: Isleham Recreation Ground
+  ground_url: https://isleham.play-cricket.com/grounds/3773
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4307,17 +4304,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Milton CC, Cambs
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Milton CC, Cambs
   team: 3rd XI
-  team_url: https://miltoncambs.play-cricket.com/Teams/9867
-  ground_url: https://miltoncambs.play-cricket.com/grounds/51122
   ground: North Lodge Park
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://miltoncambs.play-cricket.com/Teams/9867
   pc_ground: North Lodge Park
-  pc_ground_id: ''
+  ground_url: https://miltoncambs.play-cricket.com/grounds/51122
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4338,48 +4335,48 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: St Ives Town and Warboys CC
-  team: 2nd XI
-  team_url: https://stiveswarboys.play-cricket.com/Teams/238143
-  ground_url: https://stiveswarboys.play-cricket.com/grounds/54762
-  ground: St Iv Outdoor Centre
-  alternative_grounds: Warboys Sportsfield
+  pc_ground_id: ''
   max_consecutive: ''
-  pc_ground: St Iv Outdoor Centre
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Sutton CC, Cambs
-  team: 2nd XI
-  team_url: https://suttoncc.play-cricket.com/Teams/63724
-  ground_url: https://suttoncc.play-cricket.com/grounds/5909
-  ground: Sutton Cricket Club
   alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Sutton Cricket Club
+- club: St Ives Town and Warboys CC
+  team: 2nd XI
+  ground: St Iv Outdoor Centre
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://stiveswarboys.play-cricket.com/Teams/238143
+  pc_ground: St Iv Outdoor Centre
+  ground_url: https://stiveswarboys.play-cricket.com/grounds/54762
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Warboys Sportsfield
+- club: Sutton CC, Cambs
+  team: 2nd XI
+  ground: Sutton Cricket Club
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://suttoncc.play-cricket.com/Teams/63724
+  pc_ground: Sutton Cricket Club
+  ground_url: https://suttoncc.play-cricket.com/grounds/5909
   constraints:
     2027/04/24: No Play
     2027/05/01: No Home
@@ -4400,17 +4397,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
-  club: Wimblington CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wimblington CC
   team: 1st XI
-  team_url: https://wimblington.play-cricket.com/Teams/60486
-  ground_url: https://wimblington.play-cricket.com/grounds/4602
   ground: Parkfield
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143938
+  division: CCA Junior League 4 North
+  team_url: https://wimblington.play-cricket.com/Teams/60486
   pc_ground: Parkfield
-  pc_ground_id: ''
+  ground_url: https://wimblington.play-cricket.com/grounds/4602
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4431,17 +4428,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Audley Wenden CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Audley Wenden CC
   team: 3rd XI
-  team_url: https://audleywenden.play-cricket.com/Teams/401519
-  ground_url: https://audleywenden.play-cricket.com/grounds/60846
   ground: Wenden Cricket Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://audleywenden.play-cricket.com/Teams/401519
   pc_ground: Wenden Cricket Club
-  pc_ground_id: ''
+  ground_url: https://audleywenden.play-cricket.com/grounds/60846
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4462,17 +4459,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Buntingford CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Buntingford CC
   team: 2nd XI
-  team_url: https://buntingford.play-cricket.com/Teams/134497
-  ground_url: ''
   ground: Buntingford Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://buntingford.play-cricket.com/Teams/134497
   pc_ground: Buntingford Pavilion
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4493,17 +4490,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Elmdon CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Elmdon CC
   team: 2nd XI
-  team_url: https://elmdoncc.play-cricket.com/Teams/51839
-  ground_url: https://elmdoncc.play-cricket.com/grounds/2714
   ground: Elmdon
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://elmdoncc.play-cricket.com/Teams/51839
   pc_ground: Elmdon
-  pc_ground_id: ''
+  ground_url: https://elmdoncc.play-cricket.com/grounds/2714
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4524,17 +4521,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Fulbourn Institute CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Fulbourn Institute CC
   team: 2nd XI
-  team_url: https://fulbourninstitute.play-cricket.com/Teams/32551
-  ground_url: https://fulbourninstitute.play-cricket.com/grounds/9770
   ground: Fulbourn Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://fulbourninstitute.play-cricket.com/Teams/32551
   pc_ground: Fulbourn Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://fulbourninstitute.play-cricket.com/grounds/9770
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4555,17 +4552,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Newton CC, Cambs
-  team: 1st XI
-  team_url: https://newton.play-cricket.com/Teams/51240
-  ground_url: https://newton.play-cricket.com/grounds/32992
-  ground: Newton Cricket Pitch
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Newton Cricket Pitch
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Newton CC, Cambs
+  team: 1st XI
+  ground: Newton Cricket Pitch
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://newton.play-cricket.com/Teams/51240
+  pc_ground: Newton Cricket Pitch
+  ground_url: https://newton.play-cricket.com/grounds/32992
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4586,17 +4583,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Royston CC, Cambs
-  team: 2nd XI
-  team_url: https://royston.play-cricket.com/Teams/145895
-  ground_url: https://royston.play-cricket.com/grounds/137
-  ground: Therfield Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Therfield Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Royston CC, Cambs
+  team: 2nd XI
+  ground: Therfield Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://royston.play-cricket.com/Teams/145895
+  pc_ground: Therfield Recreation Ground
+  ground_url: https://royston.play-cricket.com/grounds/137
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4617,17 +4614,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Sawston and Babraham CC
-  team: 4th XI
-  team_url: https://sawstonbabraham.play-cricket.com/Teams/180944
-  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47497
-  ground: Babraham Pavilion
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Babraham Pavilion
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Sawston and Babraham CC
+  team: 4th XI
+  ground: Babraham Pavilion
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://sawstonbabraham.play-cricket.com/Teams/180944
+  pc_ground: Babraham Pavilion
+  ground_url: https://sawstonbabraham.play-cricket.com/grounds/47497
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4648,17 +4645,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
-  club: Stapleford CC
-  team: 2nd XI
-  team_url: https://staplefordcc.play-cricket.com/Teams/352264
-  ground_url: https://staplefordcc.play-cricket.com/grounds/57726
-  ground: Stapleford Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Stapleford Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Stapleford CC
+  team: 2nd XI
+  ground: Stapleford Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143941
+  division: CCA Junior League 4 South
+  team_url: https://staplefordcc.play-cricket.com/Teams/352264
+  pc_ground: Stapleford Recreation Ground
+  ground_url: https://staplefordcc.play-cricket.com/grounds/57726
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4679,17 +4676,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Cambourne CC
-  team: 4th XI
-  team_url: https://cambournecc.play-cricket.com/Teams/146076
-  ground_url: https://cambournecc.play-cricket.com/grounds/2721
-  ground: Lower Cambourne
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Lower Cambourne
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne CC
+  team: 4th XI
+  ground: Lower Cambourne
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://cambournecc.play-cricket.com/Teams/146076
+  pc_ground: Lower Cambourne
+  ground_url: https://cambournecc.play-cricket.com/grounds/2721
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4710,17 +4707,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Cambridge NCI CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge NCI CC
   team: 4th XI
-  team_url: https://ncissc.play-cricket.com/Teams/56245
-  ground_url: https://ncissc.play-cricket.com/grounds/11904
   ground: Parkers Piece
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://ncissc.play-cricket.com/Teams/56245
   pc_ground: Parkers Piece
-  pc_ground_id: ''
+  ground_url: https://ncissc.play-cricket.com/grounds/11904
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4741,17 +4738,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Cambridge St. Giles CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge St. Giles CC
   team: 4th XI
-  team_url: https://cambstgiles.play-cricket.com/Teams/352263
-  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   ground: Caldecote Sports Pavillion
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://cambstgiles.play-cricket.com/Teams/352263
   pc_ground: Caldecote Sports Pavillion
-  pc_ground_id: ''
+  ground_url: https://cambstgiles.play-cricket.com/grounds/13335
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4772,17 +4769,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Cambridge Tamil Sangam CC
-  team: 3rd XI
-  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/427194
-  ground_url: ''
-  ground: Calford Green
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Calford Green
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambridge Tamil Sangam CC
+  team: 3rd XI
+  ground: Calford Green
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://cambridgetamilsangam.play-cricket.com/Teams/427194
+  pc_ground: Calford Green
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4803,17 +4800,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Comberton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Comberton CC
   team: 1st XI
-  team_url: https://comberton.play-cricket.com/Teams/47643
-  ground_url: https://comberton.play-cricket.com/grounds/8801
   ground: Comberton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://comberton.play-cricket.com/Teams/47643
   pc_ground: Comberton Recreation Ground
-  pc_ground_id: ''
+  ground_url: https://comberton.play-cricket.com/grounds/8801
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4834,79 +4831,79 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Coton CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Coton CC
   team: 2nd XI
-  team_url: https://coton.play-cricket.com/Teams/427277
-  ground_url: ''
   ground: Coton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://coton.play-cricket.com/Teams/427277
   pc_ground: Coton Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Haslingfield CC
-  team: 1st XI
-  team_url: https://haslingfield.play-cricket.com/Teams/60482
-  ground_url: https://haslingfield.play-cricket.com/grounds/11237
-  ground: Haslingfield Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Haslingfield Recreation Ground
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Northstowe and Longstanton Grasshoppers CC
-  team: 3rd XI
-  team_url: https://nandlgcc.play-cricket.com/Teams/427192
   ground_url: ''
-  ground: Longstanton
-  alternative_grounds: Fen Ditton
-  max_consecutive: ''
-  pc_ground: Longstanton
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Haslingfield CC
+  team: 1st XI
+  ground: Haslingfield Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://haslingfield.play-cricket.com/Teams/60482
+  pc_ground: Haslingfield Recreation Ground
+  ground_url: https://haslingfield.play-cricket.com/grounds/11237
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Northstowe and Longstanton Grasshoppers CC
+  team: 3rd XI
+  ground: Longstanton
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://nandlgcc.play-cricket.com/Teams/427192
+  pc_ground: Longstanton
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4927,17 +4924,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 4 West
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
-  club: Serandib CC
-  team: 2nd XI
-  team_url: https://serandib.play-cricket.com/Teams/427193
-  ground_url: ''
-  ground: Papworth Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Papworth Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Fen Ditton
+- club: Serandib CC
+  team: 2nd XI
+  ground: Papworth Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143942
+  division: CCA Junior League 4 West
+  team_url: https://serandib.play-cricket.com/Teams/427193
+  pc_ground: Papworth Recreation Ground
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4958,17 +4955,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Cambourne CC
-  team: 5th XI
-  team_url: https://cambournecc.play-cricket.com/Teams/355130
-  ground_url: https://cambournecc.play-cricket.com/grounds/2721
-  ground: Lower Cambourne
-  alternative_grounds: Fowlmere Village Hall
-  max_consecutive: ''
-  pc_ground: Lower Cambourne
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Cambourne CC
+  team: 5th XI
+  ground: Lower Cambourne
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://cambournecc.play-cricket.com/Teams/355130
+  pc_ground: Lower Cambourne
+  ground_url: https://cambournecc.play-cricket.com/grounds/2721
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -4989,17 +4986,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Chatteris CC
-  team: 2nd XI
-  team_url: https://chatteriscc.play-cricket.com/Teams/50181
-  ground_url: https://chatteriscc.play-cricket.com/grounds/48356
-  ground: Chatteris Cricket Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Chatteris Cricket Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Fowlmere Village Hall
+- club: Chatteris CC
+  team: 2nd XI
+  ground: Chatteris Cricket Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://chatteriscc.play-cricket.com/Teams/50181
+  pc_ground: Chatteris Cricket Ground
+  ground_url: https://chatteriscc.play-cricket.com/grounds/48356
   constraints:
     2027/04/24: No Play
     2027/05/01: No Home
@@ -5020,17 +5017,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Girton CC
-  team: 2nd XI
-  team_url: https://girton.play-cricket.com/Teams/42060
-  ground_url: https://girton.play-cricket.com/grounds/6670
-  ground: Girton Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Girton Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Girton CC
+  team: 2nd XI
+  ground: Girton Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://girton.play-cricket.com/Teams/42060
+  pc_ground: Girton Recreation Ground
+  ground_url: https://girton.play-cricket.com/grounds/6670
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5051,17 +5048,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Haddenham CC, Cambs
-  team: 2nd XI
-  team_url: https://haddenhamcambs.play-cricket.com/Teams/403761
-  ground_url: https://haddenhamcambs.play-cricket.com/grounds/56316
-  ground: Haddenham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Haddenham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Haddenham CC, Cambs
+  team: 2nd XI
+  ground: Haddenham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://haddenhamcambs.play-cricket.com/Teams/403761
+  pc_ground: Haddenham Recreation Ground
+  ground_url: https://haddenhamcambs.play-cricket.com/grounds/56316
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5082,17 +5079,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Over and Willingham CC
-  team: 2nd XI
-  team_url: https://overandwillingham.play-cricket.com/Teams/299510
-  ground_url: https://overandwillingham.play-cricket.com/grounds/58238
-  ground: Willingham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Willingham Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Over and Willingham CC
+  team: 2nd XI
+  ground: Willingham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://overandwillingham.play-cricket.com/Teams/299510
+  pc_ground: Willingham Recreation Ground
+  ground_url: https://overandwillingham.play-cricket.com/grounds/58238
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5113,17 +5110,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Ramsey CC, Hunts
-  team: 4th XI
-  team_url: https://ramseycchunts.play-cricket.com/Teams/403785
-  ground_url: ''
-  ground: Abbey College
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: The Cricketfield
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Ramsey CC, Hunts
+  team: 4th XI
+  ground: Abbey College
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://ramseycchunts.play-cricket.com/Teams/403785
+  pc_ground: The Cricketfield
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5144,17 +5141,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Wilburton CC
-  team: 2nd XI
-  team_url: https://wilburton.play-cricket.com/Teams/146078
-  ground_url: https://wilburton.play-cricket.com/grounds/2191
-  ground: The Piece Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: The Piece Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wilburton CC
+  team: 2nd XI
+  ground: The Piece Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://wilburton.play-cricket.com/Teams/146078
+  pc_ground: The Piece Ground
+  ground_url: https://wilburton.play-cricket.com/grounds/2191
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5175,17 +5172,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 North
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
-  club: Wisbech Town CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wisbech Town CC
   team: 4th XI
-  team_url: https://wisbech.play-cricket.com/Teams/81963
-  ground_url: https://wisbech.play-cricket.com/grounds/11646
   ground: Wisbech Town CC - 1
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143944
+  division: CCA Junior League 5 North
+  team_url: https://wisbech.play-cricket.com/Teams/81963
   pc_ground: Wisbech Town CC
-  pc_ground_id: ''
+  ground_url: https://wisbech.play-cricket.com/grounds/11646
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5206,17 +5203,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Birchanger CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Birchanger CC
   team: 2nd XI
-  team_url: https://birchanger.play-cricket.com/Teams/71201
-  ground_url: ''
   ground: Birchanger Sports Club
-  alternative_grounds: ''
-  max_consecutive: ''
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://birchanger.play-cricket.com/Teams/71201
   pc_ground: Birchanger Sports Club
-  pc_ground_id: ''
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5237,17 +5234,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Camden CC
-  team: 2nd XI
-  team_url: https://camden.play-cricket.com/Teams/194665
-  ground_url: https://camden.play-cricket.com/grounds/38883
-  ground: Eversden
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Eversden
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Camden CC
+  team: 2nd XI
+  ground: Eversden
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://camden.play-cricket.com/Teams/194665
+  pc_ground: Eversden
+  ground_url: https://camden.play-cricket.com/grounds/38883
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5268,17 +5265,17 @@
     2027/08/14: ''
     2027/08/21: No Home
     2027/08/28: No Play
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Newmarket CC
-  team: 3rd XI
-  team_url: https://newmarketcricketclub.play-cricket.com/Teams/399715
-  ground_url: ''
-  ground: Thurlow
-  alternative_grounds: Dullingham Sports Field
-  max_consecutive: ''
-  pc_ground: Thurlow
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Newmarket CC
+  team: 3rd XI
+  ground: Thurlow
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://newmarketcricketclub.play-cricket.com/Teams/399715
+  pc_ground: Thurlow
+  ground_url: ''
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5299,17 +5296,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Newport CC, Essex
-  team: 1st XI
-  team_url: https://newportessex.play-cricket.com/Teams/48330
-  ground_url: https://newportessex.play-cricket.com/grounds/61143
-  ground: Newport Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Newport Recreation Ground
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: Dullingham Sports Field
+- club: Newport CC, Essex
+  team: 1st XI
+  ground: Newport Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://newportessex.play-cricket.com/Teams/48330
+  pc_ground: Newport Recreation Ground
+  ground_url: https://newportessex.play-cricket.com/grounds/61143
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5330,17 +5327,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Saffron Walden CC
-  team: 4th XI
-  team_url: https://saffronwalden.play-cricket.com/Teams/68750
-  ground_url: https://saffronwalden.play-cricket.com/grounds/3112
-  ground: SWCHS
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: SWCHS
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Saffron Walden CC
+  team: 4th XI
+  ground: SWCHS
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://saffronwalden.play-cricket.com/Teams/68750
+  pc_ground: SWCHS
+  ground_url: https://saffronwalden.play-cricket.com/grounds/3112
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5361,17 +5358,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: No Home
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Thriplow CC
-  team: 3rd XI
-  team_url: https://thriplow.play-cricket.com/Teams/78712
-  ground_url: https://thriplow.play-cricket.com/grounds/26268
-  ground: Fowlmere Village Hall
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Fowlmere Village Hall
   pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Thriplow CC
+  team: 3rd XI
+  ground: Fowlmere Village Hall
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://thriplow.play-cricket.com/Teams/78712
+  pc_ground: Fowlmere Village Hall
+  ground_url: https://thriplow.play-cricket.com/grounds/26268
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5392,48 +5389,17 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
-- division: CCA Junior League 5 South
-  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Whittlesford CC
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Whittlesford CC
   team: 2nd XI
-  team_url: https://whittlesford.play-cricket.com/Teams/34245
-  ground_url: https://whittlesford.play-cricket.com/grounds/9240
   ground: The Lawn
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: The Lawn
-  pc_ground_id: ''
-  constraints:
-    2027/04/24: No Play
-    2027/05/01: ''
-    2027/05/08: ''
-    2027/05/15: ''
-    2027/05/22: ''
-    2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
-    2027/06/19: ''
-    2027/06/26: ''
-    2027/07/03: ''
-    2027/07/10: ''
-    2027/07/17: ''
-    2027/07/24: ''
-    2027/07/31: ''
-    2027/08/07: ''
-    2027/08/14: ''
-    2027/08/21: ''
-    2027/08/28: ''
-- division: CCA Junior League 5 South
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
-  club: Wilbrahams CC
-  team: 2nd XI
-  team_url: https://wilbrahams.play-cricket.com/Teams/377631
-  ground_url: ''
-  ground: Wilbraham Recreation Ground
-  alternative_grounds: ''
-  max_consecutive: ''
-  pc_ground: Wilbraham Recreation Ground
-  pc_ground_id: ''
+  division: CCA Junior League 5 South
+  team_url: https://whittlesford.play-cricket.com/Teams/34245
+  pc_ground: The Lawn
+  ground_url: https://whittlesford.play-cricket.com/grounds/9240
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
@@ -5454,3 +5420,37 @@
     2027/08/14: ''
     2027/08/21: ''
     2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''
+- club: Wilbrahams CC
+  team: 2nd XI
+  ground: Wilbraham Recreation Ground
+  div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143945
+  division: CCA Junior League 5 South
+  team_url: https://wilbrahams.play-cricket.com/Teams/377631
+  pc_ground: Wilbraham Recreation Ground
+  ground_url: ''
+  constraints:
+    2027/04/24: No Play
+    2027/05/01: ''
+    2027/05/08: ''
+    2027/05/15: ''
+    2027/05/22: ''
+    2027/05/29: ''
+    2027/06/05: ''
+    2027/06/12: ''
+    2027/06/19: ''
+    2027/06/26: ''
+    2027/07/03: ''
+    2027/07/10: ''
+    2027/07/17: ''
+    2027/07/24: ''
+    2027/07/31: ''
+    2027/08/07: ''
+    2027/08/14: ''
+    2027/08/21: ''
+    2027/08/28: ''
+  pc_ground_id: ''
+  max_consecutive: ''
+  alternative_grounds: ''

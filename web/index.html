@@ -88,11 +88,7 @@
         }
         const user = await res.json();
         localStorage.setItem("cca_user", JSON.stringify(user));
-        if (user.role === "team") {
-          window.location.href = "/team";
-        } else {
-          showApp(user);
-        }
+        showApp(user);
       } catch(e) {
         errEl.textContent = "Sign-in failed: " + e.message;
       }
@@ -117,11 +113,7 @@
     window.addEventListener("load", () => {
       const saved = localStorage.getItem("cca_user");
       if (saved) {
-        try {
-          const user = JSON.parse(saved);
-          if (user.role === "team") { window.location.href = "/team"; return; }
-          showApp(user);
-        } catch {}
+        try { showApp(JSON.parse(saved)); } catch {}
       }
     });
   </script>
