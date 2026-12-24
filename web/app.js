@@ -1708,6 +1708,9 @@ function renderResultsTab() {
        <option value="">${placeholder}</option>
      </select>`;
   return `
+    <div id="solving-banner-results" style="display:none;background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:8px 14px;margin-bottom:12px;font-size:13px;color:#854d0e">
+      ⏳ Solver is still running — results shown are from the latest completed phase and will update automatically.
+    </div>
     <div class="card">
       <div class="card-title">Results</div>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center">
@@ -1761,7 +1764,12 @@ async function loadResultsSummary() {
   const el = document.getElementById("results-table");
   if (!el) return;
   try {
-    const res = await api("GET", `/seasons/${state.currentYear}/results/fixtures`);
+    const [res, st] = await Promise.all([
+      api("GET", `/seasons/${state.currentYear}/results/fixtures`),
+      api("GET", `/seasons/${state.currentYear}/solve/status`).catch(() => ({})),
+    ]);
+    const banner = document.getElementById("solving-banner-results");
+    if (banner) banner.style.display = st.status === "running" ? "" : "none";
     if (!res.available || !res.fixtures.length) {
       el.textContent = "No results yet — run the solver first.";
       return;
@@ -1889,6 +1897,9 @@ function renderFixtureTable() {
 // ---------------------------------------------------------------------------
 function renderQualityTab() {
   return `
+    <div id="solving-banner-quality" style="display:none;background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:8px 14px;margin-bottom:12px;font-size:13px;color:#854d0e">
+      ⏳ Solver is still running — results shown are from the latest completed phase and will update automatically.
+    </div>
     <div class="card">
       <div class="card-title">Schedule Quality</div>
       <p class="text-sm" style="margin-bottom:12px">
@@ -1903,7 +1914,12 @@ async function loadQuality(silent = false) {
   const el = document.getElementById("quality-content");
   if (!el) return;
   try {
-    const res = await api("GET", `/seasons/${state.currentYear}/results/quality`);
+    const [res, st] = await Promise.all([
+      api("GET", `/seasons/${state.currentYear}/results/quality`),
+      api("GET", `/seasons/${state.currentYear}/solve/status`).catch(() => ({})),
+    ]);
+    const banner = document.getElementById("solving-banner-quality");
+    if (banner) banner.style.display = st.status === "running" ? "" : "none";
     if (!res.available) {
       if (!silent) el.textContent = "No results yet — run the solver first.";
       return;
