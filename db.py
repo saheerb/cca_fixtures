@@ -6,6 +6,13 @@ import json
 import os
 from typing import Optional
 
+# Load .env if present (local dev)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 _conn = None
 
 
