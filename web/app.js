@@ -2331,12 +2331,12 @@ function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 async function init() {
   await loadSeasons();
   const saved = localStorage.getItem("selectedYear");
-  if (saved) {
-    const year = parseInt(saved);
-    if (state.seasons.find(s => s.year === year)) {
-      await selectSeason(year);
-      return;
-    }
+  const year = saved ? parseInt(saved) : null;
+  const target = (year && state.seasons.find(s => s.year === year))
+    || state.seasons[0]; // auto-select most recent
+  if (target) {
+    await selectSeason(target.year);
+    return;
   }
   renderMain();
 }
