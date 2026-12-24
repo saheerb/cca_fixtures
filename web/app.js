@@ -1367,6 +1367,7 @@ function renderDiagnoseTab() {
 
 let solveEventSource = null;
 let qualityPollTimer = null;
+let resultsPollTimer = null;
 
 async function startSolve() {
   const btn = document.getElementById("btn-solve");
@@ -1390,7 +1391,9 @@ async function startSolve() {
     btn.disabled = false;
     if (stopBtn) stopBtn.style.display = "none";
     if (qualityPollTimer) { clearInterval(qualityPollTimer); qualityPollTimer = null; }
+    if (resultsPollTimer) { clearInterval(resultsPollTimer); resultsPollTimer = null; }
     loadQuality(true);
+    loadResultsSummary();
   };
 
   try {
@@ -1415,6 +1418,8 @@ async function startSolve() {
   solveEventSource = new EventSource(streamUrl);
   if (qualityPollTimer) clearInterval(qualityPollTimer);
   qualityPollTimer = setInterval(() => loadQuality(true), 10000);
+  if (resultsPollTimer) clearInterval(resultsPollTimer);
+  resultsPollTimer = setInterval(() => loadResultsSummary(), 10000);
   solveEventSource.onmessage = (e) => {
     const line = e.data;
     if (line.startsWith("__DONE__")) {
