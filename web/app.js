@@ -44,6 +44,7 @@ const TAB_ROLES = {
   results:     ["admin", "constraint_editor", "reader"],
   quality:     ["admin", "constraint_editor", "reader"],
   constraints: ["admin", "constraint_editor", "reader"],
+  settings:    ["admin"],
 };
 
 function allowedTabs() {
@@ -360,6 +361,7 @@ function renderTab() {
     case "results":  el.innerHTML = renderResultsTab(); loadResultsSummary(); break;
     case "quality":      el.innerHTML = renderQualityTab(); loadQuality(); break;
     case "constraints":  el.innerHTML = renderConstraintsTab(); loadConstraintsAnalysis(); break;
+    case "settings":     el.innerHTML = renderSettingsTab(); loadSettings(); break;
   }
 }
 
@@ -1858,6 +1860,110 @@ function renderConstraintsTable() {
     <thead>${header}</thead>
     <tbody>${tableRows}</tbody>
   </table></div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Settings tab
+// ---------------------------------------------------------------------------
+let _settingsRoles = null;
+
+function renderSettingsTab() {
+  return `
+    <div class="tab-section">
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:16px">User Roles</h3>
+      <div id="settings-content" style="max-width:560px">Loading…</div>
+    </div>`;
+}
+
+async function loadSettings() {
+  const el = document.getElementById("settings-content");
+  if (!el) return;
+  try {
+    _settingsRoles = await api("GET", `/seasons/${state.currentYear}/roles`);
+    renderSettingsRoles();
+  } catch (e) {
+    el.textContent = "Failed to load: " + e.message;
+  }
+}
+
+function renderSettingsRoles() {
+  const el = document.getElementById("settings-content");
+  if (!el || !_settingsRoles) return;
+  const ROLE_LABELS = { admin: "Admin", constraint_editor: "Constraint Editor", reader: "Reader" };
+  const rows = Object.entries(_settingsRoles).flatMap(([role, emails]) =>
+    (emails || []).map(email => ({ email, role }))
+  ).sort((a, b) => a.email.localeCompare(b.email));
+
+  el.innerHTML = `
+    <table style="width:100%;border-collapse:collapse;margin-bottom:20px">
+      <thead>
+        <tr style="border-bottom:2px solid #dee2e6;text-align:left">
+          <th style="padding:8px 12px;font-size:13px;font-weight:600">Email</th>
+          <th style="padding:8px 12px;font-size:13px;font-weight:600">Role</th>
+          <th style="padding:8px 12px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(({ email, role }) => `
+          <tr style="border-bottom:1px solid #f0f0f0">
+            <td style="padding:8px 12px;font-size:13px">${email}</td>
+            <td style="padding:8px 12px;font-size:13px">${ROLE_LABELS[role] || role}</td>
+            <td style="padding:8px 12px;text-align:right">
+              <button onclick="removeSettingsUser('${email}')"
+                style="background:none;border:1px solid #dee2e6;border-radius:4px;padding:2px 10px;font-size:12px;cursor:pointer;color:#dc3545">
+                Remove
+              </button>
+            </td>
+          </tr>`).join("")}
+      </tbody>
+    </table>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input id="settings-email" type="email" placeholder="email@example.com"
+        style="flex:1;min-width:200px;padding:6px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
+      <select id="settings-role" style="padding:6px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
+        <option value="admin">Admin</option>
+        <option value="constraint_editor" selected>Constraint Editor</option>
+        <option value="reader">Reader</option>
+      </select>
+      <button class="btn btn-primary" onclick="addSettingsUser()" style="white-space:nowrap">Add User</button>
+    </div>
+    <div id="settings-status" style="font-size:13px;margin-top:10px"></div>`;
+}
+
+function removeSettingsUser(email) {
+  if (!_settingsRoles) return;
+  for (const role of Object.keys(_settingsRoles)) {
+    _settingsRoles[role] = (_settingsRoles[role] || []).filter(e => e !== email);
+  }
+  saveSettings();
+}
+
+async function addSettingsUser() {
+  const email = document.getElementById("settings-email").value.trim().toLowerCase();
+  const role  = document.getElementById("settings-role").value;
+  if (!email) return;
+  if (!_settingsRoles) _settingsRoles = { admin: [], constraint_editor: [], reader: [] };
+  // Remove from any existing role first
+  for (const r of Object.keys(_settingsRoles)) {
+    _settingsRoles[r] = (_settingsRoles[r] || []).filter(e => e !== email);
+  }
+  _settingsRoles[role] = [...(_settingsRoles[role] || []), email];
+  document.getElementById("settings-email").value = "";
+  await saveSettings();
+}
+
+async function saveSettings() {
+  const status = document.getElementById("settings-status");
+  if (status) { status.textContent = "Saving…"; status.className = ""; }
+  try {
+    _settingsRoles = await api("PUT", `/seasons/${state.currentYear}/roles`, { roles: _settingsRoles });
+    renderSettingsRoles();
+    const s = document.getElementById("settings-status");
+    if (s) { s.textContent = "Saved"; s.className = "text-success"; setTimeout(() => { if (s) s.textContent = ""; }, 2000); }
+  } catch (e) {
+    const s = document.getElementById("settings-status");
+    if (s) { s.textContent = "Error: " + e.message; s.className = "text-error"; }
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -403,6 +403,24 @@ async def get_season(year: int):
     return read_season(year)
 
 
+@app.get("/api/seasons/{year}/roles")
+async def get_roles(year: int):
+    season = read_season(year)
+    return season.get("roles", {"admin": [], "constraint_editor": [], "reader": []})
+
+
+@app.put("/api/seasons/{year}/roles")
+async def put_roles(year: int, body: dict):
+    season = read_season(year)
+    roles = body.get("roles", {})
+    # Normalise — lowercase emails, remove blanks
+    for role in roles:
+        roles[role] = [e.strip().lower() for e in (roles[role] or []) if e.strip()]
+    season["roles"] = roles
+    write_season(year, season)
+    return roles
+
+
 @app.delete("/api/seasons/{year}", status_code=204)
 async def delete_season(year: int):
     d = season_dir(year)
