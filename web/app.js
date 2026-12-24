@@ -1506,10 +1506,12 @@ function renderResultsTab() {
     <div class="card">
       <div class="card-title">Results</div>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center">
-        ${sel("results-div-sel",    "Division", "All divisions")}
-        ${sel("results-ground-sel", "Ground",   "All grounds")}
-        ${sel("results-club-sel",   "Club",     "All clubs")}
-        ${sel("results-team-sel",   "Team",     "All teams")}
+        ${sel("results-div-sel",    "Division",  "All divisions")}
+        ${sel("results-ground-sel", "Ground",    "All grounds")}
+        ${sel("results-club-sel",   "Club",      "All clubs")}
+        ${sel("results-team-sel",   "Team",      "All teams")}
+        ${sel("results-home-sel",   "Home team", "Any home")}
+        ${sel("results-away-sel",   "Away team", "Any away")}
         <input id="results-search" type="text" placeholder="Search…" oninput="renderFixtureTable()"
           style="padding:4px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px;width:160px">
         <button onclick="clearResultsFilters()" class="btn" style="font-size:12px;padding:4px 10px">Clear</button>
@@ -1543,7 +1545,7 @@ function _populateSel(id, values) {
 }
 
 function clearResultsFilters() {
-  ["results-div-sel","results-ground-sel","results-club-sel","results-team-sel"].forEach(id => {
+  ["results-div-sel","results-ground-sel","results-club-sel","results-team-sel","results-home-sel","results-away-sel"].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = "";
   });
   const s = document.getElementById("results-search"); if (s) s.value = "";
@@ -1586,12 +1588,14 @@ function sortFixtures(col) {
   renderFixtureTable();
 }
 
-function _applyFilters(data, { div, ground, club, team, search }) {
+function _applyFilters(data, { div, ground, club, team, home, away, search }) {
   let rows = data;
   if (div)    rows = rows.filter(r => r.Division === div);
   if (ground) rows = rows.filter(r => r.Ground === ground);
   if (club)   rows = rows.filter(r => _clubOf(r.Home||"") === club || _clubOf(r.Away||"") === club);
   if (team)   rows = rows.filter(r => r.Home === team || r.Away === team);
+  if (home)   rows = rows.filter(r => r.Home === home);
+  if (away)   rows = rows.filter(r => r.Away === away);
   if (search) rows = rows.filter(r =>
     ["Home","Away","Ground","Division","Date"].some(k => (r[k]||"").toLowerCase().includes(search))
   );
@@ -1603,28 +1607,36 @@ function renderFixtureTable() {
   const groundFilter = document.getElementById("results-ground-sel")?.value || "";
   const clubFilter   = document.getElementById("results-club-sel")?.value   || "";
   const teamFilter   = document.getElementById("results-team-sel")?.value   || "";
+  const homeFilter   = document.getElementById("results-home-sel")?.value   || "";
+  const awayFilter   = document.getElementById("results-away-sel")?.value   || "";
   const search = (document.getElementById("results-search")?.value || "").toLowerCase();
   const el = document.getElementById("results-table");
   if (!el) return;
 
-  const active = { div: divFilter, ground: groundFilter, club: clubFilter, team: teamFilter, search };
+  const active = { div: divFilter, ground: groundFilter, club: clubFilter, team: teamFilter, home: homeFilter, away: awayFilter, search };
 
   // Cascade: repopulate each dropdown from data filtered by all OTHER active filters
   const withoutDiv    = _applyFilters(_fixtureData, { ...active, div: "" });
   const withoutGround = _applyFilters(_fixtureData, { ...active, ground: "" });
   const withoutClub   = _applyFilters(_fixtureData, { ...active, club: "" });
   const withoutTeam   = _applyFilters(_fixtureData, { ...active, team: "" });
+  const withoutHome   = _applyFilters(_fixtureData, { ...active, home: "" });
+  const withoutAway   = _applyFilters(_fixtureData, { ...active, away: "" });
 
   _populateSel("results-div-sel",    [...new Set(withoutDiv.map(r => r.Division))].sort());
   _populateSel("results-ground-sel", [...new Set(withoutGround.map(r => r.Ground).filter(Boolean))].sort());
   _populateSel("results-club-sel",   [...new Set(withoutClub.flatMap(r => [_clubOf(r.Home||""), _clubOf(r.Away||"")]).filter(Boolean))].sort());
   _populateSel("results-team-sel",   [...new Set(withoutTeam.flatMap(r => [r.Home||"", r.Away||""]).filter(Boolean))].sort());
+  _populateSel("results-home-sel",   [...new Set(withoutHome.map(r => r.Home).filter(Boolean))].sort());
+  _populateSel("results-away-sel",   [...new Set(withoutAway.map(r => r.Away).filter(Boolean))].sort());
 
   // Restore selections (repopulate clears them)
   if (divFilter)    document.getElementById("results-div-sel").value    = divFilter;
   if (groundFilter) document.getElementById("results-ground-sel").value = groundFilter;
   if (clubFilter)   document.getElementById("results-club-sel").value   = clubFilter;
   if (teamFilter)   document.getElementById("results-team-sel").value   = teamFilter;
+  if (homeFilter)   document.getElementById("results-home-sel").value   = homeFilter;
+  if (awayFilter)   document.getElementById("results-away-sel").value   = awayFilter;
 
   let rows = _applyFilters(_fixtureData, active);
 
