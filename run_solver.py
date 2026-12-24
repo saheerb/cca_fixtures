@@ -118,6 +118,22 @@ print(f"Consecutive buffer K={consec_buffer}  Min gap={min_gap}  Consecutive wei
 if quality_order:
     print(f"Quality order: {' → '.join(quality_order)}")
 
+import csv as _csv
+import db as _db
+
+def _push_to_db():
+    """Push current result CSV to DB — called after each phase completes."""
+    if not os.path.exists(result_file):
+        return
+    try:
+        with open(result_file, newline="", encoding="utf-8") as _f:
+            _rows = list(_csv.DictReader(_f))
+        if _rows:
+            _db.upsert_fixtures(int(year), _rows)
+            print(f"[db] pushed {len(_rows)} fixtures to database")
+    except Exception as _e:
+        print(f"[db] push skipped: {_e}")
+
 from fixture import main_rows
 main_rows(all_rows, result_file, partial_results=partial_results,
           divisions=[division] if division else None,
@@ -128,17 +144,8 @@ main_rows(all_rows, result_file, partial_results=partial_results,
           min_gap=min_gap,
           weight_consecutive=weight_consecutive,
           quality_order=quality_order,
-          hint_results=hint_results)
+          hint_results=hint_results,
+          on_phase_complete=_push_to_db)
 
-# Push results to DB (best effort — CSV is always the local fallback)
-if os.path.exists(result_file):
-    try:
-        import csv as _csv
-        import db as _db
-        with open(result_file, newline="", encoding="utf-8") as _f:
-            _rows = list(_csv.DictReader(_f))
-        if _rows:
-            _db.upsert_fixtures(int(year), _rows)
-            print(f"[db] pushed {len(_rows)} fixtures to database")
-    except Exception as _e:
-        print(f"[db] push skipped: {_e}")
+# Final push — covers Phase 3 results and diagnostic/non-optimize runs
+_push_to_db()

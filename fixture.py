@@ -895,7 +895,7 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
         model.Maximize(sum(gaps) - WEIGHT_CONSECUTIVE * penalty_expr)
 
 
-def process(rows, result_file, partial_results=[], skip_constraints=None, first_cut=None, second_cut=None, capture_log=False, optimize=True, time_limit=1800, consec_buffer=4, min_gap=3, weight_consecutive=10, quality_order=None, hint_results=[]):
+def process(rows, result_file, partial_results=[], skip_constraints=None, first_cut=None, second_cut=None, capture_log=False, optimize=True, time_limit=1800, consec_buffer=4, min_gap=3, weight_consecutive=10, quality_order=None, hint_results=[], on_phase_complete=None):
     """
     skip_constraints: set of constraint names to skip.
     capture_log: if True, suppresses OR-Tools stdout, adds structured summary lines,
@@ -1074,6 +1074,8 @@ def process(rows, result_file, partial_results=[], skip_constraints=None, first_
                 write_result=True)
             if cur_solver is None:
                 return 0
+            if on_phase_complete:
+                on_phase_complete()
 
         model, matches = _build_model(frozenset(remaining_skip))
         for key, var in matches.items():
@@ -1129,11 +1131,11 @@ def process(rows, result_file, partial_results=[], skip_constraints=None, first_
         return _run()
 
 
-def main_rows(all_rows, result_file, partial_results=None, divisions=None, skip_constraints=None, first_cut=None, second_cut=None, time_limit=1800, consec_buffer=4, min_gap=3, weight_consecutive=10, quality_order=None, hint_results=None):
+def main_rows(all_rows, result_file, partial_results=None, divisions=None, skip_constraints=None, first_cut=None, second_cut=None, time_limit=1800, consec_buffer=4, min_gap=3, weight_consecutive=10, quality_order=None, hint_results=None, on_phase_complete=None):
     """Like main() but accepts pre-loaded rows instead of a file path."""
     if divisions is not None:
         all_rows = [row for row in all_rows if row["Division"] in divisions]
-    if process(all_rows, result_file, partial_results or [], skip_constraints=skip_constraints, first_cut=first_cut, second_cut=second_cut, time_limit=time_limit, consec_buffer=consec_buffer, min_gap=min_gap, weight_consecutive=weight_consecutive, quality_order=quality_order, hint_results=hint_results or []) == 0:
+    if process(all_rows, result_file, partial_results or [], skip_constraints=skip_constraints, first_cut=first_cut, second_cut=second_cut, time_limit=time_limit, consec_buffer=consec_buffer, min_gap=min_gap, weight_consecutive=weight_consecutive, quality_order=quality_order, hint_results=hint_results or [], on_phase_complete=on_phase_complete) == 0:
         print("No solution..")
 
 
