@@ -182,7 +182,7 @@ def get_fixtures_updated_at(year: int) -> Optional[str]:
             cur.execute("SELECT MAX(updated_at) FROM fixtures WHERE year = %s", (year,))
             row = cur.fetchone()
             if row and row[0]:
-                return row[0].isoformat() + "Z"
+                return row[0].strftime("%Y-%m-%dT%H:%M:%SZ")
             return None
     except Exception as e:
         print(f"[db] get_fixtures_updated_at error: {e}")

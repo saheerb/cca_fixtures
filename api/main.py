@@ -1707,7 +1707,7 @@ async def results_fixtures(year: int):
     with open(p, newline="") as f:
         rows = list(_csv.DictReader(f))
     rows.sort(key=lambda r: (r.get("Division",""), r.get("Date","")))
-    generated_at = datetime.utcfromtimestamp(os.path.getmtime(p)).isoformat() + "Z"
+    generated_at = datetime.utcfromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"available": True, "fixtures": rows, "generated_at": generated_at}
 
 
@@ -1745,7 +1745,7 @@ async def results_quality(year: int):
                     div_mtime[div] = mtime
 
         rows = [r for divlist in div_rows.values() for r in divlist]
-        generated_at = _dt.fromtimestamp(latest_mtime).isoformat()
+        generated_at = _dt.fromtimestamp(latest_mtime).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     if not rows:
         return {"available": False}
