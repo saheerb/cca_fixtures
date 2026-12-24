@@ -17,7 +17,7 @@ global_solution_cnt = 0
 class SolutionPrinter(cp_model.CpSolverSolutionCallback):
     """Print intermediate solutions."""
 
-    def __init__(self, rows, result_file, matches, grounds, teams, dates, limit, show_objective=False):
+    def __init__(self, rows, result_file, matches, grounds, teams, dates, limit, show_objective=False, on_write=None):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self._result_file = result_file
         self._rows = rows
@@ -28,6 +28,7 @@ class SolutionPrinter(cp_model.CpSolverSolutionCallback):
         self._solution_count = 0
         self._solution_limit = limit
         self._show_objective = show_objective
+        self._on_write = on_write
 
     def on_solution_callback(self):
         global global_solution_cnt
@@ -54,6 +55,8 @@ class SolutionPrinter(cp_model.CpSolverSolutionCallback):
         if self._result_file:
             try:
                 write_results(results, self._result_file, self._rows, global_solution_cnt)
+                if self._on_write:
+                    self._on_write()
             except Exception as e:
                 logging.warning(f"write_results failed: {e}")
             try:
@@ -1095,6 +1098,7 @@ def process(rows, result_file, partial_results=[], skip_constraints=None, first_
             rows, None if capture_log else result_file,
             matches, all_grounds, all_teams, all_days, 0,
             show_objective=show_obj,
+            on_write=on_phase_complete,
         )
         status = solver.Solve(model, solution_printer)
 
