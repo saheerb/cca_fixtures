@@ -9,13 +9,6 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
-# Load .env if present (local dev)
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
-
 import yaml
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.staticfiles import StaticFiles
@@ -23,8 +16,15 @@ from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel
 
 # Add project root to path
-ROOT = os.path.dirname(os.path.dirname(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+
+# Load .env from project root (must be before importing db)
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(ROOT, ".env"))
+except ImportError:
+    pass
 
 from excel import write_excel, read_excel
 import db as _db

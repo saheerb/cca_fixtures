@@ -7,10 +7,11 @@ import os
 import re
 import logging
 
-# Load .env if present (local dev)
+# Load .env from project root
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    from pathlib import Path
+    load_dotenv(Path(__file__).parent / ".env")
 except ImportError:
     pass
 
