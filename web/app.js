@@ -1038,7 +1038,7 @@ async function importFromXlsx() {
 function renderValidateTab() {
   return `
     <div class="card">
-      <div class="card-title">Validate data.xlsx</div>
+      <div class="card-title">Validate</div>
       <p class="text-sm" style="margin-bottom:12px">Checks feasibility before running the solver — division sizes, ground availability, constraint values, cutoff dates.</p>
       <button class="btn btn-primary" onclick="runValidation()">Run Validation</button>
       <div id="validation-output"></div>
