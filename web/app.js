@@ -227,6 +227,8 @@ function renderMain() {
     return;
   }
   const season = state.seasons.find(s => s.year === state.currentYear) || {};
+  const tabs = allowedTabs();
+  if (!tabs.includes(state.currentTab)) state.currentTab = tabs[0] || "results";
   document.getElementById("main-content").innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
@@ -234,7 +236,7 @@ function renderMain() {
         <span class="badge badge-blue">${season.status || "setup"}</span>
       </div>
       <div class="tabs">
-        ${allowedTabs().map(t => `
+        ${tabs.map(t => `
           <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${t === "edit" ? "Edit Constraints" : capitalize(t)}</div>
         `).join("")}
       </div>
