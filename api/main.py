@@ -1383,9 +1383,13 @@ async def solve_stream(year: int, division: str = ""):
 async def solve_status(year: int, division: str = ""):
     scope = division.strip() or "all"
     st = solver_state.get((year, scope))
-    if not st:
-        return {"status": "idle", "logs": [], "exit_code": None}
-    return {"status": st.get("status", "idle"), "logs": st.get("logs", []), "exit_code": st.get("exit_code")}
+    if st:
+        return {"status": st.get("status", "idle"), "logs": st.get("logs", []), "exit_code": st.get("exit_code")}
+    # No in-memory state — check DB flag (covers solves started on a different API instance)
+    season = _db.get_season(year)
+    if season and season.get("solving"):
+        return {"status": "running", "logs": [], "exit_code": None}
+    return {"status": "idle", "logs": [], "exit_code": None}
 
 
 @app.post("/api/seasons/{year}/solve/stop")

@@ -100,6 +100,22 @@ def upsert_season(year: int, data: dict):
         print(f"[db] upsert_season error: {e}")
 
 
+def set_solving(year: int, is_solving: bool):
+    """Persist solving flag so all API instances can see it."""
+    conn = _get_conn()
+    if not conn:
+        return
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                UPDATE seasons
+                SET data = jsonb_set(COALESCE(data, '{}'), '{solving}', %s::jsonb)
+                WHERE year = %s
+            """, (json.dumps(is_solving), year))
+    except Exception as e:
+        print(f"[db] set_solving error: {e}")
+
+
 def list_seasons() -> Optional[list]:
     conn = _get_conn()
     if not conn:

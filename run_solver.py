@@ -121,6 +121,8 @@ if quality_order:
 import csv as _csv
 import db as _db
 
+_db.set_solving(int(year), True)
+
 def _push_to_db():
     """Push current result CSV to DB — called after each phase completes."""
     if not os.path.exists(result_file):
@@ -149,3 +151,4 @@ main_rows(all_rows, result_file, partial_results=partial_results,
 
 # Final push — covers Phase 3 results and diagnostic/non-optimize runs
 _push_to_db()
+_db.set_solving(int(year), False)
