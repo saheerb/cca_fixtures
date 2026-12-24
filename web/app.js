@@ -94,7 +94,9 @@ async function selectSeason(year) {
   localStorage.setItem("selectedYear", year);
   state.currentYear = year;
   state.isDirty = false;
-  state.currentTab = allowedTabs()[0] || "results";
+  const savedTab = localStorage.getItem("currentTab");
+  const tabs = allowedTabs();
+  state.currentTab = (savedTab && tabs.includes(savedTab)) ? savedTab : (tabs[0] || "results");
   state.teams = [];
   state.grounds = [];
   state.importResult = null;
@@ -250,6 +252,7 @@ function renderMain() {
 function switchTab(tab) {
   if (tab !== state.currentTab && !confirmLeaveIfDirty()) return;
   state.currentTab = tab;
+  localStorage.setItem("currentTab", tab);
   document.querySelectorAll(".tab[data-tab]").forEach(el => {
     el.classList.toggle("active", el.dataset.tab === tab);
   });
