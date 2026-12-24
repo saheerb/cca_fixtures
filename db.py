@@ -6,10 +6,11 @@ import json
 import os
 from typing import Optional
 
-# Load .env if present (local dev)
+# Load .env if present (local dev) — use explicit path so it works regardless of CWD
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    from pathlib import Path
+    load_dotenv(Path(__file__).parent / ".env")
 except ImportError:
     pass
 
