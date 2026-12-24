@@ -442,6 +442,7 @@ function renderSetupTab() {
         </div>
       </div>
 
+      ${localStorage.getItem("showAdvancedTools") === "true" ? `
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-body">
@@ -462,7 +463,7 @@ function renderSetupTab() {
             </details>
           ` : ''}
         </div>
-      </div>
+      </div>` : ""}
 
     </div>
 
@@ -1893,7 +1894,7 @@ function renderSettingsTab() {
         <input type="checkbox" id="toggle-advanced-tools"
           ${localStorage.getItem("showAdvancedTools") === "true" ? "checked" : ""}
           onchange="localStorage.setItem('showAdvancedTools', this.checked); renderMain()">
-        Show Import / Export xlsx buttons in Setup tab
+        Show advanced tools in Setup tab (Import/Export xlsx, Import Grounds doc)
       </label>
     </div>`;
 }
