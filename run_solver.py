@@ -7,6 +7,13 @@ import os
 import re
 import logging
 
+# Load .env if present (local dev)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 year = sys.argv[1]
 
 # Parse optional args
@@ -121,3 +128,16 @@ main_rows(all_rows, result_file, partial_results=partial_results,
           weight_consecutive=weight_consecutive,
           quality_order=quality_order,
           hint_results=hint_results)
+
+# Push results to DB (best effort — CSV is always the local fallback)
+if os.path.exists(result_file):
+    try:
+        import csv as _csv
+        import db as _db
+        with open(result_file, newline="", encoding="utf-8") as _f:
+            _rows = list(_csv.DictReader(_f))
+        if _rows:
+            _db.upsert_fixtures(int(year), _rows)
+            print(f"[db] pushed {len(_rows)} fixtures to database")
+    except Exception as _e:
+        print(f"[db] push skipped: {_e}")

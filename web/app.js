@@ -237,7 +237,7 @@ function renderMain() {
       </div>
       <div class="tabs">
         ${tabs.map(t => `
-          <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${t === "edit" ? "Edit Constraints" : capitalize(t)}</div>
+          <div class="tab ${state.currentTab === t ? "active" : ""}" data-tab="${t}" onclick="switchTab('${t}')">${t === "edit" ? "Edit Constraints" : capitalize(t)}</div>
         `).join("")}
       </div>
       <div id="tab-content"></div>
@@ -250,6 +250,9 @@ function renderMain() {
 function switchTab(tab) {
   if (tab !== state.currentTab && !confirmLeaveIfDirty()) return;
   state.currentTab = tab;
+  document.querySelectorAll(".tab[data-tab]").forEach(el => {
+    el.classList.toggle("active", el.dataset.tab === tab);
+  });
   renderTab();
   if (tab === "solve") { loadDiagnosticState(); restoreSolveLog(); }
 }

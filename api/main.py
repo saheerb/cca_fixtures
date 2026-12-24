@@ -9,6 +9,13 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
+# Load .env if present (local dev)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 import yaml
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.staticfiles import StaticFiles
@@ -20,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(__file__))
 sys.path.insert(0, ROOT)
 
 from excel import write_excel, read_excel
+import db as _db
 
 app = FastAPI(title="CCA Scheduler")
 app.mount("/static", StaticFiles(directory=os.path.join(ROOT, "web")), name="static")
@@ -96,21 +104,28 @@ def _write_yaml(data, path):
 
 
 def load_teams(year: int) -> list:
-    """Load teams.yaml and return it, raising 400 if missing."""
+    """Load teams — DB first, file fallback."""
+    db_teams = _db.get_teams(year)
+    if db_teams is not None:
+        return db_teams
     tf = teams_file(year)
-    # Fallback: migrate from old .json if .yaml doesn't exist yet
     if not os.path.exists(tf):
         old = tf.replace(".yaml", ".json")
         if os.path.exists(old):
             data = json.load(open(old))
             _write_yaml(data, tf)
+            _db.upsert_teams(year, data)
             return data
         raise HTTPException(400, "No teams data — fetch Play Cricket or load from xlsx first")
-    return _read_yaml(tf)
+    data = _read_yaml(tf)
+    _db.upsert_teams(year, data)  # seed DB from file on first access
+    return data
 
 
 def save_teams(year: int, teams: list):
+    os.makedirs(workspace_dir(year), exist_ok=True)
     _write_yaml(teams, teams_file(year))
+    _db.upsert_teams(year, teams)
 
 
 def teams_to_rows(teams: list) -> list:
@@ -131,21 +146,28 @@ def teams_to_rows(teams: list) -> list:
 
 
 def read_season(year: int) -> dict:
+    """Read season — DB first, file fallback."""
+    db_season = _db.get_season(year)
+    if db_season is not None:
+        return db_season
     p = season_file(year)
-    # Fallback: migrate from old .json if .yaml doesn't exist yet
     if not os.path.exists(p):
         old = p.replace(".yaml", ".json")
         if os.path.exists(old):
             data = json.load(open(old))
             _write_yaml(data, p)
+            _db.upsert_season(year, data)
             return data
         raise HTTPException(404, f"Season {year} not found")
-    return _read_yaml(p)
+    data = _read_yaml(p)
+    _db.upsert_season(year, data)  # seed DB from file on first access
+    return data
 
 
 def write_season(year: int, data: dict):
     os.makedirs(season_dir(year), exist_ok=True)
     _write_yaml(data, season_file(year))
+    _db.upsert_season(year, data)
 
 
 def get_season_dates(start_date: str, end_date: str) -> list[str]:
@@ -339,6 +361,9 @@ async def auth_google(body: dict):
 
 @app.get("/api/seasons")
 async def list_seasons():
+    db_seasons = _db.list_seasons()
+    if db_seasons is not None:
+        return db_seasons
     seasons = []
     if not os.path.exists(DATA_DIR):
         return []
@@ -1569,12 +1594,14 @@ async def download_results(year: int):
 
 @app.get("/api/seasons/{year}/results/summary")
 async def results_summary(year: int):
-    p = results_csv(year)
-    if not os.path.exists(p):
-        return {"available": False}
-    import csv as _csv
-    with open(p, newline="") as f:
-        rows = list(_csv.DictReader(f))
+    rows = _db.get_fixtures(year)
+    if rows is None:
+        p = results_csv(year)
+        if not os.path.exists(p):
+            return {"available": False}
+        import csv as _csv
+        with open(p, newline="") as f:
+            rows = list(_csv.DictReader(f))
     divs = {}
     for r in rows:
         divs[r["Division"]] = divs.get(r["Division"], 0) + 1
@@ -1583,6 +1610,11 @@ async def results_summary(year: int):
 
 @app.get("/api/seasons/{year}/results/fixtures")
 async def results_fixtures(year: int):
+    db_rows = _db.get_fixtures(year)
+    if db_rows is not None:
+        db_rows.sort(key=lambda r: (r.get("Division", ""), r.get("Date", "")))
+        generated_at = _db.get_fixtures_updated_at(year)
+        return {"available": True, "fixtures": db_rows, "generated_at": generated_at}
     p = results_csv(year)
     if not os.path.exists(p):
         return {"available": False, "fixtures": []}
@@ -1600,32 +1632,38 @@ async def results_quality(year: int):
     import glob as _glob
     from datetime import datetime as _dt
 
-    rdir = results_dir(year)
-    # Collect all results CSVs: results.csv + results_*.csv
-    csv_files = sorted(_glob.glob(os.path.join(rdir, "results*.csv")))
-    if not csv_files:
-        return {"available": False}
+    # Try DB first
+    db_rows = _db.get_fixtures(year)
+    if db_rows is not None:
+        rows = db_rows
+        generated_at = _db.get_fixtures_updated_at(year) or ""
+    else:
+        rdir = results_dir(year)
+        csv_files = sorted(_glob.glob(os.path.join(rdir, "results*.csv")))
+        if not csv_files:
+            return {"available": False}
 
-    # Merge by division — most recently modified file wins for each division
-    div_rows: dict = {}   # division -> list of fixture rows
-    div_mtime: dict = {}  # division -> mtime of the file that provided it
-    latest_mtime = 0.0
-    for p in sorted(csv_files, key=os.path.getmtime):  # oldest first so newer overwrites
-        mtime = os.path.getmtime(p)
-        latest_mtime = max(latest_mtime, mtime)
-        file_rows: dict = {}
-        with open(p, newline="") as f:
-            for r in _csv.DictReader(f):
-                file_rows.setdefault(r["Division"], []).append(r)
-        for div, drows in file_rows.items():
-            if div not in div_mtime or mtime >= div_mtime[div]:
-                div_rows[div] = drows
-                div_mtime[div] = mtime
+        # Merge by division — most recently modified file wins for each division
+        div_rows: dict = {}
+        div_mtime: dict = {}
+        latest_mtime = 0.0
+        for p in sorted(csv_files, key=os.path.getmtime):
+            mtime = os.path.getmtime(p)
+            latest_mtime = max(latest_mtime, mtime)
+            file_rows: dict = {}
+            with open(p, newline="") as f:
+                for r in _csv.DictReader(f):
+                    file_rows.setdefault(r["Division"], []).append(r)
+            for div, drows in file_rows.items():
+                if div not in div_mtime or mtime >= div_mtime[div]:
+                    div_rows[div] = drows
+                    div_mtime[div] = mtime
 
-    rows = [r for divlist in div_rows.values() for r in divlist]
+        rows = [r for divlist in div_rows.values() for r in divlist]
+        generated_at = _dt.fromtimestamp(latest_mtime).isoformat()
+
     if not rows:
         return {"available": False}
-    generated_at = _dt.fromtimestamp(latest_mtime).isoformat()
 
     # Group by division
     div_matches: dict = {}
