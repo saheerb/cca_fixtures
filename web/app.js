@@ -1775,6 +1775,10 @@ async function loadResultsSummary() {
     ]);
     const banner = document.getElementById("solving-banner-results");
     if (banner) banner.style.display = st.status === "running" ? "" : "none";
+    if (st.status === "running" && !resultsPollTimer)
+      resultsPollTimer = setInterval(() => loadResultsSummary(), 10000);
+    if (st.status !== "running" && resultsPollTimer)
+      { clearInterval(resultsPollTimer); resultsPollTimer = null; }
     if (!res.available || !res.fixtures.length) {
       el.textContent = "No results yet — run the solver first.";
       return;
@@ -1925,6 +1929,10 @@ async function loadQuality(silent = false) {
     ]);
     const banner = document.getElementById("solving-banner-quality");
     if (banner) banner.style.display = st.status === "running" ? "" : "none";
+    if (st.status === "running" && !qualityPollTimer)
+      qualityPollTimer = setInterval(() => loadQuality(true), 10000);
+    if (st.status !== "running" && qualityPollTimer)
+      { clearInterval(qualityPollTimer); qualityPollTimer = null; }
     if (!res.available) {
       if (!silent) el.textContent = "No results yet — run the solver first.";
       return;
