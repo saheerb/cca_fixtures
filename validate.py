@@ -122,12 +122,22 @@ def check_ground_conflicts(rows):
 
 
 def check_alternative_grounds(rows):
+    import json
     for row in rows:
         t = team_name(row)
-        alt = row.get("Alternative Grounds", "")
-        if alt == "":
+        alt = str(row.get("Alternative Grounds", "") or "").strip()
+        if not alt:
             continue
-        for g in alt.split(","):
+        if alt.startswith("["):
+            try:
+                items = json.loads(alt)
+                grounds = [item["ground"] for item in items]
+            except (json.JSONDecodeError, ValueError, KeyError):
+                warn(f"{t}: alternative grounds JSON is invalid: '{alt}'")
+                continue
+        else:
+            grounds = alt.split(",")
+        for g in grounds:
             if g != g.strip():
                 warn(f"{t}: alternative ground '{g}' has leading/trailing spaces")
 

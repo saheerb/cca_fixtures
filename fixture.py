@@ -8,6 +8,7 @@ from result_meta import add_result_meta
 import logging
 import os
 import time
+import json
 from collections import defaultdict
 
 global_solution_cnt = 0
@@ -186,6 +187,21 @@ def _all_fixtures_locked(team, div_teams, division, locked_pairs):
     return all(frozenset([team, o]) in locked_pairs for o in opponents)
 
 
+def _parse_alt_grounds(val):
+    """Parse alternative_grounds field. Supports JSON format [{ground, max?}] and legacy comma string.
+    Returns list of dicts with keys 'ground' and optionally 'max'."""
+    if not val:
+        return []
+    s = str(val).strip()
+    if s.startswith("["):
+        try:
+            return json.loads(s)
+        except (json.JSONDecodeError, ValueError):
+            pass
+    # Legacy: plain comma-separated ground names
+    return [{"ground": g.strip()} for g in s.split(",") if g.strip()]
+
+
 def _build_lookup_caches(rows):
     """Pre-build O(N) lookup structures once to avoid repeated linear scans inside constraint loops."""
     all_dates = get_all_dates(rows)
@@ -194,8 +210,9 @@ def _build_lookup_caches(rows):
     team_grounds_cache = {}
     for r in rows:
         t = team_name(r)
-        alt = str(r.get("Alternative Grounds", "") or "")
-        team_grounds_cache[t] = ([r["Ground"]] + [g.strip() for g in alt.split(",") if g.strip()]) if alt else [r["Ground"]]
+        alt_items = _parse_alt_grounds(r.get("Alternative Grounds", ""))
+        alt_names = [item["ground"] for item in alt_items]
+        team_grounds_cache[t] = [r["Ground"]] + alt_names
     div_teams = {div: get_all_teams(rows, div) for div in all_divisions}
     return all_dates, all_divisions, row_lookup, team_grounds_cache, div_teams
 
@@ -532,6 +549,24 @@ def ground_constraint(model, rows, matches):
 
     for constraint in constraints.values():
         model.AddAtMostOne(constraint)
+
+
+def alt_ground_max_constraint(model, rows, matches):
+    """Limit how many times a team can use each alternative ground (when a max is set)."""
+    logging.debug("setting alt ground max constraint")
+    all_dates, all_divisions, _, _, div_teams = _build_lookup_caches(rows)
+    for r in rows:
+        t = team_name(r)
+        division = r.get("Division", "")
+        opponents = [o for o in div_teams.get(division, []) if o != t]
+        for item in _parse_alt_grounds(r.get("Alternative Grounds", "")):
+            max_uses = item.get("max")
+            if not max_uses:
+                continue
+            g = item["ground"]
+            usage_vars = [matches[g, t, o, d] for o in opponents for d in all_dates if (g, t, o, d) in matches]
+            if usage_vars:
+                model.Add(sum(usage_vars) <= int(max_uses))
 
 
 # def add_consecutive_matches(
@@ -892,6 +927,7 @@ def process(rows, result_file, partial_results=[], skip_constraints=None, first_
                 home_opposition_constraint(m, rows, mx)
             if "ground" not in effective_skip:
                 ground_constraint(m, rows, mx)
+                alt_ground_max_constraint(m, rows, mx)
             if "teams_on_a_day" not in effective_skip:
                 teams_on_a_day_constraint(m, rows, mx)
             if "must" not in effective_skip:

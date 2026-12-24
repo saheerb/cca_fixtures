@@ -323,15 +323,34 @@ async def index():
 # ---------------------------------------------------------------------------
 
 def _get_auth_config():
-    """Scan all seasons and return (google_client_id, email→role dict)."""
+    """Scan all seasons and return (google_client_id, email→role dict).
+    Reads from DB first (so UI role changes take effect immediately), falls back to file."""
     client_id = None
     email_role: dict = {}
-    for entry in sorted(os.scandir(DATA_DIR), key=lambda e: e.name, reverse=True):
-        if not entry.is_dir(): continue
-        sf = os.path.join(entry.path, "season.yaml")
-        if not os.path.exists(sf): continue
-        with open(sf) as f:
-            s = yaml.safe_load(f)
+
+    # Collect year dirs to know which seasons exist
+    try:
+        year_dirs = sorted(
+            [e for e in os.scandir(DATA_DIR) if e.is_dir()],
+            key=lambda e: e.name, reverse=True
+        )
+    except OSError:
+        year_dirs = []
+
+    # Try DB first for each year, fall back to file
+    for entry in year_dirs:
+        try:
+            year = int(entry.name)
+        except ValueError:
+            continue
+        s = _db.get_season(year)
+        if s is None:
+            # DB unavailable or no DB row — read from file
+            sf = os.path.join(entry.path, "season.yaml")
+            if not os.path.exists(sf):
+                continue
+            with open(sf) as f:
+                s = yaml.safe_load(f) or {}
         if not client_id and s.get("google_client_id"):
             client_id = s["google_client_id"]
         for role, emails in (s.get("roles") or {}).items():
@@ -340,9 +359,23 @@ def _get_auth_config():
         # legacy fallback
         for e in (s.get("admin_access") or []):
             email_role.setdefault(e.lower(), "admin")
-        # legacy fallback: old "team_access" key → constraint_editor
         for e in (s.get("team_access") or []):
             email_role.setdefault(e.lower(), "constraint_editor")
+
+    # If DB gave nothing, fall back to full file scan (covers non-integer-named dirs)
+    if not email_role:
+        for entry in sorted(os.scandir(DATA_DIR), key=lambda e: e.name, reverse=True):
+            if not entry.is_dir(): continue
+            sf = os.path.join(entry.path, "season.yaml")
+            if not os.path.exists(sf): continue
+            with open(sf) as f:
+                s = yaml.safe_load(f) or {}
+            if not client_id and s.get("google_client_id"):
+                client_id = s["google_client_id"]
+            for role, emails in (s.get("roles") or {}).items():
+                for e in (emails or []):
+                    email_role.setdefault(e.lower(), role)
+
     return client_id, email_role
 
 
@@ -414,6 +447,20 @@ async def put_roles(year: int, body: dict):
     season["roles"] = roles
     write_season(year, season)
     return roles
+
+
+@app.get("/api/seasons/{year}/locked_divisions")
+async def get_locked_divisions(year: int):
+    season = read_season(year)
+    return season.get("locked_divisions") or []
+
+
+@app.put("/api/seasons/{year}/locked_divisions")
+async def put_locked_divisions(year: int, body: dict):
+    season = read_season(year)
+    season["locked_divisions"] = [d for d in (body.get("locked_divisions") or []) if d]
+    write_season(year, season)
+    return season["locked_divisions"]
 
 
 @app.delete("/api/seasons/{year}", status_code=204)
@@ -1410,10 +1457,20 @@ async def start_diagnose(year: int, body: dict = {}):
     all_only = bool(body.get("all_only", False))
     consec_buffer = int(body.get("consec_buffer", 6))
     min_gap = int(body.get("min_gap", 3))
-    diag_state[key] = {"results": [], "events": [], "status": "running", "mode": mode}
+    diag_state[key] = {"results": [], "events": [], "status": "running", "mode": mode, "cancel": False}
     _save_diag(year, mode)
     asyncio.create_task(_run_diagnostic(year, mode, all_only=all_only, consec_buffer=consec_buffer, min_gap=min_gap))
     return {"status": "started", "mode": mode}
+
+
+@app.post("/api/seasons/{year}/diagnose/stop")
+async def stop_diagnose(year: int, mode: str = "skip"):
+    key = (year, mode)
+    st = diag_state.get(key)
+    if not st or st.get("status") != "running":
+        return {"status": "not_running"}
+    st["cancel"] = True
+    return {"status": "stopping"}
 
 
 def _save_diag(year: int, mode: str = "skip"):
@@ -1461,7 +1518,11 @@ async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False,
                 st["events"].append(event)
 
         try:
+            if diag_state.get((year, mode), {}).get("cancel"):
+                return
             async with sem:
+                if diag_state.get((year, mode), {}).get("cancel"):
+                    return
                 _emit({"type": "started", "division": division, "test": test_name})
                 proc = await asyncio.create_subprocess_exec(
                     *cmd,
@@ -1475,6 +1536,10 @@ async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False,
                 timed_out = False
 
                 while True:
+                    if diag_state.get((year, mode), {}).get("cancel"):
+                        proc.kill()
+                        await proc.wait()
+                        return
                     remaining = deadline - time.time()
                     if remaining <= 0:
                         proc.kill()
@@ -1557,7 +1622,8 @@ async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False,
     ]
     await asyncio.gather(*all_tasks)
 
-    diag_state[(year, mode)]["status"] = "done"
+    st = diag_state.get((year, mode), {})
+    st["status"] = "interrupted" if st.get("cancel") else "done"
     _save_diag(year, mode)
 
 
@@ -1579,7 +1645,7 @@ async def diagnose_stream(year: int, mode: str = "skip"):
                     saved["status"] = "interrupted"
                     with open(df, "w") as f:
                         json.dump(saved, f)
-                yield "data: {\"__done__\": true}\n\n"
+                yield f"data: {json.dumps({'__done__': True, 'status': saved.get('status', 'done')})}\n\n"
             else:
                 yield "data: {\"error\": \"No diagnostic found\"}\n\n"
             return
@@ -1590,8 +1656,8 @@ async def diagnose_stream(year: int, mode: str = "skip"):
             while sent < len(events):
                 yield f"data: {json.dumps(events[sent])}\n\n"
                 sent += 1
-            if st["status"] == "done":
-                yield "data: {\"__done__\": true}\n\n"
+            if st["status"] in ("done", "interrupted"):
+                yield f"data: {json.dumps({'__done__': True, 'status': st['status']})}\n\n"
                 return
             await asyncio.sleep(0.3)
 

@@ -318,12 +318,25 @@ def get_team_id(rows, the_team_name):
             return row["Team URL"].split("/")[-1]
 
 
+def _parse_alt_ground_names(val):
+    """Parse alternative_grounds field. Supports JSON [{ground, max?}] and legacy comma string.
+    Returns list of ground name strings."""
+    if not val:
+        return []
+    import json
+    s = str(val).strip()
+    if s.startswith("["):
+        try:
+            return [item["ground"] for item in json.loads(s)]
+        except (json.JSONDecodeError, ValueError, KeyError):
+            pass
+    return [g.strip() for g in s.split(",") if g.strip()]
+
+
 def get_grounds(rows, the_team_name):
     team_row = get_row_for_team(rows, the_team_name)
-    if team_row["Alternative Grounds"] != "":
-        return [team_row["Ground"]] + team_row["Alternative Grounds"].split(",")
-    else:
-        return [team_row["Ground"]]
+    alt = team_row.get("Alternative Grounds", "") or ""
+    return [team_row["Ground"]] + _parse_alt_ground_names(alt)
 
 
 def get_ground_name(rows, the_team_name):
