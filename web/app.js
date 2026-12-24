@@ -1840,4 +1840,4 @@ async function init() {
   renderMain();
 }
 
-init();
+// init() is called by the login flow in index.html after Google auth succeeds

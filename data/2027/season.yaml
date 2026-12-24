@@ -10,6 +10,8 @@ locked_divisions:
   - Onyx League 2
   - Onyx League 3
 google_client_id: 194710144026-rbhaudb80vlb8p3k55nrm4q6p3spjd56.apps.googleusercontent.com
+admin_access:
+  - saheerb@gmail.com
 team_access:
   - saheerb@gmail.com
   - keith@email.com

@@ -278,7 +278,24 @@ def match_club(doc_name: str, pc_clubs: list[str]) -> Optional[str]:
 
 @app.get("/")
 async def index():
-    return FileResponse(os.path.join(ROOT, "web", "index.html"))
+    _, admins, team = _get_auth_config()
+    # Find google_client_id
+    client_id = ""
+    for entry in os.scandir(DATA_DIR):
+        if not entry.is_dir(): continue
+        sf = os.path.join(entry.path, "season.yaml")
+        if os.path.exists(sf):
+            with open(sf) as f:
+                s = yaml.safe_load(f)
+            if s.get("google_client_id"):
+                client_id = s["google_client_id"]
+                break
+    html_path = os.path.join(ROOT, "web", "index.html")
+    with open(html_path) as f:
+        html = f.read()
+    html = html.replace("__GOOGLE_CLIENT_ID__", client_id)
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(html)
 
 
 @app.get("/team")
@@ -310,6 +327,24 @@ async def team_page():
 # Auth — Google Sign-In token verification
 # ---------------------------------------------------------------------------
 
+def _get_auth_config():
+    """Return (google_client_id, admin_emails, team_emails) from any season config."""
+    client_id, admins, team = None, set(), set()
+    for entry in os.scandir(DATA_DIR):
+        if not entry.is_dir(): continue
+        sf = os.path.join(entry.path, "season.yaml")
+        if os.path.exists(sf):
+            with open(sf) as f:
+                s = yaml.safe_load(f)
+            if s.get("google_client_id"):
+                client_id = s["google_client_id"]
+            for e in (s.get("admin_access") or []):
+                admins.add(e.lower())
+            for e in (s.get("team_access") or []):
+                team.add(e.lower())
+    return client_id, admins, team
+
+
 @app.post("/api/auth/google")
 async def auth_google(body: dict):
     """Verify a Google ID token and check against allowed emails."""
@@ -323,21 +358,12 @@ async def auth_google(body: dict):
     info = r.json()
     email = info.get("email", "").lower()
 
-    # Find a season that lists allowed emails
-    allowed = set()
-    for entry in os.scandir(DATA_DIR):
-        if not entry.is_dir(): continue
-        sf = os.path.join(entry.path, "season.yaml")
-        if os.path.exists(sf):
-            with open(sf) as f:
-                s = yaml.safe_load(f)
-            for e in (s.get("team_access") or []):
-                allowed.add(e.lower())
-
-    if email not in allowed:
+    _, admins, team = _get_auth_config()
+    if email not in admins and email not in team:
         raise HTTPException(403, "Access denied")
 
-    return {"email": email, "name": info.get("name", email), "picture": info.get("picture", "")}
+    role = "admin" if email in admins else "team"
+    return {"email": email, "name": info.get("name", email), "picture": info.get("picture", ""), "role": role}
 
 
 @app.get("/api/team/{year}/data")
