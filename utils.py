@@ -1,6 +1,8 @@
 import os
+import csv
 import cProfile
 import json
+import yaml
 from datetime import datetime, timedelta
 from collections import OrderedDict
 import re
@@ -13,6 +15,28 @@ from collections import deque
 import urllib.parse
 import logging
 from excel import *
+
+
+def load_yaml_rows(teams_yaml_path):
+    """Load teams.yaml (or teams.json) and return flat row dicts that fixture.py expects."""
+    with open(teams_yaml_path) as f:
+        teams = yaml.safe_load(f)  # yaml.safe_load handles both YAML and JSON
+    rows = []
+    for t in teams:
+        row = {
+            "Division": t["division"],
+            "Div URL": t.get("div_url", ""),
+            "Club": t["club"],
+            "Team": t["team"],
+            "Team URL": t.get("team_url", ""),
+            "Ground URL": t.get("ground_url", ""),
+            "Ground": t.get("ground", ""),
+            "Alternative Grounds": t.get("alternative_grounds", ""),
+            "Max Consecutive": t.get("max_consecutive", ""),
+        }
+        row.update(t.get("constraints", {}))
+        rows.append(row)
+    return rows
 
 
 # find teams with max contraints
@@ -68,12 +92,13 @@ def write_results(results, result_file, rows, num):
                 "Time": "13:00",
             }
         )
-    extension = result_file.split(".")[-1]
-    result_path = result_file.split(".")[:-1][0]
-    logging.info(result_path)
-    logging.info(f"{result_path}_{num}.{extension}")
-    # save_result_to_file(matches,f"{result_path}_{num}.{extension}")
-    write_excel(matches, f"{result_path}.{extension}")
+    csv_path = os.path.splitext(result_file)[0] + ".csv"
+    fieldnames = ["Division", "Division ID", "Home", "Home Team ID", "Away", "Away Team ID", "Ground", "Ground ID", "Date", "Time"]
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(matches)
+    logging.info(f"Results written to {csv_path}")
 
 
 def team_name(row):

@@ -4,13 +4,13 @@
   team: 1st XI
   team_url: https://burwellandexning.play-cricket.com/Teams/224864
   ground_url: https://burwellandexning.play-cricket.com/grounds/52981
-  ground: Mingay Park
+  ground: Exning Park
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Mingay Park
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -35,13 +35,13 @@
   team: 1st XI
   team_url: https://cambstgiles.play-cricket.com/Teams/41048
   ground_url: https://cambstgiles.play-cricket.com/grounds/13335
-  ground: Fenners and Dry Drayton
+  ground: Dry Drayton Cricket Ground
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Fenners and Dry Drayton
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -66,13 +66,13 @@
   team: 1st XI
   team_url: https://eatonsoconcc.play-cricket.com/Teams/8884
   ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
-  ground: Eaton Socon
+  ground: The Terry Day Cricket Ground
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Eaton Socon
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -98,12 +98,12 @@
   team_url: https://foxtongranta.play-cricket.com/Teams/297457
   ground_url: https://foxtongranta.play-cricket.com/grounds/57898
   ground: Foxton Recreation Ground
-  alternative_grounds: ''
+  alternative_grounds: Cokenach Cricket Club
   max_consecutive: ''
   pc_ground: Foxton Recreation Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -128,13 +128,13 @@
   team: 1st XI
   team_url: https://godmanchester.play-cricket.com/Teams/155593
   ground_url: https://godmanchester.play-cricket.com/grounds/13414
-  ground: Godmanchester
+  ground: The Parks
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Godmanchester
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -159,13 +159,13 @@
   team: 1st XI
   team_url: https://kimbolton.play-cricket.com/Teams/26129
   ground_url: https://kimbolton.play-cricket.com/grounds/13747
-  ground: Kimbolton
+  ground: Kimbolton CC
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Kimbolton
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -196,7 +196,7 @@
   pc_ground: Dullingham Sports Field
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -227,7 +227,7 @@
   pc_ground: Anglo American Playing Fields
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -258,7 +258,7 @@
   pc_ground: Southill Park CG
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -289,7 +289,7 @@
   pc_ground: Wisbech Town CC
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -320,7 +320,7 @@
   pc_ground: Barnack Cricket Club
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -351,7 +351,7 @@
   pc_ground: Blunham Playing Fields
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -382,7 +382,7 @@
   pc_ground: Upper Cambourne
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -413,7 +413,7 @@
   pc_ground: Fitzwilliam College
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -438,13 +438,13 @@
   team: 2nd XI
   team_url: https://eatonsoconcc.play-cricket.com/Teams/8885
   ground_url: https://eatonsoconcc.play-cricket.com/grounds/46420
-  ground: Eaton Socon
+  ground: The Terry Day Cricket Ground
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Eaton Socon
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -469,13 +469,13 @@
   team: 1st XI
   team_url: https://elstow.play-cricket.com/Teams/64207
   ground_url: https://elstow.play-cricket.com/grounds/7981
-  ground: Elstow
+  ground: The Warren Playing Fields
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Elstow
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -506,7 +506,7 @@
   pc_ground: Histon Recreation Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -531,13 +531,13 @@
   team: 1st XI
   team_url: https://oldleysians.play-cricket.com/Teams/121316
   ground_url: https://oldleysians.play-cricket.com/grounds/45523
-  ground: The Leys School
-  alternative_grounds: ''
+  ground: The Leys School 1st XI pitch
+  alternative_grounds: Fitzwilliam College
   max_consecutive: ''
   pc_ground: The Leys School
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -568,7 +568,7 @@
   pc_ground: Anglo American Playing Fields
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -594,12 +594,12 @@
   team_url: https://sawstonbabraham.play-cricket.com/Teams/180942
   ground_url: https://sawstonbabraham.play-cricket.com/grounds/47496
   ground: Spicers Sports Ground
-  alternative_grounds: ''
+  alternative_grounds: The Churchman Ground and Pavilion (Babraham)
   max_consecutive: ''
   pc_ground: Spicers Sports Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -630,7 +630,7 @@
   pc_ground: Fairfield
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -661,7 +661,7 @@
   pc_ground: Buckden Cricket Club
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -686,13 +686,13 @@
   team: 1st XI
   team_url: https://cambridgeoldmonks.play-cricket.com/Teams/323460
   ground_url: ''
-  ground: Monks
+  ground: Girton college sports ground
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Monks
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -717,13 +717,13 @@
   team: 1st XI
   team_url: https://cityofely.play-cricket.com/Teams/23142
   ground_url: https://cityofely.play-cricket.com/grounds/25056
-  ground: Paradise Ground
+  ground: The Paradise Centre
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Paradise Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -749,12 +749,12 @@
   team_url: https://foxtongranta.play-cricket.com/Teams/297458
   ground_url: https://foxtongranta.play-cricket.com/grounds/57898
   ground: Foxton Recreation Ground
-  alternative_grounds: ''
+  alternative_grounds: Cokenach Cricket Club
   max_consecutive: ''
   pc_ground: Foxton Recreation Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -779,13 +779,13 @@
   team: 1st XI
   team_url: https://lgrxicc.play-cricket.com/Teams/304627
   ground_url: ''
-  ground: LGR CC
+  ground: Greenfields Sawtry
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: LGR CC
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -816,7 +816,7 @@
   pc_ground: March Town Cricket Club
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -841,13 +841,13 @@
   team: 2nd XI
   team_url: https://ramseycchunts.play-cricket.com/Teams/78071
   ground_url: https://ramseycchunts.play-cricket.com/grounds/14834
-  ground: Abbey College
+  ground: The Cricketfield
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Abbey College
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -878,7 +878,7 @@
   pc_ground: Upwood Cricket Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -909,7 +909,7 @@
   pc_ground: Waresley Park Cricket Ground
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: ''
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -945,11 +945,11 @@
     2027/05/08: ''
     2027/05/15: ''
     2027/05/22: ''
-    2027/05/29: No Play
+    2027/05/29: ''
     2027/06/05: ''
     2027/06/12: ''
     2027/06/19: ''
-    2027/06/26: ''
+    2027/06/26: No Play
     2027/07/03: ''
     2027/07/10: ''
     2027/07/17: ''
@@ -1027,7 +1027,7 @@
   team: 2nd XI
   team_url: https://cambstgiles.play-cricket.com/Teams/41049
   ground_url: https://cambstgiles.play-cricket.com/grounds/13335
-  ground: Fenners and Dry Drayton
+  ground: Dry Drayton Cricket Ground
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Fenners and Dry Drayton
@@ -1244,7 +1244,7 @@
   team: 2nd XI
   team_url: https://burwellandexning.play-cricket.com/Teams/224865
   ground_url: https://burwellandexning.play-cricket.com/grounds/52979
-  ground: Mingay Park
+  ground: Exning Park
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Mingay Park
@@ -1586,7 +1586,7 @@
   team_url: https://ncissc.play-cricket.com/Teams/9822
   ground_url: https://ncissc.play-cricket.com/grounds/16629
   ground: Fitzwilliam College
-  alternative_grounds: ''
+  alternative_grounds: Parkers Piece
   max_consecutive: ''
   pc_ground: Fitzwilliam College
   pc_ground_id: ''
@@ -1777,7 +1777,7 @@
   pc_ground: Dullingham Sports Field
   pc_ground_id: ''
   constraints:
-    2027/04/24: No Play
+    2027/04/24: Home
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -1808,7 +1808,7 @@
   pc_ground: SWCHS
   pc_ground_id: ''
   constraints:
-    2027/04/24: ''
+    2027/04/24: No Play
     2027/05/01: ''
     2027/05/08: ''
     2027/05/15: ''
@@ -1988,7 +1988,7 @@
   team: 2nd XI
   team_url: https://cityofely.play-cricket.com/Teams/50532
   ground_url: https://cityofely.play-cricket.com/grounds/25056
-  ground: Paradise Ground
+  ground: The Paradise Centre
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Paradise Ground
@@ -2019,7 +2019,7 @@
   team: 2nd XI
   team_url: https://godmanchester.play-cricket.com/Teams/162013
   ground_url: https://godmanchester.play-cricket.com/grounds/13414
-  ground: Godmanchester
+  ground: The Parks
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Godmanchester
@@ -2081,7 +2081,7 @@
   team: 2nd XI
   team_url: https://kimbolton.play-cricket.com/Teams/207084
   ground_url: https://kimbolton.play-cricket.com/grounds/13747
-  ground: Kimbolton
+  ground: Kimbolton CC
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Kimbolton
@@ -2461,7 +2461,7 @@
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
-    2027/05/08: ''
+    2027/05/08: No Home
     2027/05/15: ''
     2027/05/22: ''
     2027/05/29: ''
@@ -2561,8 +2561,8 @@
     2027/06/05: ''
     2027/06/12: ''
     2027/06/19: ''
-    2027/06/26: No Home
-    2027/07/03: No Home
+    2027/06/26: ''
+    2027/07/03: ''
     2027/07/10: ''
     2027/07/17: ''
     2027/07/24: ''
@@ -2949,7 +2949,7 @@
   team: 3rd XI
   team_url: https://foxtongranta.play-cricket.com/Teams/297459
   ground_url: https://foxtongranta.play-cricket.com/grounds/59077
-  ground: Cokenach CC
+  ground: Cokenach Cricket Club
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Cokenach CC
@@ -3352,7 +3352,7 @@
   team: 3rd XI
   team_url: https://burwellandexning.play-cricket.com/Teams/224866
   ground_url: https://burwellandexning.play-cricket.com/grounds/52979
-  ground: Exning Estate
+  ground: Mingay Park
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Exning Estate
@@ -3569,7 +3569,7 @@
   team: 3rd XI
   team_url: https://ramseycchunts.play-cricket.com/Teams/352262
   ground_url: https://ramseycchunts.play-cricket.com/grounds/59822
-  ground: The Cricketfield
+  ground: Abbey College
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: The Cricketfield
@@ -3857,7 +3857,7 @@
     2027/04/24: No Play
     2027/05/01: ''
     2027/05/08: ''
-    2027/05/15: ''
+    2027/05/15: No Play
     2027/05/22: ''
     2027/05/29: ''
     2027/06/05: ''
@@ -3872,7 +3872,7 @@
     2027/08/07: ''
     2027/08/14: ''
     2027/08/21: ''
-    2027/08/28: ''
+    2027/08/28: No Play
 - division: CCA Junior League 3 West
   div_url: https://cambhuntpremierleague.play-cricket.com/website/division/143930
   club: Bar Hill CC
@@ -4158,7 +4158,7 @@
   team: 4th XI
   team_url: https://burwellandexning.play-cricket.com/Teams/352253
   ground_url: ''
-  ground: Exning Estate
+  ground: Mingay Park
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: Exning Estate
@@ -4631,7 +4631,7 @@
   constraints:
     2027/04/24: No Play
     2027/05/01: ''
-    2027/05/08: ''
+    2027/05/08: No Home
     2027/05/15: ''
     2027/05/22: ''
     2027/05/29: ''
@@ -4731,8 +4731,8 @@
     2027/06/05: ''
     2027/06/12: ''
     2027/06/19: ''
-    2027/06/26: No Home
-    2027/07/03: No Home
+    2027/06/26: ''
+    2027/07/03: ''
     2027/07/10: ''
     2027/07/17: ''
     2027/07/24: ''
@@ -5100,8 +5100,8 @@
     2027/05/15: ''
     2027/05/22: ''
     2027/05/29: ''
-    2027/06/05: ''
-    2027/06/12: ''
+    2027/06/05: No Home
+    2027/06/12: No Home
     2027/06/19: ''
     2027/06/26: ''
     2027/07/03: ''
@@ -5119,7 +5119,7 @@
   team: 4th XI
   team_url: https://ramseycchunts.play-cricket.com/Teams/403785
   ground_url: ''
-  ground: The Cricketfield
+  ground: Abbey College
   alternative_grounds: ''
   max_consecutive: ''
   pc_ground: The Cricketfield
@@ -5275,7 +5275,7 @@
   team_url: https://newmarketcricketclub.play-cricket.com/Teams/399715
   ground_url: ''
   ground: Thurlow
-  alternative_grounds: ''
+  alternative_grounds: Dullingham Sports Field
   max_consecutive: ''
   pc_ground: Thurlow
   pc_ground_id: ''
@@ -5378,14 +5378,14 @@
     2027/05/08: ''
     2027/05/15: ''
     2027/05/22: ''
-    2027/05/29: ''
+    2027/05/29: No Play
     2027/06/05: ''
     2027/06/12: ''
     2027/06/19: ''
     2027/06/26: ''
     2027/07/03: ''
     2027/07/10: ''
-    2027/07/17: ''
+    2027/07/17: No Play
     2027/07/24: ''
     2027/07/31: ''
     2027/08/07: ''

@@ -159,6 +159,179 @@ def _all_grounds_for_row(row):
     return grounds
 
 
+def check_partial_locked_home_slots(rows, partial_results):
+    """Check that each team has enough home slots after accounting for partial-locked ground dates.
+
+    Partial fixtures lock a (ground, date) pair — no other team can play home there that day.
+    This can reduce available home slots for CCA/Junior teams sharing a ground with Onyx teams.
+
+    Teams whose home games are already fully in partial are skipped (nothing left to schedule).
+    For partly-scheduled teams, we check that enough free slots remain for the unscheduled games.
+    """
+    if not partial_results:
+        return
+
+    # Build mapping: (ground, date) -> home team for each partial fixture
+    locked_ground_dates = {}  # (ground, date) -> home_team
+    for r in partial_results:
+        g = r.get("Ground", "").strip()
+        d = r.get("Date", "").strip()
+        h = r.get("Home", "").strip()
+        if g and d and h:
+            locked_ground_dates[(g, d)] = h
+
+    # Count how many home games each team already has locked in partial
+    partial_home_count = {}
+    for r in partial_results:
+        h = r.get("Home", "").strip()
+        if h:
+            partial_home_count[h] = partial_home_count.get(h, 0) + 1
+
+    all_dates = get_all_dates(rows)
+    for division in get_all_divisions(rows):
+        teams = get_all_teams(rows, division)
+        matches_needed = len(teams) - 1
+
+        for team in teams:
+            already_locked = partial_home_count.get(team, 0)
+            still_needed = matches_needed - already_locked
+            if still_needed <= 0:
+                continue  # all home games already scheduled in partial
+
+            row = get_row_for_team(rows, team)
+            all_grounds = _all_grounds_for_row(row)
+
+            # Free home slots: team is available AND at least one of their grounds is not locked
+            free_dates = [
+                d for d in all_dates
+                if row.get(d, "") not in ("No Play", "Off Request", "No Home")
+                and any(
+                    (g, d) not in locked_ground_dates or locked_ground_dates[(g, d)] == team
+                    for g in all_grounds
+                )
+            ]
+
+            if len(free_dates) < still_needed:
+                raw_home = [d for d in all_dates if row.get(d, "") not in ("No Play", "Off Request", "No Home")]
+                lost = len(raw_home) - len(free_dates)
+                error(
+                    f"{team} ({division}): only {len(free_dates)} home slot(s) after partial fixture locks "
+                    f"({lost} date(s) blocked by locked fixtures), needs {still_needed} more "
+                    f"({already_locked} already in partial)"
+                )
+
+
+def check_alternative_ground_capacity(rows, partial_results):
+    """Check that alternative grounds have enough spare capacity to absorb overflow games.
+
+    When a team's primary ground is blocked by partial locks, they must use an alternative.
+    If primary-only teams already fill the alternative ground, there's no room for the overflow.
+    """
+    if not partial_results:
+        return
+
+    locked_ground_dates = {}
+    for r in partial_results:
+        g = r.get("Ground", "").strip()
+        d = r.get("Date", "").strip()
+        h = r.get("Home", "").strip()
+        if g and d and h:
+            locked_ground_dates[(g, d)] = h
+
+    partial_home_count = {}
+    for r in partial_results:
+        h = r.get("Home", "").strip()
+        if h:
+            partial_home_count[h] = partial_home_count.get(h, 0) + 1
+
+    all_dates = get_all_dates(rows)
+
+    # For each team: how many games overflow to alternative grounds?
+    # overflow[g] = total games that MUST be played at ground g due to primary being blocked
+    ground_overflow = {}  # g -> list of (team, overflow_count)
+
+    for division in get_all_divisions(rows):
+        teams = get_all_teams(rows, division)
+        matches_needed = len(teams) - 1
+
+        for team in teams:
+            already_locked = partial_home_count.get(team, 0)
+            still_needed = matches_needed - already_locked
+            if still_needed <= 0:
+                continue
+
+            row = get_row_for_team(rows, team)
+            primary = row.get("Ground", "").strip()
+            all_grounds = _all_grounds_for_row(row)
+            alt_grounds = all_grounds - {primary}
+            if not alt_grounds:
+                continue  # no alternatives, skip
+
+            # Slots at primary after partial locks
+            primary_slots = sum(
+                1 for d in all_dates
+                if row.get(d, "") not in ("No Play", "Off Request", "No Home")
+                and ((primary, d) not in locked_ground_dates or locked_ground_dates[(primary, d)] == team)
+            )
+            overflow = max(0, still_needed - primary_slots)
+            if overflow == 0:
+                continue
+
+            for g in alt_grounds:
+                ground_overflow.setdefault(g, []).append((team, overflow))
+
+    # For each alternative ground with overflow demand, check capacity
+    for g, overflows in ground_overflow.items():
+        total_overflow = sum(n for _, n in overflows)
+
+        # Count available slots at g: dates not locked by partial (for other teams)
+        # and at least one team that uses g as primary can play there
+        # Capacity = dates where g is free from external partial locks
+        g_free_dates = [
+            d for d in all_dates
+            if (g, d) not in locked_ground_dates
+        ]
+        # Also subtract dates locked by primary users of g that are locked in partial
+        # (they're already counted in partial but don't add new demand)
+
+        # Primary-only demand at g (teams with g as primary and no alternatives)
+        primary_demand = 0
+        primary_teams = []
+        for division in get_all_divisions(rows):
+            for team in get_all_teams(rows, division):
+                row = get_row_for_team(rows, team)
+                if row.get("Ground", "").strip() != g:
+                    continue
+                if _all_grounds_for_row(row) != {g}:
+                    continue  # has alternatives, not primary-only
+                already_locked = partial_home_count.get(team, 0)
+                still_needed = len(get_all_teams(rows, division)) - 1 - already_locked
+                if still_needed <= 0:
+                    continue
+                primary_demand += still_needed
+                primary_teams.append((team, row))
+
+        # Effective capacity: slots where at least one primary-only team can play
+        # (conservative: if no primary teams, use all free dates)
+        if primary_teams:
+            capacity = sum(
+                1 for d in g_free_dates
+                if any(row.get(d, "") not in ("No Play", "Off Request", "No Home")
+                       for _, row in primary_teams)
+            )
+        else:
+            capacity = len(g_free_dates)
+
+        spare = capacity - primary_demand
+        if total_overflow > spare:
+            overflow_teams = ", ".join(f"{t} ({n} game(s))" for t, n in overflows)
+            error(
+                f"Ground '{g}': primary teams need {primary_demand} of {capacity} available slots "
+                f"(spare: {spare}), but alternative users need {total_overflow} more slot(s) "
+                f"[overflow from: {overflow_teams}]"
+            )
+
+
 def check_cross_division_grounds(rows):
     """Flag grounds shared across divisions where total home matches needed > available slots.
 
@@ -210,7 +383,7 @@ def check_halves_dates(rows, first_cut, second_cut):
         error(f"get_halves() second cutoff '{second_cut}' not found in date columns")
 
 
-def run_rows(rows, first_cut, second_cut):
+def run_rows(rows, first_cut, second_cut, partial_results=None):
     """Run all checks against an already-loaded list of row dicts."""
     check_required_columns(rows)
     check_date_columns(rows)
@@ -222,6 +395,8 @@ def run_rows(rows, first_cut, second_cut):
     check_max_consecutive(rows)
     check_cross_division_grounds(rows)
     check_halves_dates(rows, first_cut, second_cut)
+    check_partial_locked_home_slots(rows, partial_results)
+    check_alternative_ground_capacity(rows, partial_results)
 
 
 def run(data_file, first_cut, second_cut):

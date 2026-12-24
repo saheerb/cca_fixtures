@@ -22,6 +22,11 @@ const state = {
   diagMode: "skip",    // skip | incremental
   solveLog: "",        // preserved across tab re-renders
   solveStatus: "",     // preserved across tab re-renders
+  runUntilOptimal: JSON.parse(localStorage.getItem("runUntilOptimal") ?? "true"),
+  timeLimit: parseInt(localStorage.getItem("timeLimit") ?? "1800"),
+  consecBuffer: parseInt(localStorage.getItem("consecBuffer") ?? "4"),
+  minGap: parseInt(localStorage.getItem("minGap") ?? "3"),
+  weightConsecutive: parseInt(localStorage.getItem("weightConsecutive") ?? "10"),
 };
 
 // ---------------------------------------------------------------------------
@@ -207,7 +212,7 @@ function renderMain() {
         <span class="badge badge-blue">${season.status || "setup"}</span>
       </div>
       <div class="tabs">
-        ${["setup","validate","solve","results"].map(t => `
+        ${["setup","validate","solve","results","quality","constraints"].map(t => `
           <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${capitalize(t)}</div>
         `).join("")}
       </div>
@@ -215,14 +220,82 @@ function renderMain() {
     </div>
   `;
   renderTab();
-  if (state.currentTab === "solve") loadDiagnosticState();
+  if (state.currentTab === "solve") { loadDiagnosticState(); restoreSolveLog(); }
 }
 
 function switchTab(tab) {
   if (tab !== state.currentTab && !confirmLeaveIfDirty()) return;
   state.currentTab = tab;
   renderTab();
-  if (tab === "solve") loadDiagnosticState();
+  if (tab === "solve") { loadDiagnosticState(); restoreSolveLog(); }
+}
+
+async function restoreSolveLog() {
+  if (state.solveLog) return; // already have log in memory
+  try {
+    const st = await api("GET", `/seasons/${state.currentYear}/solve/status`);
+    if (!st || st.status === "idle" || !st.logs?.length) return;
+
+    state.solveLog = st.logs.join("\n");
+    const logBox = document.getElementById("log-box");
+    if (logBox) { logBox.textContent = state.solveLog; logBox.scrollTop = logBox.scrollHeight; }
+
+    if (st.status === "running") {
+      state.solving = true;
+      state.solveStatus = '<span class="badge badge-yellow">Running…</span>';
+      const statusEl = document.getElementById("solve-status");
+      if (statusEl) statusEl.innerHTML = state.solveStatus;
+
+      // Reattach live stream — the server replays all buffered logs then continues
+      const streamUrl = `/api/seasons/${state.currentYear}/solve/stream`;
+      if (solveEventSource) solveEventSource.close();
+      solveEventSource = new EventSource(streamUrl);
+      if (qualityPollTimer) clearInterval(qualityPollTimer);
+      qualityPollTimer = setInterval(() => loadQuality(true), 10000);
+
+      // Skip lines we already showed (server sends from index 0)
+      let skipLines = st.logs.length;
+      solveEventSource.onmessage = (e) => {
+        if (skipLines > 0) { skipLines--; return; }
+        const line = e.data;
+        if (line.startsWith("__DONE__")) {
+          const stopped = line.includes("exit=-");
+          const success = line.includes("exit=0");
+          state.solveStatus = stopped
+            ? '<span class="badge badge-yellow">Stopped</span>'
+            : success
+              ? '<span class="badge badge-green">Done</span>'
+              : '<span class="badge badge-red">Failed</span>';
+          const el = document.getElementById("solve-status");
+          if (el) el.innerHTML = state.solveStatus;
+          state.solving = false;
+          if (qualityPollTimer) { clearInterval(qualityPollTimer); qualityPollTimer = null; }
+          loadQuality(true);
+          solveEventSource.close();
+          if (success) loadSeasons();
+        } else {
+          state.solveLog += line + "\n";
+          const lb = document.getElementById("log-box");
+          if (lb) { lb.textContent = state.solveLog; lb.scrollTop = lb.scrollHeight; }
+        }
+      };
+
+      // Disable the start button while still running
+      const btn = document.getElementById("btn-start-solve");
+      const stopBtn = document.getElementById("btn-stop-solve");
+      if (btn) btn.disabled = true;
+      if (stopBtn) stopBtn.style.display = "";
+    } else {
+      const ok = st.exit_code === 0;
+      state.solveStatus = st.status === "stopped"
+        ? '<span class="badge badge-yellow">Stopped</span>'
+        : ok
+          ? '<span class="badge badge-green">Done</span>'
+          : '<span class="badge badge-red">Failed</span>';
+      const statusEl = document.getElementById("solve-status");
+      if (statusEl) statusEl.innerHTML = state.solveStatus;
+    }
+  } catch(_) {}
 }
 
 async function loadDiagnosticState() {
@@ -254,6 +327,8 @@ function renderTab() {
     case "validate": el.innerHTML = renderValidateTab(); break;
     case "solve":    el.innerHTML = renderSolveTab(); break;
     case "results":  el.innerHTML = renderResultsTab(); loadResultsSummary(); break;
+    case "quality":      el.innerHTML = renderQualityTab(); loadQuality(); break;
+    case "constraints":  el.innerHTML = renderConstraintsTab(); loadConstraintsAnalysis(); break;
   }
 }
 
@@ -943,25 +1018,26 @@ async function runValidation() {
 // ---------------------------------------------------------------------------
 // Individual constraint definitions (used for solver skip checkboxes)
 const CONSTRAINT_DEFS = [
-  { id: "home_opposition", label: "Home/Away",    group: "Core",         desc: "Every pairing plays once home and once away" },
-  { id: "ground",          label: "Ground",       group: "Core",         desc: "At most one match per ground per date" },
-  { id: "teams_on_a_day",  label: "One Per Day",  group: "Core",         desc: "Team plays at most one match per date" },
-  { id: "invalid",         label: "Availability", group: "Availability", desc: "Block dates marked No Play / No Home / Off Request" },
-  { id: "must_home",       label: "Must Home",    group: "Availability", desc: "Force dates marked Home in the constraint grid" },
-  { id: "must",            label: "Must",         group: "Must",         desc: "Lock in fixtures from partial results file" },
-  { id: "distribution",    label: "Distribution", group: null,           desc: "Spread H/A matches across two halves of the season" },
-  { id: "gap",             label: "Gap",          group: null,           desc: "Same pairing can't play within 3 consecutive weeks" },
-  { id: "consecutive",     label: "Consecutive",  group: null,           desc: "Limit consecutive home or away runs (Max Consecutive column)" },
+  { id: "home_opposition",   label: "Home/Away",          group: "Core",             desc: "Every pairing plays once home and once away" },
+  { id: "ground",            label: "Ground",             group: "Core",             desc: "At most one match per ground per date" },
+  { id: "teams_on_a_day",    label: "One Per Day",        group: "Core",             desc: "Team plays at most one match per date" },
+  { id: "invalid",           label: "Availability",       group: "Availability",     desc: "Block dates marked No Play / No Home / Off Request" },
+  { id: "must_home",         label: "Must Home",          group: "Availability",     desc: "Force dates marked Home in the constraint grid" },
+  { id: "must",              label: "Partial Result",     group: "Partial_Result",   desc: "Lock in fixtures from partial results file" },
+  { id: "round_robin_split", label: "Round Robin Split",  group: "Round_Robin_Split",desc: "Each pair's two legs fall in different halves of the season" },
+  { id: "min_gap",           label: "Min Gap",            group: "Min_Gap",          desc: "Minimum weeks between the two legs of every pair (set via Min gap input)" },
+  { id: "consecutive",       label: "Consecutive",        group: "Consecutive",      desc: "Limit consecutive home/away runs per team (auto-derived from availability)" },
+  { id: "distribution",      label: "Objective",          group: null,               desc: "Maximise gap between home-away pair legs (soft objective, real solve only)" },
 ];
 
 // Groups used in diagnostic table columns (matches API CONSTRAINT_GROUPS)
 const CONSTRAINT_GROUPS = [
-  { key: "Core",         title: "home_opposition + ground + teams_on_a_day — basic fixture structure: everyone plays everyone, no double-booking" },
-  { key: "Availability", title: "invalid + must_home — blocks No Play / No Home / Off Request dates and forces Home dates" },
-  { key: "Must",         title: "must — locks in partial/pre-set fixtures" },
-  { key: "Distribution", title: "distribution — spreads H vs A matches across the two halves of the season" },
-  { key: "Gap",          title: "gap — same two teams can't play within 3 consecutive weeks" },
-  { key: "Consecutive",  title: "consecutive — limits back-to-back home or away runs (Max Consecutive)" },
+  { key: "Core",             title: "home_opposition + ground + teams_on_a_day — basic fixture structure: everyone plays everyone, no double-booking" },
+  { key: "Availability",     title: "invalid + must_home — blocks No Play / No Home / Off Request dates and forces Home dates" },
+  { key: "Partial_Result",   title: "must — locks in fixtures from partial results file" },
+  { key: "Round_Robin_Split",title: "round_robin_split — each pair's two legs fall in different halves of the season" },
+  { key: "Min_Gap",          title: "min_gap — at least 3 matchweeks between the two legs of every pair" },
+  { key: "Consecutive",      title: "consecutive — sliding window limit on consecutive home/away runs per team (derive_min_consec + K)" },
 ];
 
 function renderSolveTab() {
@@ -990,15 +1066,23 @@ function renderSolveTab() {
       <div class="card-title">Run Solver</div>
       <p class="text-sm" style="margin-bottom:12px">
         Runs OR-Tools CP-SAT solver. If a full partial (all fixtures locked) is present in
-        <code>data/${state.currentYear}/results/partial_full.xlsx</code>, it will finish in seconds.
+        <code>data/${state.currentYear}/results/partial_full.xlsx</code> (or <code>partial.xlsx</code> / <code>partial.csv</code>), it will finish in seconds.
       </p>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
         <select id="solve-division" style="padding:5px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
           <option value="">All divisions</option>
           ${divs.map(d => `<option value="${d.replace(/"/g,'&quot;')}">${d}</option>`).join("")}
         </select>
-        <button class="btn btn-primary" id="btn-solve" onclick="startSolve()">Start Solver</button>
-        <button class="btn btn-secondary" id="btn-stop-solve" onclick="stopSolve()" style="display:none">Stop</button>
+        <button class="btn btn-primary" id="btn-solve" onclick="startSolve()" ${state.solving ? "disabled" : ""}>Start Solver</button>
+        <button class="btn btn-secondary" id="btn-stop-solve" onclick="stopSolve()" style="${state.solving ? "" : "display:none"}">Stop</button>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="run-until-optimal" ${state.runUntilOptimal ? "checked" : ""} onchange="state.runUntilOptimal=this.checked; localStorage.setItem('runUntilOptimal',this.checked); document.getElementById('main-content').innerHTML=renderSolveTab()">
+          Run until optimal
+        </label>
+        ${!state.runUntilOptimal ? `<label style="display:flex;align-items:center;gap:6px;font-size:13px">Time limit: <input type="number" id="time-limit" value="${Math.round((state.timeLimit || 1800) / 60)}" min="1" step="1" style="width:55px;padding:3px 6px;border:1px solid #dee2e6;border-radius:4px;font-size:13px" onchange="state.timeLimit=parseInt(this.value)*60||1800; localStorage.setItem('timeLimit',state.timeLimit)"> minutes</label>` : ""}
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px">Consecutive buffer K: <input type="number" id="consec-buffer" value="${state.consecBuffer ?? 6}" min="0" step="1" style="width:50px;padding:3px 6px;border:1px solid #dee2e6;border-radius:4px;font-size:13px" onchange="state.consecBuffer=parseInt(this.value)||0; localStorage.setItem('consecBuffer',state.consecBuffer); if(state.currentTab==='constraints') loadConstraintsAnalysis();" title="K = slack added on top of each team's minimum consecutive. Most teams: min=1, so limit=1+K. Constrained teams get a higher min automatically. Start with K=1."></label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px">Min gap (weeks): <input type="number" id="min-gap" value="${state.minGap ?? 3}" min="1" step="1" style="width:50px;padding:3px 6px;border:1px solid #dee2e6;border-radius:4px;font-size:13px" onchange="state.minGap=parseInt(this.value)||3; localStorage.setItem('minGap',state.minGap);" title="Minimum number of weeks between the two legs of every fixture pair (home and away). Default 3 means legs must be at least 4 Saturdays apart."></label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px">Consec. weight: <input type="number" id="weight-consecutive" value="${state.weightConsecutive ?? 10}" min="0" step="1" style="width:50px;padding:3px 6px;border:1px solid #dee2e6;border-radius:4px;font-size:13px" onchange="state.weightConsecutive=parseInt(this.value)||0; localStorage.setItem('weightConsecutive',state.weightConsecutive);" title="How much to penalise back-to-back home or away games in the objective. Higher = solver avoids consecutives more aggressively at the cost of pair spread. Default 10. Set to 0 to ignore consecutives in the objective (hard constraint still applies)."></label>
         <span id="solve-status">${state.solveStatus || ""}</span>
       </div>
       <details style="margin-bottom:16px">
@@ -1035,6 +1119,7 @@ function renderSolveTab() {
 }
 
 let solveEventSource = null;
+let qualityPollTimer = null;
 
 async function startSolve() {
   const btn = document.getElementById("btn-solve");
@@ -1043,24 +1128,33 @@ async function startSolve() {
   const skip_constraints = CONSTRAINT_DEFS
     .filter(c => document.getElementById(`skip_${c.id}`)?.checked)
     .map(c => c.id);
+  const run_until_optimal = state.runUntilOptimal;
+  const time_limit = state.timeLimit;
+  const consec_buffer = state.consecBuffer ?? 6;
+  const min_gap = state.minGap ?? 3;
+  const weight_consecutive = state.weightConsecutive ?? 10;
   const stopBtn = document.getElementById("btn-stop-solve");
   btn.disabled = true;
   if (stopBtn) stopBtn.style.display = "";
   statusEl.innerHTML = '<span class="badge badge-yellow">Running…</span>';
 
   const _solveFinished = () => {
+    state.solving = false;
     btn.disabled = false;
     if (stopBtn) stopBtn.style.display = "none";
+    if (qualityPollTimer) { clearInterval(qualityPollTimer); qualityPollTimer = null; }
+    loadQuality(true);
   };
 
   try {
-    await api("POST", `/seasons/${state.currentYear}/solve`, { division, skip_constraints });
+    await api("POST", `/seasons/${state.currentYear}/solve`, { division, skip_constraints, run_until_optimal, time_limit, consec_buffer, min_gap, weight_consecutive });
   } catch (e) {
     statusEl.innerHTML = `<span class="badge badge-red">Error: ${e.message}</span>`;
     _solveFinished();
     return;
   }
 
+  state.solving = true;
   state.solveLog = "";
   state.solveStatus = '<span class="badge badge-yellow">Running…</span>';
   const logBox = document.getElementById("log-box");
@@ -1072,6 +1166,8 @@ async function startSolve() {
 
   if (solveEventSource) solveEventSource.close();
   solveEventSource = new EventSource(streamUrl);
+  if (qualityPollTimer) clearInterval(qualityPollTimer);
+  qualityPollTimer = setInterval(() => loadQuality(true), 10000);
   solveEventSource.onmessage = (e) => {
     const line = e.data;
     if (line.startsWith("__DONE__")) {
@@ -1162,7 +1258,7 @@ async function startDiagnose(allOnly = false) {
   _liveLog = null;
   resultsEl.innerHTML = '<div class="text-sm" style="color:#6c757d">Starting…</div>';
 
-  try { await api("POST", `/seasons/${state.currentYear}/diagnose`, { mode: state.diagMode, all_only: allOnly }); }
+  try { await api("POST", `/seasons/${state.currentYear}/diagnose`, { mode: state.diagMode, all_only: allOnly, consec_buffer: state.consecBuffer ?? 6, min_gap: state.minGap ?? 3 }); }
   catch (e) {
     statusEl.innerHTML = `<span class="badge badge-red">${e.message}</span>`;
     if (btn) btn.disabled = false;
@@ -1341,36 +1437,386 @@ function showDiagLog(division, test) {
 // Results tab
 // ---------------------------------------------------------------------------
 function renderResultsTab() {
+  const sel = (id, label, placeholder) =>
+    `<select id="${id}" onchange="renderFixtureTable()" style="padding:4px 8px;border:1px solid #dee2e6;border-radius:4px;font-size:13px;max-width:200px">
+       <option value="">${placeholder}</option>
+     </select>`;
   return `
     <div class="card">
       <div class="card-title">Results</div>
-      <div id="results-summary" class="text-sm" style="margin-bottom:12px">Loading…</div>
-      <div class="row">
-        <a href="/api/seasons/${state.currentYear}/results/download" class="btn btn-primary">
-          Download results.xlsx
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center">
+        ${sel("results-div-sel",    "Division", "All divisions")}
+        ${sel("results-ground-sel", "Ground",   "All grounds")}
+        ${sel("results-club-sel",   "Club",     "All clubs")}
+        ${sel("results-team-sel",   "Team",     "All teams")}
+        <input id="results-search" type="text" placeholder="Search…" oninput="renderFixtureTable()"
+          style="padding:4px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px;width:160px">
+        <button onclick="clearResultsFilters()" class="btn" style="font-size:12px;padding:4px 10px">Clear</button>
+        <span id="results-count" class="text-sm" style="color:#6c757d"></span>
+        <a href="/api/seasons/${state.currentYear}/results/download" class="btn btn-primary" style="margin-left:auto">
+          Download CSV
         </a>
       </div>
+      <div id="results-generated" style="font-size:12px;color:#6c757d;margin-bottom:8px"></div>
+      <div id="results-table">Loading…</div>
     </div>
   `;
 }
 
+let _fixtureData = [];
+let _fixtureSort = { col: "Date", dir: 1 };
+
+function _clubOf(teamName) {
+  // "Burwell and Exning CC - 1st XI" → "Burwell and Exning CC"
+  const idx = teamName.lastIndexOf(" - ");
+  return idx > 0 ? teamName.slice(0, idx) : teamName;
+}
+
+function _populateSel(id, values) {
+  const sel = document.getElementById(id);
+  if (!sel) return;
+  const cur = sel.value;
+  while (sel.options.length > 1) sel.remove(1);
+  values.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+  if (values.includes(cur)) sel.value = cur;
+}
+
+function clearResultsFilters() {
+  ["results-div-sel","results-ground-sel","results-club-sel","results-team-sel"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = "";
+  });
+  const s = document.getElementById("results-search"); if (s) s.value = "";
+  renderFixtureTable();
+}
+
 async function loadResultsSummary() {
-  const el = document.getElementById("results-summary");
+  const el = document.getElementById("results-table");
   if (!el) return;
   try {
-    const res = await api("GET", `/seasons/${state.currentYear}/results/summary`);
-    if (!res.available) {
+    const res = await api("GET", `/seasons/${state.currentYear}/results/fixtures`);
+    if (!res.available || !res.fixtures.length) {
       el.textContent = "No results yet — run the solver first.";
       return;
     }
-    let html = `<strong>${res.total} fixtures</strong> across ${Object.keys(res.by_division).length} divisions:<br><br>`;
-    for (const [div, count] of Object.entries(res.by_division)) {
-      html += `<div>${div}: ${count}</div>`;
-    }
-    el.innerHTML = html;
+    _fixtureData = res.fixtures;
+    _fixtureSort = { col: "Date", dir: 1 };
+    const genEl = document.getElementById("results-generated");
+    if (genEl) genEl.textContent = res.generated_at ? `Generated: ${new Date(res.generated_at).toLocaleString()}` : "";
+    const divs    = [...new Set(res.fixtures.map(r => r.Division))].sort();
+    const grounds = [...new Set(res.fixtures.map(r => r.Ground).filter(Boolean))].sort();
+    const clubs   = [...new Set(res.fixtures.flatMap(r => [_clubOf(r.Home||""), _clubOf(r.Away||"")]).filter(Boolean))].sort();
+    const teams   = [...new Set(res.fixtures.flatMap(r => [r.Home||"", r.Away||""]).filter(Boolean))].sort();
+    _populateSel("results-div-sel",    divs);
+    _populateSel("results-ground-sel", grounds);
+    _populateSel("results-club-sel",   clubs);
+    _populateSel("results-team-sel",   teams);
+    renderFixtureTable();
   } catch (e) {
-    el.textContent = "Could not load summary.";
+    el.textContent = "Could not load results.";
   }
+}
+
+function sortFixtures(col) {
+  if (_fixtureSort.col === col) {
+    _fixtureSort.dir *= -1;
+  } else {
+    _fixtureSort = { col, dir: 1 };
+  }
+  renderFixtureTable();
+}
+
+function _applyFilters(data, { div, ground, club, team, search }) {
+  let rows = data;
+  if (div)    rows = rows.filter(r => r.Division === div);
+  if (ground) rows = rows.filter(r => r.Ground === ground);
+  if (club)   rows = rows.filter(r => _clubOf(r.Home||"") === club || _clubOf(r.Away||"") === club);
+  if (team)   rows = rows.filter(r => r.Home === team || r.Away === team);
+  if (search) rows = rows.filter(r =>
+    ["Home","Away","Ground","Division","Date"].some(k => (r[k]||"").toLowerCase().includes(search))
+  );
+  return rows;
+}
+
+function renderFixtureTable() {
+  const divFilter    = document.getElementById("results-div-sel")?.value    || "";
+  const groundFilter = document.getElementById("results-ground-sel")?.value || "";
+  const clubFilter   = document.getElementById("results-club-sel")?.value   || "";
+  const teamFilter   = document.getElementById("results-team-sel")?.value   || "";
+  const search = (document.getElementById("results-search")?.value || "").toLowerCase();
+  const el = document.getElementById("results-table");
+  if (!el) return;
+
+  const active = { div: divFilter, ground: groundFilter, club: clubFilter, team: teamFilter, search };
+
+  // Cascade: repopulate each dropdown from data filtered by all OTHER active filters
+  const withoutDiv    = _applyFilters(_fixtureData, { ...active, div: "" });
+  const withoutGround = _applyFilters(_fixtureData, { ...active, ground: "" });
+  const withoutClub   = _applyFilters(_fixtureData, { ...active, club: "" });
+  const withoutTeam   = _applyFilters(_fixtureData, { ...active, team: "" });
+
+  _populateSel("results-div-sel",    [...new Set(withoutDiv.map(r => r.Division))].sort());
+  _populateSel("results-ground-sel", [...new Set(withoutGround.map(r => r.Ground).filter(Boolean))].sort());
+  _populateSel("results-club-sel",   [...new Set(withoutClub.flatMap(r => [_clubOf(r.Home||""), _clubOf(r.Away||"")]).filter(Boolean))].sort());
+  _populateSel("results-team-sel",   [...new Set(withoutTeam.flatMap(r => [r.Home||"", r.Away||""]).filter(Boolean))].sort());
+
+  // Restore selections (repopulate clears them)
+  if (divFilter)    document.getElementById("results-div-sel").value    = divFilter;
+  if (groundFilter) document.getElementById("results-ground-sel").value = groundFilter;
+  if (clubFilter)   document.getElementById("results-club-sel").value   = clubFilter;
+  if (teamFilter)   document.getElementById("results-team-sel").value   = teamFilter;
+
+  let rows = _applyFilters(_fixtureData, active);
+
+  // Sort
+  const { col, dir } = _fixtureSort;
+  rows = [...rows].sort((a, b) => {
+    const av = (a[col] || "").toLowerCase(), bv = (b[col] || "").toLowerCase();
+    return av < bv ? -dir : av > bv ? dir : 0;
+  });
+
+  const countEl = document.getElementById("results-count");
+  if (countEl) countEl.textContent = `${rows.length} fixture${rows.length !== 1 ? "s" : ""}`;
+
+  if (!rows.length) { el.innerHTML = "<p class='text-sm' style='color:#6c757d'>No fixtures match.</p>"; return; }
+
+  const cols = ["Date", "Division", "Home", "Away", "Ground", "Time"];
+  const thStyle = "padding:7px 10px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none";
+  const arrow = c => _fixtureSort.col === c ? (_fixtureSort.dir === 1 ? " ▲" : " ▼") : " ⇅";
+
+  el.innerHTML = `
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#f8f9fa;border-bottom:2px solid #dee2e6">
+            ${cols.map(c => `<th style="${thStyle}" onclick="sortFixtures('${c}')">${c}<span style="color:#adb5bd;font-size:11px">${arrow(c)}</span></th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr style="border-bottom:1px solid #f0f0f0;background:${i % 2 === 0 ? "#fff" : "#fafafa"}">
+              <td style="padding:6px 10px;white-space:nowrap">${r.Date || ""}</td>
+              <td style="padding:6px 10px">${r.Division || ""}</td>
+              <td style="padding:6px 10px;font-weight:500">${r.Home || ""}</td>
+              <td style="padding:6px 10px">${r.Away || ""}</td>
+              <td style="padding:6px 10px;color:#6c757d">${r.Ground || ""}</td>
+              <td style="padding:6px 10px;white-space:nowrap;color:#6c757d">${r.Time || ""}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Quality tab
+// ---------------------------------------------------------------------------
+function renderQualityTab() {
+  return `
+    <div class="card">
+      <div class="card-title">Schedule Quality</div>
+      <p class="text-sm" style="margin-bottom:12px">
+        Home-or-away-consecutives per team, and home-away-pair gap (weeks) between the two legs for every pair.
+      </p>
+      <div id="quality-content">Loading…</div>
+    </div>
+  `;
+}
+
+async function loadQuality(silent = false) {
+  const el = document.getElementById("quality-content");
+  if (!el) return;
+  try {
+    const res = await api("GET", `/seasons/${state.currentYear}/results/quality`);
+    if (!res.available) {
+      if (!silent) el.textContent = "No results yet — run the solver first.";
+      return;
+    }
+
+    const divNames = Object.keys(res.divisions).sort();
+    const prevSel = document.getElementById("quality-div-sel")?.value;
+    const genAt = res.generated_at ? `<span style="font-size:12px;color:#6c757d">Generated: ${new Date(res.generated_at).toLocaleString()}</span>` : "";
+    let html = `<div style="margin-bottom:8px">${genAt}</div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:13px;font-weight:600">Division: </label>
+      <select id="quality-div-sel" onchange="showQualityDiv()" style="padding:4px 8px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
+        ${divNames.map(d => `<option value="${d.replace(/"/g,'&quot;')}"${d === prevSel ? " selected" : ""}>${d}</option>`).join("")}
+      </select>
+    </div>
+    <div id="quality-div-content"></div>`;
+    el.innerHTML = html;
+    window._qualityData = res.divisions;
+    showQualityDiv();
+  } catch(e) {
+    if (!silent) el.textContent = "Could not load quality data: " + e;
+  }
+}
+
+function showQualityDiv() {
+  const sel = document.getElementById("quality-div-sel");
+  const el  = document.getElementById("quality-div-content");
+  if (!sel || !el || !window._qualityData) return;
+  const div = window._qualityData[sel.value];
+  if (!div) return;
+
+  // --- Consecutive table ---
+  const consRows = div.team_stats.map(t => {
+    const hBg = t.home_cons >= 3 ? "#fee2e2" : t.home_cons === 2 ? "#fff3cd" : "#d1fae5";
+    const aBg = t.away_cons >= 3 ? "#fee2e2" : t.away_cons === 2 ? "#fff3cd" : "#d1fae5";
+    const name = t.team;
+    return `<tr>
+      <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${name}</td>
+      <td style="padding:4px 8px;text-align:center;background:${hBg};font-weight:600">${t.home_cons}</td>
+      <td style="padding:4px 8px;text-align:center;background:${aBg};font-weight:600">${t.away_cons}</td>
+    </tr>`;
+  }).join("");
+
+  // --- Gap table ---
+  const maxGap = Math.max(...div.pairs.map(p => p.gap_weeks));
+  const gapRows = div.pairs.map(p => {
+    const bg = p.gap_weeks <= 3 ? "#fee2e2" : p.gap_weeks <= 6 ? "#fff3cd" : "#d1fae5";
+    const a = p.team_a;
+    const b = p.team_b;
+    return `<tr>
+      <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${a}</td>
+      <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${b}</td>
+      <td style="padding:4px 8px;font-size:11px;color:#6c757d">${p.leg_ab_date}</td>
+      <td style="padding:4px 8px;font-size:11px;color:#6c757d">${p.leg_ba_date}</td>
+      <td style="padding:4px 8px;text-align:center;background:${bg};font-weight:600">${p.gap_weeks}w</td>
+    </tr>`;
+  }).join("");
+
+  el.innerHTML = `
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-or-away-consecutives</div>
+        <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
+          <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-right:4px">1</span>good
+          <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin:0 4px">2</span>ok
+          <span style="background:#fee2e2;padding:1px 6px;border-radius:3px;margin-left:4px">3+</span>bad
+        </div>
+        <table style="border-collapse:collapse;border:1px solid #dee2e6">
+          <thead><tr style="background:#f8f9fa">
+            <th style="padding:4px 8px;font-size:12px;text-align:left">Team</th>
+            <th style="padding:4px 8px;font-size:12px">Home</th>
+            <th style="padding:4px 8px;font-size:12px">Away</th>
+          </tr></thead>
+          <tbody>${consRows}</tbody>
+        </table>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-away-pair gap (sorted worst first)</div>
+        <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
+          <span style="background:#fee2e2;padding:1px 6px;border-radius:3px;margin-right:4px">≤3w</span>close
+          <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin:0 4px">4–6w</span>ok
+          <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-left:4px">7w+</span>good
+        </div>
+        <table style="border-collapse:collapse;border:1px solid #dee2e6">
+          <thead><tr style="background:#f8f9fa">
+            <th style="padding:4px 8px;font-size:12px;text-align:left">Home</th>
+            <th style="padding:4px 8px;font-size:12px;text-align:left">Away</th>
+            <th style="padding:4px 8px;font-size:12px">Leg 1</th>
+            <th style="padding:4px 8px;font-size:12px">Leg 2</th>
+            <th style="padding:4px 8px;font-size:12px">Gap</th>
+          </tr></thead>
+          <tbody>${gapRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Constraints analysis tab
+// ---------------------------------------------------------------------------
+function renderConstraintsTab() {
+  return `
+    <div class="card">
+      <div class="card-title">Team Constraints Analysis</div>
+      <p class="text-sm" style="margin-bottom:12px">
+        Auto-derived minimum consecutive home/away runs based on each team's blocked dates.
+        NP = No Play, NH = No Home, OR = Off Request, H = forced Home.
+        <span style="background:#fee2e2;padding:1px 6px;border-radius:3px;margin-left:8px">≥ 5</span>
+        <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin-left:4px">3–4</span>
+        <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-left:4px">1–2</span>
+      </p>
+      <div style="margin-bottom:10px;display:flex;gap:12px;align-items:center">
+        <label style="font-size:13px;font-weight:600">Division:
+          <select id="ca-div-sel" onchange="renderConstraintsTable()" style="margin-left:6px;padding:4px 8px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
+            <option value="">All</option>
+          </select>
+        </label>
+        <label style="font-size:13px">
+          <input type="checkbox" id="ca-constrained-only" onchange="renderConstraintsTable()" checked>
+          Constrained teams only
+        </label>
+      </div>
+      <div id="ca-content">Loading…</div>
+    </div>
+  `;
+}
+
+async function loadConstraintsAnalysis() {
+  try {
+    const k = state.consecBuffer ?? 6;
+    const res = await api("GET", `/seasons/${state.currentYear}/teams/constraints-analysis?k=${k}`);
+    window._caData = res;
+    // Populate division filter
+    const sel = document.getElementById("ca-div-sel");
+    if (sel) {
+      const divs = [...new Set(res.teams.map(t => t.division))].sort();
+      sel.innerHTML = `<option value="">All</option>` + divs.map(d => `<option value="${d}">${d}</option>`).join("");
+    }
+    renderConstraintsTable();
+  } catch(e) {
+    const el = document.getElementById("ca-content");
+    if (el) el.textContent = "Could not load: " + e;
+  }
+}
+
+function renderConstraintsTable() {
+  const el = document.getElementById("ca-content");
+  if (!el || !window._caData) return;
+  const { dates, teams } = window._caData;
+  const divSel = document.getElementById("ca-div-sel")?.value || "";
+  const constrainedOnly = document.getElementById("ca-constrained-only")?.checked;
+
+  const SHORT = { "No Play": "NP", "No Home": "NH", "Off Request": "OR", "Home": "H" };
+  const blocked_home = new Set(["No Play", "No Home", "Off Request"]);
+  const blocked_away = new Set(["No Play", "Off Request"]);
+
+  let rows = teams;
+  if (divSel) rows = rows.filter(t => t.division === divSel);
+  if (constrainedOnly) rows = rows.filter(t =>
+    Object.values(t.dates).some(v => v && v !== "")
+  );
+
+  if (!rows.length) { el.innerHTML = "<p>No constrained teams in this division.</p>"; return; }
+
+  const cBg = v => v >= 5 ? "#fee2e2" : v >= 3 ? "#fff3cd" : "#d1fae5";
+  const cellBg = v => blocked_home.has(v) ? "#fee2e2" : v === "Home" ? "#dbeafe" : "";
+
+  const header = `<tr style="background:#f8f9fa">
+    <th style="padding:5px 8px;font-size:12px;text-align:left;white-space:nowrap;border:1px solid #dee2e6">Team</th>
+    <th style="padding:5px 6px;font-size:11px;text-align:center;border:1px solid #dee2e6">Games</th>
+    <th style="padding:5px 6px;font-size:11px;text-align:center;border:1px solid #dee2e6;background:#fef9c3" title="Max consecutive home games enforced by solver">H consec limit</th>
+    <th style="padding:5px 6px;font-size:11px;text-align:center;border:1px solid #dee2e6;background:#f0fdf4" title="Max consecutive away games enforced by solver">A consec limit</th>
+    ${dates.map(d => `<th style="padding:3px 4px;font-size:10px;text-align:center;border:1px solid #dee2e6;writing-mode:vertical-lr;min-width:22px">${d.slice(5)}</th>`).join("")}
+  </tr>`;
+
+  const tableRows = rows.map(t => `<tr>
+    <td style="padding:4px 8px;font-size:12px;white-space:nowrap;border:1px solid #dee2e6">${t.team}</td>
+    <td style="padding:4px 6px;font-size:12px;text-align:center;border:1px solid #dee2e6">${t.H_games}</td>
+    <td style="padding:4px 6px;font-size:12px;text-align:center;font-weight:700;background:${cBg(t.limit_H_consec)};border:1px solid #dee2e6">${t.limit_H_consec}</td>
+    <td style="padding:4px 6px;font-size:12px;text-align:center;font-weight:700;background:${cBg(t.limit_A_consec)};border:1px solid #dee2e6">${t.limit_A_consec}</td>
+    ${dates.map(d => {
+      const v = t.dates[d] || "";
+      const bg = cellBg(v);
+      return `<td style="padding:2px 3px;font-size:10px;text-align:center;${bg ? `background:${bg};` : ""}border:1px solid #dee2e6">${SHORT[v] || "·"}</td>`;
+    }).join("")}
+  </tr>`).join("");
+
+  el.innerHTML = `<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12px">
+    <thead>${header}</thead>
+    <tbody>${tableRows}</tbody>
+  </table></div>`;
 }
 
 // ---------------------------------------------------------------------------

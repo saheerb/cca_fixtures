@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCA Constraints</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body { overflow: auto; background: #f1f3f5; }
+
+    .team-wrap { max-width: 1400px; margin: 0 auto; padding: 20px 16px; }
+
+    .team-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+    }
+    .team-header h1 { font-size: 20px; font-weight: 700; color: #1c2b3a; }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid #dee2e6; border-radius: 20px;
+      padding: 4px 12px 4px 4px; font-size: 13px;
+    }
+    .user-pill img { width: 26px; height: 26px; border-radius: 50%; }
+    .user-pill button {
+      background: none; border: none; cursor: pointer; color: #6c757d;
+      font-size: 12px; margin-left: 6px; padding: 0;
+    }
+    .user-pill button:hover { color: #dc3545; }
+
+    /* Login screen */
+    #login-screen {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 60vh; gap: 20px;
+    }
+    .login-card {
+      background: #fff; border: 1px solid #dee2e6; border-radius: 10px;
+      padding: 40px 48px; text-align: center; max-width: 360px;
+    }
+    .login-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .login-card p { font-size: 13px; color: #6c757d; margin-bottom: 24px; }
+
+    /* Grid toolbar */
+    .grid-toolbar {
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .grid-toolbar select, .grid-toolbar input[type=search] {
+      padding: 5px 10px; border: 1px solid #dee2e6; border-radius: 4px;
+      font-size: 13px;
+    }
+
+    /* Save bar */
+    .save-bar {
+      position: sticky; bottom: 0; background: #fff;
+      border-top: 1px solid #dee2e6; padding: 12px 0;
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 16px;
+    }
+    .text-success { color: #28a745; }
+    .text-error   { color: #dc3545; }
+    .dirty-dot { color: #fd7e14; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="team-wrap">
+
+  <!-- Header -->
+  <div class="team-header">
+    <h1>CCA Scheduler — Constraints</h1>
+    <div id="user-area"></div>
+  </div>
+
+  <!-- Login screen (shown when not authenticated) -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2>Sign in to continue</h2>
+      <p>Use your Google account to access the constraint grid.</p>
+      <div id="g_id_onload"
+        data-client_id="__GOOGLE_CLIENT_ID__"
+        data-callback="onGoogleSignIn"
+        data-auto_select="true">
+      </div>
+      <div class="g_id_signin"
+        data-type="standard"
+        data-size="large"
+        data-theme="outline"
+        data-text="sign_in_with"
+        data-shape="rectangular"
+        data-logo_alignment="left">
+      </div>
+      <div id="login-error" style="color:#dc3545;font-size:13px;margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- Main content (shown after login) -->
+  <div id="main-content" style="display:none">
+    <div id="grid-area">Loading…</div>
+    <div class="save-bar">
+      <button class="btn btn-primary" onclick="saveConstraints()">Save</button>
+      <span id="dirty-indicator" class="dirty-dot" style="display:none">● Unsaved changes</span>
+      <span id="save-status" class="text-sm"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Config — injected by server or hardcoded here
+// ---------------------------------------------------------------------------
+const GOOGLE_CLIENT_ID = "__GOOGLE_CLIENT_ID__";
+const API_YEAR = __YEAR__;
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+let _user = null;   // { email, name, picture }
+let _teams = [];
+let _season = {};
+let _dirty = false;
+
+const VALUE_CYCLE = ["", "No Play", "No Home", "Home", "Off Request"];
+const VALUE_CLASS = { "": "cv-", "No Play": "cv-no-play", "No Home": "cv-no-home", "Home": "cv-home", "Off Request": "cv-off-request" };
+const VALUE_ABBR  = { "": "", "No Play": "NP", "No Home": "NH", "Home": "H", "Off Request": "OR" };
+
+// ---------------------------------------------------------------------------
+// Google auth
+// ---------------------------------------------------------------------------
+async function onGoogleSignIn(response) {
+  const errEl = document.getElementById("login-error");
+  try {
+    const res = await fetch("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ credential: response.credential })
+    });
+    if (!res.ok) {
+      const msg = await res.json().catch(() => ({}));
+      errEl.textContent = msg.detail || "Access denied. Your account is not authorised.";
+      return;
+    }
+    _user = await res.json();
+    localStorage.setItem("cca_team_user", JSON.stringify(_user));
+    showApp();
+  } catch (e) {
+    errEl.textContent = "Sign-in failed: " + e.message;
+  }
+}
+
+function signOut() {
+  _user = null;
+  localStorage.removeItem("cca_team_user");
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("main-content").style.display = "none";
+  document.getElementById("user-area").innerHTML = "";
+}
+
+function showApp() {
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("main-content").style.display = "block";
+  document.getElementById("user-area").innerHTML = `
+    <div class="user-pill">
+      ${_user.picture ? `<img src="${_user.picture}" alt="">` : ""}
+      <span>${_user.name || _user.email}</span>
+      <button onclick="signOut()" title="Sign out">Sign out</button>
+    </div>`;
+  loadData();
+}
+
+// Restore session from localStorage on page load
+window.addEventListener("load", () => {
+  const saved = localStorage.getItem("cca_team_user");
+  if (saved) {
+    try { _user = JSON.parse(saved); showApp(); } catch {}
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Data loading
+// ---------------------------------------------------------------------------
+async function loadData() {
+  const area = document.getElementById("grid-area");
+  area.textContent = "Loading…";
+  try {
+    const res = await fetch(`/api/team/${API_YEAR}/data?email=${encodeURIComponent(_user.email)}`);
+    if (res.status === 403) { signOut(); return; }
+    const data = await res.json();
+    _teams  = data.teams;
+    _season = data.season;
+    renderGrid();
+  } catch(e) {
+    area.textContent = "Failed to load: " + e.message;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Grid rendering
+// ---------------------------------------------------------------------------
+let _divFilter = "";
+let _search = "";
+
+function getDates() {
+  const all = new Set();
+  _teams.forEach(t => Object.keys(t.constraints || {}).forEach(d => all.add(d)));
+  return [...all].sort();
+}
+
+function getDivisions() {
+  return [...new Set(_teams.map(t => t.division))].sort();
+}
+
+function renderGrid() {
+  const dates = getDates();
+  const divs  = getDivisions();
+  const shortDate = d => d.slice(5).replace("/", "/");
+
+  const filteredTeams = _teams.filter(t => {
+    if (_divFilter && t.division !== _divFilter) return false;
+    if (_search) {
+      const s = _search.toLowerCase();
+      if (!( (t.club||"").toLowerCase().includes(s) ||
+             (t.team||"").toLowerCase().includes(s) ||
+             (t.ground||"").toLowerCase().includes(s) )) return false;
+    }
+    return true;
+  });
+
+  let html = `
+    <div class="grid-toolbar">
+      <select onchange="_divFilter=this.value;renderGrid()">
+        <option value="">All divisions</option>
+        ${divs.map(d => `<option value="${d}" ${_divFilter===d?"selected":""}>${d}</option>`).join("")}
+      </select>
+      <input type="search" placeholder="Search club or team…" value="${_search}"
+        oninput="_search=this.value;renderGrid()"
+        style="padding:5px 10px;border:1px solid #dee2e6;border-radius:4px;font-size:13px;width:200px">
+    </div>
+    <div class="grid-legend" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:12px">
+      ${Object.entries(VALUE_CLASS).map(([v,cls]) => `
+        <div style="display:flex;align-items:center;gap:5px">
+          <div class="${cls}" style="width:18px;height:18px;border-radius:3px;border:1px solid #dee2e6"></div>
+          <span>${v||"Available"}</span>
+        </div>`).join("")}
+    </div>
+    <div class="grid-wrapper">
+      <table class="constraint-grid">
+        <thead>
+          <tr>
+            <th>Division</th>
+            <th>Club</th>
+            <th>Team</th>
+            <th>Ground</th>
+            ${dates.map(d => `<th class="date-col">${shortDate(d)}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>`;
+
+  let lastDiv = null;
+  filteredTeams.forEach(t => {
+    const idx = _teams.indexOf(t);
+    if (t.division !== lastDiv) {
+      html += `<tr class="division-header"><td colspan="${4 + dates.length}">${t.division||""}</td></tr>`;
+      lastDiv = t.division;
+    }
+    html += `<tr>
+      <td style="position:sticky;left:0;background:#fff">${t.division||""}</td>
+      <td style="position:sticky;left:80px;background:#fff">${t.club||""}</td>
+      <td style="position:sticky;left:200px;background:#fff">${t.team||""}</td>
+      <td>${t.ground||""}</td>
+      ${dates.map(d => {
+        const v = (t.constraints||{})[d] || "";
+        return `<td class="date-cell ${VALUE_CLASS[v]||""}" data-idx="${idx}" data-date="${d}" title="${v||"Available"}">${VALUE_ABBR[v]??v}</td>`;
+      }).join("")}
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+  document.getElementById("grid-area").innerHTML = html;
+  attachCellEvents();
+}
+
+function attachCellEvents() {
+  document.querySelectorAll(".date-cell").forEach(cell => {
+    cell.addEventListener("click", () => {
+      const idx  = parseInt(cell.dataset.idx);
+      const date = cell.dataset.date;
+      const t    = _teams[idx];
+      if (!t.constraints) t.constraints = {};
+      const cur  = t.constraints[date] || "";
+      const next = VALUE_CYCLE[(VALUE_CYCLE.indexOf(cur) + 1) % VALUE_CYCLE.length];
+      if (next === "") {
+        delete t.constraints[date];
+      } else {
+        t.constraints[date] = next;
+      }
+      cell.className = `date-cell ${VALUE_CLASS[next]||""}`;
+      cell.textContent = VALUE_ABBR[next] ?? next;
+      cell.title = next || "Available";
+      markDirty();
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Dirty tracking & save
+// ---------------------------------------------------------------------------
+function markDirty() {
+  _dirty = true;
+  const el = document.getElementById("dirty-indicator");
+  if (el) el.style.display = "";
+}
+
+async function saveConstraints() {
+  const status = document.getElementById("save-status");
+  status.textContent = "Saving…"; status.className = "text-sm";
+  try {
+    const res = await fetch(`/api/team/${API_YEAR}/constraints`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: _user.email, teams: _teams })
+    });
+    if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+    _dirty = false;
+    document.getElementById("dirty-indicator").style.display = "none";
+    status.textContent = "Saved"; status.className = "text-sm text-success";
+    setTimeout(() => { status.textContent = ""; }, 2000);
+  } catch(e) {
+    status.textContent = "Error: " + e.message; status.className = "text-sm text-error";
+  }
+}
+
+// Warn on leaving with unsaved changes
+window.addEventListener("beforeunload", e => {
+  if (_dirty) { e.preventDefault(); e.returnValue = ""; }
+});
+</script>
+</body>
+</html>

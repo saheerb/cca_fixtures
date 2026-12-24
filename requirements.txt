@@ -20,3 +20,7 @@ scipy==1.9.3
 six==1.16.0
 sklearn==0.0.post1
 threadpoolctl==3.1.0
+fastapi==0.128.8
+uvicorn==0.39.0
+pyyaml==6.0.3
+httpx

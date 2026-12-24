@@ -36,9 +36,10 @@ fetch_state: dict = {}
 diag_state: dict = {}
 
 CONSTRAINT_NAMES = [
-    "distribution", "gap", "consecutive",
+    "distribution",
     "invalid", "must_home", "ground",
     "teams_on_a_day", "must", "home_opposition",
+    "round_robin_split", "min_gap", "consecutive",
 ]
 
 # ---------------------------------------------------------------------------
@@ -61,6 +62,11 @@ class TeamConstraintUpdate(BaseModel):
 class SolveRequest(BaseModel):
     division: str = ""
     skip_constraints: list = []
+    run_until_optimal: bool = True
+    time_limit: int = 1800
+    consec_buffer: int = 6
+    min_gap: int = 3
+    weight_consecutive: int = 10
 
 
 # ---------------------------------------------------------------------------
@@ -77,6 +83,7 @@ def snapshots_dir(year):  return os.path.join(workspace_dir(year), "snapshots")
 def diag_file(year, mode="skip"): return os.path.join(workspace_dir(year), f"diagnostic_{mode}.json")
 def data_xlsx(year):      return os.path.join(workspace_dir(year), "data.xlsx")
 def results_xlsx(year):   return os.path.join(results_dir(year), "results.xlsx")
+def results_csv(year):    return os.path.join(results_dir(year), "results.csv")
 
 
 def _read_yaml(path):
@@ -272,6 +279,88 @@ def match_club(doc_name: str, pc_clubs: list[str]) -> Optional[str]:
 @app.get("/")
 async def index():
     return FileResponse(os.path.join(ROOT, "web", "index.html"))
+
+
+@app.get("/team")
+async def team_page():
+    # Inject Google Client ID and latest year into the HTML
+    html_path = os.path.join(ROOT, "web", "team.html")
+    with open(html_path) as f:
+        html = f.read()
+    # Find latest year that has team_access configured
+    latest_year = None
+    for entry in sorted(os.scandir(DATA_DIR), key=lambda e: e.name, reverse=True):
+        if not entry.is_dir(): continue
+        sf = os.path.join(entry.path, "season.yaml")
+        if os.path.exists(sf):
+            with open(sf) as f2:
+                s = yaml.safe_load(f2)
+            if s.get("team_access") and s.get("google_client_id"):
+                latest_year = entry.name
+                client_id = s["google_client_id"]
+                break
+    if not latest_year:
+        return {"error": "No season configured for team access"}
+    html = html.replace("__GOOGLE_CLIENT_ID__", client_id).replace("__YEAR__", latest_year)
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(html)
+
+
+# ---------------------------------------------------------------------------
+# Auth — Google Sign-In token verification
+# ---------------------------------------------------------------------------
+
+@app.post("/api/auth/google")
+async def auth_google(body: dict):
+    """Verify a Google ID token and check against allowed emails."""
+    import httpx
+    token = body.get("credential", "")
+    # Verify with Google's tokeninfo endpoint
+    async with httpx.AsyncClient() as client:
+        r = await client.get(f"https://oauth2.googleapis.com/tokeninfo?id_token={token}")
+    if r.status_code != 200:
+        raise HTTPException(401, "Invalid Google token")
+    info = r.json()
+    email = info.get("email", "").lower()
+
+    # Find a season that lists allowed emails
+    allowed = set()
+    for entry in os.scandir(DATA_DIR):
+        if not entry.is_dir(): continue
+        sf = os.path.join(entry.path, "season.yaml")
+        if os.path.exists(sf):
+            with open(sf) as f:
+                s = yaml.safe_load(f)
+            for e in (s.get("team_access") or []):
+                allowed.add(e.lower())
+
+    if email not in allowed:
+        raise HTTPException(403, "Access denied")
+
+    return {"email": email, "name": info.get("name", email), "picture": info.get("picture", "")}
+
+
+@app.get("/api/team/{year}/data")
+async def team_data(year: int, email: str):
+    """Return teams + season dates for the team constraint page (no auth middleware — token checked client-side via /api/auth/google)."""
+    season = read_season(year)
+    allowed = {e.lower() for e in (season.get("team_access") or [])}
+    if email.lower() not in allowed:
+        raise HTTPException(403, "Access denied")
+    teams = _read_yaml(teams_file(year))
+    return {"teams": teams, "season": season}
+
+
+@app.put("/api/team/{year}/constraints")
+async def team_put_constraints(year: int, body: dict):
+    """Save updated teams from the team constraint page."""
+    season = read_season(year)
+    email = (body.get("email") or "").lower()
+    allowed = {e.lower() for e in (season.get("team_access") or [])}
+    if email not in allowed:
+        raise HTTPException(403, "Access denied")
+    save_teams(year, body["teams"])
+    return {"ok": True}
 
 
 @app.get("/api/seasons")
@@ -841,6 +930,80 @@ async def get_teams(year: int):
     return _read_yaml(tf)
 
 
+@app.get("/api/seasons/{year}/teams/constraints-analysis")
+async def get_constraints_analysis(year: int, k: int = 4):
+    """Return per-team constraint analysis using fixture.py's own _derive_min_consec.
+    k: consecutive buffer — matches the solver's K setting. limit = max(min_consec, k)."""
+    import re as _re
+    from collections import defaultdict as _dd
+    read_season(year)
+    tf = teams_file(year)
+    if not os.path.exists(tf):
+        raise HTTPException(404, "No teams file found")
+    teams = _read_yaml(tf)
+
+    # Use fixture.py's own function — single source of truth
+    from fixture import _derive_min_consec
+
+    blocked_home = {"No Play", "No Home", "Off Request"}
+    blocked_away = {"No Play", "Off Request"}
+    date_re = _re.compile(r"\d{4}/\d{2}/\d{2}")
+
+    all_dates = []
+    for t in teams:
+        dates = sorted(k for k in t.get("constraints", {}) if date_re.match(k))
+        if dates:
+            all_dates = dates
+            break
+
+    divisions = _dd(list)
+    for t in teams:
+        divisions[t["division"]].append(t)
+
+    result = []
+    for t in teams:
+        constraints = t.get("constraints", {})
+        div = t["division"]
+        H = len(divisions[div]) - 1
+
+        hb = {d for d, v in constraints.items() if v in blocked_home}
+        home_available = {d for d in all_dates if d not in hb}
+        H_avail = len(home_available)
+
+        min_h = _derive_min_consec(all_dates, constraints, H, blocked_home)
+
+        # Away: if fully saturated, home-available dates are also blocked for away
+        if H_avail <= H:
+            away_constraints = dict(constraints)
+            for d in home_available:
+                away_constraints[d] = "No Play"
+            min_a = _derive_min_consec(all_dates, away_constraints, H, blocked_away | {"No Play"})
+        else:
+            min_a = _derive_min_consec(all_dates, constraints, H, blocked_away)
+
+        # Away avail for display
+        ab_effective = ({d for d, v in constraints.items() if v in blocked_away} | home_available) if H_avail <= H \
+                       else {d for d, v in constraints.items() if v in blocked_away}
+        A_avail = sum(1 for d in all_dates if d not in ab_effective)
+
+        date_values = {d: constraints.get(d, "") for d in all_dates}
+
+        result.append({
+            "team": f"{t['club']} - {t['team']}",
+            "division": div,
+            "H_games": H,
+            "H_avail": H_avail,
+            "A_avail": A_avail,
+            "min_H_consec": min_h,
+            "min_A_consec": min_a,
+            "limit_H_consec": min_h + k,
+            "limit_A_consec": min_a + k,
+            "dates": date_values,
+        })
+
+    return {"dates": all_dates, "teams": result}
+
+
 def _create_snapshot(year: int, label: str) -> Optional[dict]:
     """Write a snapshot of current teams.yaml. Returns snapshot metadata or None if no teams file."""
     tf = teams_file(year)
@@ -1033,10 +1196,20 @@ async def validate(year: int):
     v_module.errors = []
     v_module.warnings = []
 
+    # Load locked partial fixtures for validate (locked_divisions from season config)
+    locked_divisions = set(season.get("locked_divisions") or [])
+    partial_results = []
+    for _pf in [f"data/{year}/results/partial_full.xlsx", f"data/{year}/results/partial.xlsx"]:
+        if os.path.exists(_pf):
+            _rows = read_excel(_pf, "Fixtures")
+            partial_results = [r for r in _rows if r.get("Division","") in locked_divisions] if locked_divisions else _rows
+            break
+
     buf = io.StringIO()
     try:
         with redirect_stdout(buf):
-            v_module.run_rows(all_rows, season["first_cut"], season["second_cut"])
+            v_module.run_rows(all_rows, season["first_cut"], season["second_cut"],
+                              partial_results=partial_results)
     except (SystemExit, AttributeError):
         pass
 
@@ -1070,21 +1243,34 @@ async def start_solve(year: int, body: SolveRequest):
     division = body.division.strip() or None
     skip = [s.strip() for s in body.skip_constraints if s.strip()]
     scope = division or "all"
-    if solver_state.get((year, scope), {}).get("status") == "running":
-        raise HTTPException(400, "Solver already running for this scope")
+    cur = solver_state.get((year, scope), {})
+    if cur.get("status") == "running":
+        # Allow restart if the process is no longer alive (e.g. server restarted)
+        proc = cur.get("process")
+        if proc is None or proc.returncode is not None:
+            pass  # process is dead — allow restart
+        else:
+            raise HTTPException(400, "Solver already running for this scope")
 
     solver_state[(year, scope)] = {"logs": [], "status": "running", "division": division, "skip": skip}
-    asyncio.create_task(_run_solver(year, division, skip))
+    asyncio.create_task(_run_solver(year, division, skip, body.run_until_optimal, body.time_limit, body.consec_buffer, body.min_gap, body.weight_consecutive))
     return {"status": "started", "scope": scope}
 
 
-async def _run_solver(year: int, division: Optional[str] = None, skip_constraints: list = []):
+async def _run_solver(year: int, division: Optional[str] = None, skip_constraints: list = [], run_until_optimal: bool = True, time_limit: int = 1800, consec_buffer: int = 6, min_gap: int = 3, weight_consecutive: int = 10):
     scope = division or "all"
     cmd = [sys.executable, "-u", os.path.join(ROOT, "run_solver.py"), str(year)]
     if division:
         cmd.append(division)
     if skip_constraints:
         cmd += ["--skip", ",".join(skip_constraints)]
+    if run_until_optimal:
+        cmd += ["--run-until-optimal"]
+    else:
+        cmd += ["--time-limit", str(time_limit)]
+    cmd += ["--consec-buffer", str(consec_buffer)]
+    cmd += ["--min-gap", str(min_gap)]
+    cmd += ["--weight-consecutive", str(weight_consecutive)]
     process = await asyncio.create_subprocess_exec(
         *cmd,
         stdout=asyncio.subprocess.PIPE,
@@ -1131,7 +1317,10 @@ async def solve_stream(year: int, division: str = ""):
 @app.get("/api/seasons/{year}/solve/status")
 async def solve_status(year: int, division: str = ""):
     scope = division.strip() or "all"
-    return solver_state.get((year, scope), {"status": "idle"})
+    st = solver_state.get((year, scope))
+    if not st:
+        return {"status": "idle", "logs": [], "exit_code": None}
+    return {"status": st.get("status", "idle"), "logs": st.get("logs", []), "exit_code": st.get("exit_code")}
 
 
 @app.post("/api/seasons/{year}/solve/stop")
@@ -1144,7 +1333,17 @@ async def stop_solve(year: int, division: str = ""):
     if process:
         st["status"] = "stopping"
         process.terminate()
+        asyncio.create_task(_force_kill_after(process, delay=4))
     return {"status": "stopping"}
+
+
+async def _force_kill_after(process, delay: int = 4):
+    """Escalate to SIGKILL if the process hasn't exited after `delay` seconds.
+    OR-Tools C++ threads don't respond to SIGTERM, so a graceful shutdown rarely
+    works — SIGKILL is the reliable fallback."""
+    await asyncio.sleep(delay)
+    if process.returncode is None:
+        process.kill()
 
 
 # ---------------------------------------------------------------------------
@@ -1154,12 +1353,12 @@ async def stop_solve(year: int, division: str = ""):
 # Groups used consistently across both skip and incremental modes
 # Each entry: (label, set_of_constraints_in_group)
 CONSTRAINT_GROUPS = [
-    ("Core",         {"home_opposition", "ground", "teams_on_a_day"}),
-    ("Availability", {"invalid", "must_home"}),
-    ("Must",         {"must"}),
-    ("Distribution", {"distribution"}),
-    ("Gap",          {"gap"}),
-    ("Consecutive",  {"consecutive"}),
+    ("Core",            {"home_opposition", "ground", "teams_on_a_day"}),
+    ("Availability",    {"invalid", "must_home"}),
+    ("Partial_Result",  {"must"}),
+    ("Round_Robin_Split", {"round_robin_split"}),
+    ("Min_Gap",         {"min_gap"}),
+    ("Consecutive",     {"consecutive"}),
 ]
 
 # Incremental: each step adds one group's constraints cumulatively
@@ -1191,9 +1390,11 @@ async def start_diagnose(year: int, body: dict = {}):
     if diag_state.get(key, {}).get("status") == "running":
         raise HTTPException(400, f"Diagnostic ({mode}) already running")
     all_only = bool(body.get("all_only", False))
+    consec_buffer = int(body.get("consec_buffer", 6))
+    min_gap = int(body.get("min_gap", 3))
     diag_state[key] = {"results": [], "events": [], "status": "running", "mode": mode}
     _save_diag(year, mode)
-    asyncio.create_task(_run_diagnostic(year, mode, all_only=all_only))
+    asyncio.create_task(_run_diagnostic(year, mode, all_only=all_only, consec_buffer=consec_buffer, min_gap=min_gap))
     return {"status": "started", "mode": mode}
 
 
@@ -1204,7 +1405,7 @@ def _save_diag(year: int, mode: str = "skip"):
         json.dump({"status": mem.get("status", "idle"), "results": mem.get("results", []), "mode": mode}, f)
 
 
-async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False):
+async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False, consec_buffer: int = 6, min_gap: int = 3):
     import time
 
     sys.path.insert(0, ROOT)
@@ -1232,6 +1433,8 @@ async def _run_diagnostic(year: int, mode: str = "skip", all_only: bool = False)
             cmd.append(division)
         if skip:
             cmd += ["--skip", ",".join(skip)]
+        cmd += ["--consec-buffer", str(consec_buffer)]
+        cmd += ["--min-gap", str(min_gap)]
         TIMEOUT = 600 if division == "__all__" else 120
 
         def _emit(event):
@@ -1384,20 +1587,117 @@ async def diagnose_stream(year: int, mode: str = "skip"):
 
 @app.get("/api/seasons/{year}/results/download")
 async def download_results(year: int):
-    p = results_xlsx(year)
+    p = results_csv(year)
     if not os.path.exists(p):
         raise HTTPException(404, "No results found — run solver first")
-    return FileResponse(p, filename=f"results_{year}.xlsx",
-                        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    return FileResponse(p, filename=f"results_{year}.csv", media_type="text/csv")
 
 
 @app.get("/api/seasons/{year}/results/summary")
 async def results_summary(year: int):
-    p = results_xlsx(year)
+    p = results_csv(year)
     if not os.path.exists(p):
         return {"available": False}
-    rows = read_excel(p)
+    import csv as _csv
+    with open(p, newline="") as f:
+        rows = list(_csv.DictReader(f))
     divs = {}
     for r in rows:
         divs[r["Division"]] = divs.get(r["Division"], 0) + 1
     return {"available": True, "total": len(rows), "by_division": divs}
+
+
+@app.get("/api/seasons/{year}/results/fixtures")
+async def results_fixtures(year: int):
+    p = results_csv(year)
+    if not os.path.exists(p):
+        return {"available": False, "fixtures": []}
+    import csv as _csv
+    with open(p, newline="") as f:
+        rows = list(_csv.DictReader(f))
+    rows.sort(key=lambda r: (r.get("Division",""), r.get("Date","")))
+    generated_at = datetime.utcfromtimestamp(os.path.getmtime(p)).isoformat() + "Z"
+    return {"available": True, "fixtures": rows, "generated_at": generated_at}
+
+
+@app.get("/api/seasons/{year}/results/quality")
+async def results_quality(year: int):
+    import csv as _csv
+    import glob as _glob
+    from datetime import datetime as _dt
+
+    rdir = results_dir(year)
+    # Collect all results CSVs: results.csv + results_*.csv
+    csv_files = sorted(_glob.glob(os.path.join(rdir, "results*.csv")))
+    if not csv_files:
+        return {"available": False}
+
+    # Merge by division — most recently modified file wins for each division
+    div_rows: dict = {}   # division -> list of fixture rows
+    div_mtime: dict = {}  # division -> mtime of the file that provided it
+    latest_mtime = 0.0
+    for p in sorted(csv_files, key=os.path.getmtime):  # oldest first so newer overwrites
+        mtime = os.path.getmtime(p)
+        latest_mtime = max(latest_mtime, mtime)
+        file_rows: dict = {}
+        with open(p, newline="") as f:
+            for r in _csv.DictReader(f):
+                file_rows.setdefault(r["Division"], []).append(r)
+        for div, drows in file_rows.items():
+            if div not in div_mtime or mtime >= div_mtime[div]:
+                div_rows[div] = drows
+                div_mtime[div] = mtime
+
+    rows = [r for divlist in div_rows.values() for r in divlist]
+    if not rows:
+        return {"available": False}
+    generated_at = _dt.fromtimestamp(latest_mtime).isoformat()
+
+    # Group by division
+    div_matches: dict = {}
+    for r in rows:
+        div_matches.setdefault(r["Division"], []).append(r)
+
+    def _max_consec(matches, key, val):
+        ms = sorted([m for m in matches if m[key] == val], key=lambda m: m["Date"])
+        max_c = consec = 0
+        prev = None
+        for m in ms:
+            if prev and (_dt.strptime(m["Date"], "%Y/%m/%d") - _dt.strptime(prev, "%Y/%m/%d")).days == 7:
+                consec += 1
+            else:
+                consec = 1
+            max_c = max(max_c, consec)
+            prev = m["Date"]
+        return max_c
+
+    result = {}
+    for div, matches in div_matches.items():
+        teams = sorted(set(r["Home"] for r in matches) | set(r["Away"] for r in matches))
+
+        team_stats = [
+            {"team": t,
+             "home_cons": _max_consec(matches, "Home", t),
+             "away_cons": _max_consec(matches, "Away", t)}
+            for t in teams
+        ]
+
+        pairs = []
+        seen: set = set()
+        for h in teams:
+            for a in teams:
+                if h == a or (a, h) in seen:
+                    continue
+                seen.add((h, a))
+                leg_ha = next((r for r in matches if r["Home"] == h and r["Away"] == a), None)
+                leg_ah = next((r for r in matches if r["Home"] == a and r["Away"] == h), None)
+                if leg_ha and leg_ah:
+                    gap = abs((_dt.strptime(leg_ha["Date"], "%Y/%m/%d") - _dt.strptime(leg_ah["Date"], "%Y/%m/%d")).days) // 7
+                    pairs.append({"team_a": h, "team_b": a,
+                                  "leg_ab_date": leg_ha["Date"], "leg_ba_date": leg_ah["Date"],
+                                  "gap_weeks": gap})
+
+        pairs.sort(key=lambda p: p["gap_weeks"])
+        result[div] = {"team_stats": team_stats, "pairs": pairs}
+
+    return {"available": True, "divisions": result, "generated_at": generated_at}
