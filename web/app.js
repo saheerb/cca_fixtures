@@ -1870,7 +1870,21 @@ let _settingsRoles = null;
 function renderSettingsTab() {
   return `
     <div class="tab-section">
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:16px">User Roles</h3>
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:12px">User Roles</h3>
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:160px;background:#f8f9fa;border:1px solid #dee2e6;border-radius:6px;padding:12px 14px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:4px">Admin</div>
+          <div style="font-size:12px;color:#6c757d">Full access — setup, solve, edit constraints, view results, manage users</div>
+        </div>
+        <div style="flex:1;min-width:160px;background:#f8f9fa;border:1px solid #dee2e6;border-radius:6px;padding:12px 14px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:4px">Constraint Editor</div>
+          <div style="font-size:12px;color:#6c757d">Can edit constraints and view results. Cannot run solver or change setup.</div>
+        </div>
+        <div style="flex:1;min-width:160px;background:#f8f9fa;border:1px solid #dee2e6;border-radius:6px;padding:12px 14px">
+          <div style="font-weight:600;font-size:13px;margin-bottom:4px">Reader</div>
+          <div style="font-size:12px;color:#6c757d">View-only access to results and quality tabs.</div>
+        </div>
+      </div>
       <div id="settings-content" style="max-width:560px">Loading…</div>
     </div>`;
 }
