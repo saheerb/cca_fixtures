@@ -400,9 +400,14 @@ function renderSetupTab() {
           <div class="step-title">Fetch from Play Cricket</div>
           <div class="step-desc">Fetches teams, divisions and grounds. All Saturdays in the season are generated as date columns — all initially available.</div>
           <div class="row mt-8">
-            <button class="btn btn-primary btn-sm" onclick="fetchPlayCricket()" id="btn-fetch">Fetch Teams</button>
+            ${state.teams.length && localStorage.getItem("showAdvancedTools") !== "true"
+              ? `<button class="btn btn-secondary btn-sm" disabled title="Teams are already loaded. Enable advanced tools in Settings to re-fetch (destructive).">Fetch Teams</button>
+                 <span class="badge badge-green">${state.teams.length} teams · ${getDivisions().length} divisions</span>`
+              : `<button class="btn btn-primary btn-sm" onclick="${state.teams.length ? "confirm('This will overwrite ALL constraints. Are you sure?') && fetchPlayCricket()" : "fetchPlayCricket()"}" id="btn-fetch">
+                   ${state.teams.length ? "⚠ Re-fetch Teams" : "Fetch Teams"}
+                 </button>
+                 ${state.teams.length ? `<span class="badge badge-green">${state.teams.length} teams · ${getDivisions().length} divisions</span>` : ""}`}
             <span id="fetch-status"></span>
-            ${state.teams.length ? `<span class="badge badge-green">${state.teams.length} teams · ${getDivisions().length} divisions</span>` : ""}
           </div>
           <div id="fetch-progress" style="margin-top:10px">
             <div style="height:4px;background:#e9ecef;border-radius:2px;overflow:hidden;margin-bottom:8px">
@@ -1894,7 +1899,7 @@ function renderSettingsTab() {
         <input type="checkbox" id="toggle-advanced-tools"
           ${localStorage.getItem("showAdvancedTools") === "true" ? "checked" : ""}
           onchange="localStorage.setItem('showAdvancedTools', this.checked); renderMain()">
-        Show advanced tools in Setup tab (Import/Export xlsx, Import Grounds doc)
+        Show advanced tools in Setup tab (Import/Export xlsx, Import Grounds doc, re-fetch from Play Cricket)
       </label>
     </div>`;
 }
