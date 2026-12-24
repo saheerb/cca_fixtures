@@ -1732,8 +1732,8 @@ function showQualityDiv() {
 
   // --- Consecutive table ---
   const consRows = div.team_stats.map(t => {
-    const consBg = n => n >= 3 ? "#b91c1c" : n === 2 ? "#fff3cd" : "#d1fae5";
-    const consColor = n => n >= 3 ? "#fff" : "#000";
+    const consBg = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
+    const consColor = n => n >= 4 ? "#fff" : "#000";
     const hBg = consBg(t.home_cons); const aBg = consBg(t.away_cons);
     const name = t.team;
     return `<tr>
