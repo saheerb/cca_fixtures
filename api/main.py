@@ -278,18 +278,7 @@ def match_club(doc_name: str, pc_clubs: list[str]) -> Optional[str]:
 
 @app.get("/")
 async def index():
-    _, admins, team = _get_auth_config()
-    # Find google_client_id
-    client_id = ""
-    for entry in os.scandir(DATA_DIR):
-        if not entry.is_dir(): continue
-        sf = os.path.join(entry.path, "season.yaml")
-        if os.path.exists(sf):
-            with open(sf) as f:
-                s = yaml.safe_load(f)
-            if s.get("google_client_id"):
-                client_id = s["google_client_id"]
-                break
+    client_id, _ = _get_auth_config()
     html_path = os.path.join(ROOT, "web", "index.html")
     with open(html_path) as f:
         html = f.read()
@@ -300,27 +289,8 @@ async def index():
 
 @app.get("/team")
 async def team_page():
-    # Inject Google Client ID and latest year into the HTML
-    html_path = os.path.join(ROOT, "web", "team.html")
-    with open(html_path) as f:
-        html = f.read()
-    # Find latest year that has team_access configured
-    latest_year = None
-    for entry in sorted(os.scandir(DATA_DIR), key=lambda e: e.name, reverse=True):
-        if not entry.is_dir(): continue
-        sf = os.path.join(entry.path, "season.yaml")
-        if os.path.exists(sf):
-            with open(sf) as f2:
-                s = yaml.safe_load(f2)
-            if s.get("team_access") and s.get("google_client_id"):
-                latest_year = entry.name
-                client_id = s["google_client_id"]
-                break
-    if not latest_year:
-        return {"error": "No season configured for team access"}
-    html = html.replace("__GOOGLE_CLIENT_ID__", client_id).replace("__YEAR__", latest_year)
-    from fastapi.responses import HTMLResponse
-    return HTMLResponse(html)
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse("/")
 
 
 # ---------------------------------------------------------------------------
@@ -328,65 +298,43 @@ async def team_page():
 # ---------------------------------------------------------------------------
 
 def _get_auth_config():
-    """Return (google_client_id, admin_emails, team_emails) from any season config."""
-    client_id, admins, team = None, set(), set()
-    for entry in os.scandir(DATA_DIR):
+    """Scan all seasons and return (google_client_id, email→role dict)."""
+    client_id = None
+    email_role: dict = {}
+    for entry in sorted(os.scandir(DATA_DIR), key=lambda e: e.name, reverse=True):
         if not entry.is_dir(): continue
         sf = os.path.join(entry.path, "season.yaml")
-        if os.path.exists(sf):
-            with open(sf) as f:
-                s = yaml.safe_load(f)
-            if s.get("google_client_id"):
-                client_id = s["google_client_id"]
-            for e in (s.get("admin_access") or []):
-                admins.add(e.lower())
-            for e in (s.get("team_access") or []):
-                team.add(e.lower())
-    return client_id, admins, team
+        if not os.path.exists(sf): continue
+        with open(sf) as f:
+            s = yaml.safe_load(f)
+        if not client_id and s.get("google_client_id"):
+            client_id = s["google_client_id"]
+        for role, emails in (s.get("roles") or {}).items():
+            for e in (emails or []):
+                email_role.setdefault(e.lower(), role)
+        # legacy fallback
+        for e in (s.get("admin_access") or []):
+            email_role.setdefault(e.lower(), "admin")
+        for e in (s.get("team_access") or []):
+            email_role.setdefault(e.lower(), "constraint_editor")
+    return client_id, email_role
 
 
 @app.post("/api/auth/google")
 async def auth_google(body: dict):
-    """Verify a Google ID token and check against allowed emails."""
+    """Verify a Google ID token and return role."""
     import httpx
     token = body.get("credential", "")
-    # Verify with Google's tokeninfo endpoint
     async with httpx.AsyncClient() as client:
         r = await client.get(f"https://oauth2.googleapis.com/tokeninfo?id_token={token}")
     if r.status_code != 200:
         raise HTTPException(401, "Invalid Google token")
     info = r.json()
     email = info.get("email", "").lower()
-
-    _, admins, team = _get_auth_config()
-    if email not in admins and email not in team:
+    _, email_role = _get_auth_config()
+    if email not in email_role:
         raise HTTPException(403, "Access denied")
-
-    role = "admin" if email in admins else "team"
-    return {"email": email, "name": info.get("name", email), "picture": info.get("picture", ""), "role": role}
-
-
-@app.get("/api/team/{year}/data")
-async def team_data(year: int, email: str):
-    """Return teams + season dates for the team constraint page (no auth middleware — token checked client-side via /api/auth/google)."""
-    season = read_season(year)
-    allowed = {e.lower() for e in (season.get("team_access") or [])}
-    if email.lower() not in allowed:
-        raise HTTPException(403, "Access denied")
-    teams = _read_yaml(teams_file(year))
-    return {"teams": teams, "season": season}
-
-
-@app.put("/api/team/{year}/constraints")
-async def team_put_constraints(year: int, body: dict):
-    """Save updated teams from the team constraint page."""
-    season = read_season(year)
-    email = (body.get("email") or "").lower()
-    allowed = {e.lower() for e in (season.get("team_access") or [])}
-    if email not in allowed:
-        raise HTTPException(403, "Access denied")
-    save_teams(year, body["teams"])
-    return {"ok": True}
+    return {"email": email, "name": info.get("name", email), "picture": info.get("picture", ""), "role": email_role[email]}
 
 
 @app.get("/api/seasons")

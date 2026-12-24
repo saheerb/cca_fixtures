@@ -4,7 +4,7 @@
 const state = {
   seasons: [],
   currentYear: null,
-  currentTab: "setup",
+  currentTab: "results",
   teams: [],
   grounds: [],
   groundsEditMode: false,
@@ -28,6 +28,28 @@ const state = {
   minGap: parseInt(localStorage.getItem("minGap") ?? "3"),
   weightConsecutive: parseInt(localStorage.getItem("weightConsecutive") ?? "10"),
 };
+
+// ---------------------------------------------------------------------------
+// Role-based access
+// ---------------------------------------------------------------------------
+function getRole() {
+  try { return JSON.parse(localStorage.getItem("cca_user") || "{}").role || "reader"; } catch { return "reader"; }
+}
+
+const TAB_ROLES = {
+  setup:       ["admin"],
+  edit:        ["admin", "constraint_editor"],
+  validate:    ["admin", "constraint_editor"],
+  solve:       ["admin"],
+  results:     ["admin", "constraint_editor", "reader"],
+  quality:     ["admin", "constraint_editor", "reader"],
+  constraints: ["admin", "constraint_editor", "reader"],
+};
+
+function allowedTabs() {
+  const role = getRole();
+  return Object.entries(TAB_ROLES).filter(([, roles]) => roles.includes(role)).map(([t]) => t);
+}
 
 // ---------------------------------------------------------------------------
 // API helpers
@@ -72,7 +94,7 @@ async function selectSeason(year) {
   localStorage.setItem("selectedYear", year);
   state.currentYear = year;
   state.isDirty = false;
-  state.currentTab = "setup";
+  state.currentTab = allowedTabs()[0] || "results";
   state.teams = [];
   state.grounds = [];
   state.importResult = null;
@@ -212,8 +234,8 @@ function renderMain() {
         <span class="badge badge-blue">${season.status || "setup"}</span>
       </div>
       <div class="tabs">
-        ${["setup","validate","solve","results","quality","constraints"].map(t => `
-          <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${capitalize(t)}</div>
+        ${allowedTabs().map(t => `
+          <div class="tab ${state.currentTab === t ? "active" : ""}" onclick="switchTab('${t}')">${t === "edit" ? "Edit Constraints" : capitalize(t)}</div>
         `).join("")}
       </div>
       <div id="tab-content"></div>
@@ -324,6 +346,7 @@ function renderTab() {
   if (!el) return;
   switch (state.currentTab) {
     case "setup":    el.innerHTML = renderSetupTab(); attachGridEvents(); break;
+    case "edit":     el.innerHTML = renderEditConstraintsTab(); attachGridEvents(); break;
     case "validate": el.innerHTML = renderValidateTab(); break;
     case "solve":    el.innerHTML = renderSolveTab(); break;
     case "results":  el.innerHTML = renderResultsTab(); loadResultsSummary(); break;
@@ -334,6 +357,24 @@ function renderTab() {
 
 // ---------------------------------------------------------------------------
 // Setup tab
+// ---------------------------------------------------------------------------
+function renderEditConstraintsTab() {
+  const dates = getDates();
+  const divs = getDivisions();
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">Edit Constraints</div>
+      <p class="text-sm" style="margin-bottom:12px">Click any date cell to cycle: available → No Play → No Home → Home → Off Request</p>
+      ${dates.length ? renderGrid(divs, dates) : "<div class='text-sm'>No teams loaded yet.</div>"}
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn btn-primary" onclick="saveTeams()">Save</button>
+      <span id="dirty-indicator" style="color:#fd7e14;font-size:13px;font-weight:600;${state.isDirty ? '' : 'display:none'}">● Unsaved changes</span>
+      <span id="save-status" class="text-sm"></span>
+    </div>
+  `;
+}
+
 // ---------------------------------------------------------------------------
 function renderSetupTab() {
   const dates = getDates();
