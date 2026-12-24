@@ -47,6 +47,7 @@
       </div>
       <div class="sidebar-seasons" id="season-list"></div>
       <button class="btn btn-primary" onclick="openNewSeasonModal()">+ New Season</button>
+      <div id="sidebar-user" style="margin-top:auto;padding-top:12px;border-top:1px solid #2e3f52;font-size:12px;color:#8fa8c0"></div>
     </aside>
     <main class="content" id="main-content">
       <div class="empty-state">Select or create a season to get started.</div>
@@ -100,7 +101,16 @@
     function showApp(user) {
       document.getElementById("login-overlay").style.display = "none";
       document.getElementById("app-layout").style.display = "flex";
+      const el = document.getElementById("sidebar-user");
+      if (el) el.innerHTML = `
+        <div style="margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${user.email}">${user.name || user.email}</div>
+        <button onclick="signOut()" style="background:none;border:1px solid #2e3f52;color:#8fa8c0;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px;width:100%">Sign out</button>`;
       loadSeasons();
+    }
+
+    function signOut() {
+      localStorage.removeItem("cca_user");
+      location.reload();
     }
 
     // Restore session
