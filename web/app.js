@@ -1732,13 +1732,14 @@ function showQualityDiv() {
 
   // --- Consecutive table ---
   const consRows = div.team_stats.map(t => {
-    const hBg = t.home_cons >= 3 ? "#fee2e2" : t.home_cons === 2 ? "#fff3cd" : "#d1fae5";
-    const aBg = t.away_cons >= 3 ? "#fee2e2" : t.away_cons === 2 ? "#fff3cd" : "#d1fae5";
+    const consBg = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
+    const consColor = n => n >= 4 ? "#fff" : "#000";
+    const hBg = consBg(t.home_cons); const aBg = consBg(t.away_cons);
     const name = t.team;
     return `<tr>
       <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${name}</td>
-      <td style="padding:4px 8px;text-align:center;background:${hBg};font-weight:600">${t.home_cons}</td>
-      <td style="padding:4px 8px;text-align:center;background:${aBg};font-weight:600">${t.away_cons}</td>
+      <td style="padding:4px 8px;text-align:center;background:${hBg};color:${consColor(t.home_cons)};font-weight:600">${t.home_cons}</td>
+      <td style="padding:4px 8px;text-align:center;background:${aBg};color:${consColor(t.away_cons)};font-weight:600">${t.away_cons}</td>
     </tr>`;
   }).join("");
 
