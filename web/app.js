@@ -1991,20 +1991,17 @@ function showQualityDiv() {
   const fmtDt = d => { const [,m,day] = d.split("/"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1] + +day; };
 
   function _runLens(pattern) {
+    // For each date that has a game, record the actual game count in its effective run.
+    // Free weeks extend a run but are not counted; only the opposite type breaks a run.
     const lens = {};
     for (const role of ["H","A"]) {
-      let sf = null, sl = null;
-      const spans = [];
-      allDates.forEach((d,i) => {
+      let count = 0, spanDates = [];
+      for (const d of allDates) {
         const p = pattern[d];
-        if (p === role) { if (sf === null) sf = i; sl = i; }
-        else if (p)     { if (sf !== null) { spans.push([sf,sl]); } sf = sl = null; }
-      });
-      if (sf !== null) spans.push([sf,sl]);
-      for (const [f,l] of spans) {
-        const len = l - f + 1;
-        for (let i = f; i <= l; i++) { if (pattern[allDates[i]] === role) lens[allDates[i]] = len; }
+        if (p === role) { count++; spanDates.push(d); }
+        else if (p) { spanDates.forEach(sd => { lens[sd] = count; }); count = 0; spanDates = []; }
       }
+      spanDates.forEach(sd => { lens[sd] = count; });
     }
     return lens;
   }
