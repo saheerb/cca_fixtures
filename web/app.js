@@ -1968,18 +1968,8 @@ function showQualityDiv() {
   const div = window._qualityData[sel.value];
   if (!div) return;
 
-  // --- Consecutive table ---
-  const consRows = div.team_stats.map(t => {
-    const consBg = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
-    const consColor = n => n >= 4 ? "#fff" : "#000";
-    const hBg = consBg(t.home_cons); const aBg = consBg(t.away_cons);
-    const name = t.team;
-    return `<tr>
-      <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${name}</td>
-      <td style="padding:4px 8px;text-align:center;background:${hBg};color:${consColor(t.home_cons)};font-weight:600">${t.home_cons}</td>
-      <td style="padding:4px 8px;text-align:center;background:${aBg};color:${consColor(t.away_cons)};font-weight:600">${t.away_cons}</td>
-    </tr>`;
-  }).join("");
+  const consBg  = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
+  const consCol = n => n >= 4 ? "#fff" : "#000";
 
   // --- Gap table ---
   const maxGap = Math.max(...div.pairs.map(p => p.gap_weeks));
@@ -1999,8 +1989,6 @@ function showQualityDiv() {
   // --- Pattern table ---
   const allDates = div.all_dates || [];
   const fmtDt = d => { const [,m,day] = d.split("/"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1] + +day; };
-  const consBg2  = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
-  const consCol2 = n => n >= 4 ? "#fff" : "#000";
 
   function _runLens(pattern) {
     const lens = {};
@@ -2027,7 +2015,7 @@ function showQualityDiv() {
       const type = ts.pattern[d];
       if (!type) return `<td style="text-align:center;padding:2px 3px;font-size:11px;color:#adb5bd;background:#f8f9fa">_</td>`;
       const n = rl[d] || 1;
-      return `<td style="text-align:center;padding:2px 3px;font-size:11px;font-weight:600;background:${consBg2(n)};color:${consCol2(n)}">${type}</td>`;
+      return `<td style="text-align:center;padding:2px 3px;font-size:11px;font-weight:600;background:${consBg(n)};color:${consCol(n)}">${type}</td>`;
     }).join("");
     const gapsHtml = ts.free_gaps && ts.free_gaps.length
       ? ts.free_gaps.map(g => `<span style="color:${g>=7?"#065f46":g>=4?"#78350f":"#991b1b"};font-weight:${g>=7?700:400}">${g}w</span>`).join(" · ")
@@ -2035,6 +2023,8 @@ function showQualityDiv() {
     return `<tr>
       <td style="padding:3px 8px;font-size:12px;white-space:nowrap;position:sticky;left:0;background:white;border-right:1px solid #dee2e6;z-index:1">${ts.team}</td>
       ${cells}
+      <td style="padding:3px 8px;text-align:center;font-size:12px;font-weight:600;border-left:1px solid #dee2e6;background:${consBg(ts.home_cons)};color:${consCol(ts.home_cons)}">${ts.home_cons}</td>
+      <td style="padding:3px 8px;text-align:center;font-size:12px;font-weight:600;background:${consBg(ts.away_cons)};color:${consCol(ts.away_cons)}">${ts.away_cons}</td>
       <td style="padding:3px 8px;font-size:12px;white-space:nowrap;border-left:1px solid #dee2e6">${gapsHtml}</td>
     </tr>`;
   }).join("");
@@ -2043,23 +2033,6 @@ function showQualityDiv() {
 
   el.innerHTML = `
     <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-      <div>
-        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-or-away-consecutives</div>
-        <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
-          <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-right:4px">1</span>good
-          <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin:0 4px">2</span>ok
-          <span style="background:#fca5a5;padding:1px 6px;border-radius:3px;margin:0 4px">3</span>note
-          <span style="background:#b91c1c;color:#fff;padding:1px 6px;border-radius:3px;margin-left:4px">4+</span>bad
-        </div>
-        <table style="border-collapse:collapse;border:1px solid #dee2e6">
-          <thead><tr style="background:#f8f9fa">
-            <th style="padding:4px 8px;font-size:12px;text-align:left">Team</th>
-            <th style="padding:4px 8px;font-size:12px">Home</th>
-            <th style="padding:4px 8px;font-size:12px">Away</th>
-          </tr></thead>
-          <tbody>${consRows}</tbody>
-        </table>
-      </div>
       <div>
         <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-away-pair gap (sorted worst first)</div>
         <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
@@ -2094,6 +2067,8 @@ function showQualityDiv() {
           <thead><tr style="background:#f8f9fa">
             <th style="padding:3px 8px;text-align:left;position:sticky;left:0;background:#f8f9fa;border-right:1px solid #dee2e6;white-space:nowrap;z-index:1">Team</th>
             ${patternHdrs}
+            <th style="padding:3px 8px;text-align:center;white-space:nowrap;border-left:1px solid #dee2e6">H cons</th>
+            <th style="padding:3px 8px;text-align:center;white-space:nowrap">A cons</th>
             <th style="padding:3px 8px;white-space:nowrap;border-left:1px solid #dee2e6">Free gaps</th>
           </tr></thead>
           <tbody>${patternRows}</tbody>
