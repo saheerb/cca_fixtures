@@ -863,38 +863,54 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
                     model.AddAbsEquality(gap, md_ho - md_oh)
                     gaps.append(gap)
 
-    # --- Home-or-away-consecutives: exponential run penalties ---
-    # Build per-date indicator BoolVars first, then penalise runs of k=2,3,4
-    # with geometric weights: k=2 → 1×, k=3 → 2×, k=4 → 4×  (stack, so a run of 4
-    # accumulates 1+2+4 = 7× per slot vs 1× for a plain pair).
-    weighted_penalties: list = []  # list of (weight, BoolVar)
+    # --- Home-or-away-consecutives: exponential run penalties (effective consecutive) ---
+    # Free weeks don't break a run; only the opposite type does.
+    # Penalise runs of k=2,3,4 with geometric weights: k=2→1×, k=3→2×, k=4→4×
+    weighted_penalties: list = []
     seen_teams: set = set()
     for division in all_divisions:
         for team in div_teams[division]:
             if team in seen_teams:
                 continue
             seen_teams.add(team)
-            for states, kind in [(home_states, "h"), (away_states, "a")]:
-                # Build a per-date indicator: ind[i] = 1 iff team plays home/away on all_dates[i]
-                inds = []
-                for i, d in enumerate(all_dates):
-                    v = states.get(f"{team}_{d}", [])
-                    if v:
-                        ind = model.NewBoolVar(f"obj_{kind}_{team}_{i}")
-                        model.Add(sum(v) == ind)
-                        inds.append(ind)
-                    else:
-                        inds.append(None)
 
-                # For each run length k and each starting position, add weighted BoolVar
+            # Build H and A indicators once per team
+            h_inds: dict = {}  # date_idx -> BoolVar
+            a_inds: dict = {}
+            for i, d in enumerate(all_dates):
+                hv = home_states.get(f"{team}_{d}", [])
+                av = away_states.get(f"{team}_{d}", [])
+                if hv:
+                    ind = model.NewBoolVar(f"obj_h_{team}_{i}")
+                    model.Add(sum(hv) == ind)
+                    h_inds[i] = ind
+                if av:
+                    ind = model.NewBoolVar(f"obj_a_{team}_{i}")
+                    model.Add(sum(av) == ind)
+                    a_inds[i] = ind
+
+            for role_map, opp_map, kind in [(h_inds, a_inds, "h"), (a_inds, h_inds, "a")]:
+                role_slots = sorted(role_map.items())  # [(date_idx, BoolVar), ...]
                 for k, w in [(2, 1), (3, 2), (4, 4)]:
-                    for i in range(D - k + 1):
-                        window = inds[i:i + k]
-                        if any(ind is None for ind in window):
-                            continue
-                        run_var = model.NewBoolVar(f"run{k}_{kind}_{team}_{i}")
-                        model.AddBoolAnd(window).OnlyEnforceIf(run_var)
-                        model.AddBoolOr([ind.Not() for ind in window]).OnlyEnforceIf(run_var.Not())
+                    for start in range(len(role_slots) - k + 1):
+                        win = role_slots[start:start + k]
+                        first_i, last_i = win[0][0], win[-1][0]
+                        r_inds = [ind for _, ind in win]
+                        # Opposite-type indicators between first and last role slot
+                        opp_between = [opp_map[idx] for idx in range(first_i + 1, last_i)
+                                       if idx in opp_map]
+                        run_var = model.NewBoolVar(f"eff_run{k}_{kind}_{team}_{start}")
+                        if not opp_between:
+                            # No potential opposite games → effective run if all played
+                            model.AddBoolAnd(r_inds).OnlyEnforceIf(run_var)
+                            model.AddBoolOr([x.Not() for x in r_inds]).OnlyEnforceIf(run_var.Not())
+                        else:
+                            # Effective run only if no opposite game is played between endpoints
+                            no_opp = model.NewBoolVar(f"no_opp{k}_{kind}_{team}_{start}")
+                            model.Add(sum(opp_between) == 0).OnlyEnforceIf(no_opp)
+                            model.Add(sum(opp_between) >= 1).OnlyEnforceIf(no_opp.Not())
+                            model.AddBoolAnd(r_inds + [no_opp]).OnlyEnforceIf(run_var)
+                            model.AddBoolOr([x.Not() for x in r_inds] + [no_opp.Not()]).OnlyEnforceIf(run_var.Not())
                         weighted_penalties.append((w, run_var))
 
     if gaps or weighted_penalties:

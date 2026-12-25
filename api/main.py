@@ -1764,15 +1764,16 @@ async def results_quality(year: int):
         div_matches.setdefault(r["Division"], []).append(r)
 
     def _max_consec_eff(all_dates, team_sched, role):
-        """Consecutive: any non-role date (free or opposite) resets the counter."""
+        """Effective consecutive: count actual games; free weeks don't break, only opposite type does."""
         max_c = count = 0
         for d in all_dates:
-            if team_sched.get(d) == role:
+            played = team_sched.get(d)
+            if played == role:
                 count += 1
+            elif played is not None:  # opposite role ends span
                 max_c = max(max_c, count)
-            else:
                 count = 0
-        return max_c
+        return max(max_c, count)
 
     def _free_gaps(all_dates, team_sched):
         free = [d for d in all_dates if team_sched.get(d) is None]

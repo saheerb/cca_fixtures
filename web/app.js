@@ -1991,17 +1991,14 @@ function showQualityDiv() {
   const fmtDt = d => { const [,m,day] = d.split("/"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1] + +day; };
 
   function _runLens(pattern) {
-    // Any non-role date (free or opposite) resets the run counter.
+    // Free weeks don't break a run; only the opposite type does.
     const lens = {};
     for (const role of ["H","A"]) {
       let count = 0, spanDates = [];
       for (const d of allDates) {
-        if (pattern[d] === role) {
-          count++; spanDates.push(d);
-        } else {
-          spanDates.forEach(sd => { lens[sd] = count; });
-          count = 0; spanDates = [];
-        }
+        const p = pattern[d];
+        if (p === role) { count++; spanDates.push(d); }
+        else if (p) { spanDates.forEach(sd => { lens[sd] = count; }); count = 0; spanDates = []; }
       }
       spanDates.forEach(sd => { lens[sd] = count; });
     }
