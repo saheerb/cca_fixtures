@@ -1763,27 +1763,51 @@ async def results_quality(year: int):
     for r in rows:
         div_matches.setdefault(r["Division"], []).append(r)
 
-    def _max_consec(matches, key, val):
-        ms = sorted([m for m in matches if m[key] == val], key=lambda m: m["Date"])
-        max_c = consec = 0
-        prev = None
-        for m in ms:
-            if prev and (_dt.strptime(m["Date"], "%Y/%m/%d") - _dt.strptime(prev, "%Y/%m/%d")).days == 7:
-                consec += 1
-            else:
-                consec = 1
-            max_c = max(max_c, consec)
-            prev = m["Date"]
-        return max_c
+    def _max_consec_eff(all_dates, team_sched, role):
+        """Effective consecutive: free weeks don't break a run, only the opposite type does."""
+        max_span = 0
+        span_first = span_last = None
+        for i, d in enumerate(all_dates):
+            played = team_sched.get(d)
+            if played == role:
+                if span_first is None:
+                    span_first = i
+                span_last = i
+            elif played is not None:  # opposite role ends span
+                if span_first is not None:
+                    max_span = max(max_span, span_last - span_first + 1)
+                span_first = span_last = None
+        if span_first is not None:
+            max_span = max(max_span, span_last - span_first + 1)
+        return max_span
+
+    def _free_gaps(all_dates, team_sched):
+        free = [d for d in all_dates if team_sched.get(d) is None]
+        if len(free) < 2:
+            return []
+        gaps = []
+        for i in range(1, len(free)):
+            d1 = _dt.strptime(free[i - 1], "%Y/%m/%d")
+            d2 = _dt.strptime(free[i], "%Y/%m/%d")
+            gaps.append((d2 - d1).days // 7)
+        return gaps
 
     result = {}
     for div, matches in div_matches.items():
         teams = sorted(set(r["Home"] for r in matches) | set(r["Away"] for r in matches))
+        all_dates = sorted(set(r["Date"] for r in matches))
+
+        team_sched: dict = {}
+        for m in matches:
+            team_sched.setdefault(m["Home"], {})[m["Date"]] = "H"
+            team_sched.setdefault(m["Away"], {})[m["Date"]] = "A"
 
         team_stats = [
             {"team": t,
-             "home_cons": _max_consec(matches, "Home", t),
-             "away_cons": _max_consec(matches, "Away", t)}
+             "home_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "H"),
+             "away_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "A"),
+             "pattern": team_sched.get(t, {}),
+             "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}))}
             for t in teams
         ]
 
@@ -1803,6 +1827,6 @@ async def results_quality(year: int):
                                   "gap_weeks": gap})
 
         pairs.sort(key=lambda p: p["gap_weeks"])
-        result[div] = {"team_stats": team_stats, "pairs": pairs}
+        result[div] = {"team_stats": team_stats, "pairs": pairs, "all_dates": all_dates}
 
     return {"available": True, "divisions": result, "generated_at": generated_at}

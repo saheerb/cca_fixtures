@@ -1996,6 +1996,51 @@ function showQualityDiv() {
     </tr>`;
   }).join("");
 
+  // --- Pattern table ---
+  const allDates = div.all_dates || [];
+  const fmtDt = d => { const [,m,day] = d.split("/"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1] + +day; };
+  const consBg2  = n => n >= 4 ? "#b91c1c" : n === 3 ? "#fca5a5" : n === 2 ? "#fff3cd" : "#d1fae5";
+  const consCol2 = n => n >= 4 ? "#fff" : "#000";
+
+  function _runLens(pattern) {
+    const lens = {};
+    for (const role of ["H","A"]) {
+      let sf = null, sl = null;
+      const spans = [];
+      allDates.forEach((d,i) => {
+        const p = pattern[d];
+        if (p === role) { if (sf === null) sf = i; sl = i; }
+        else if (p)     { if (sf !== null) { spans.push([sf,sl]); } sf = sl = null; }
+      });
+      if (sf !== null) spans.push([sf,sl]);
+      for (const [f,l] of spans) {
+        const len = l - f + 1;
+        for (let i = f; i <= l; i++) { if (pattern[allDates[i]] === role) lens[allDates[i]] = len; }
+      }
+    }
+    return lens;
+  }
+
+  const patternRows = div.team_stats.map(ts => {
+    const rl = _runLens(ts.pattern);
+    const cells = allDates.map(d => {
+      const type = ts.pattern[d];
+      if (!type) return `<td style="text-align:center;padding:2px 3px;font-size:11px;color:#adb5bd;background:#f8f9fa">_</td>`;
+      const n = rl[d] || 1;
+      return `<td style="text-align:center;padding:2px 3px;font-size:11px;font-weight:600;background:${consBg2(n)};color:${consCol2(n)}">${type}</td>`;
+    }).join("");
+    const gapsHtml = ts.free_gaps && ts.free_gaps.length
+      ? ts.free_gaps.map(g => `<span style="color:${g>=7?"#065f46":g>=4?"#78350f":"#991b1b"};font-weight:${g>=7?700:400}">${g}w</span>`).join(" · ")
+      : `<span style="color:#adb5bd">—</span>`;
+    return `<tr>
+      <td style="padding:3px 8px;font-size:12px;white-space:nowrap;position:sticky;left:0;background:white;border-right:1px solid #dee2e6;z-index:1">${ts.team}</td>
+      ${cells}
+      <td style="padding:3px 8px;font-size:12px;white-space:nowrap;border-left:1px solid #dee2e6">${gapsHtml}</td>
+    </tr>`;
+  }).join("");
+
+  const patternHdrs = allDates.map(d => `<th style="padding:2px 3px;font-size:10px;font-weight:500;min-width:30px;text-align:center;white-space:nowrap">${fmtDt(d)}</th>`).join("");
+
   el.innerHTML = `
     <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
       <div>
@@ -2031,6 +2076,27 @@ function showQualityDiv() {
             <th style="padding:4px 8px;font-size:12px">Gap</th>
           </tr></thead>
           <tbody>${gapRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home/Away Pattern</div>
+      <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
+        Cell colour = effective consecutive run length &nbsp;·&nbsp;
+        <span style="background:#d1fae5;padding:1px 6px;border-radius:3px">1</span>
+        <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin-left:3px">2</span>
+        <span style="background:#fca5a5;padding:1px 6px;border-radius:3px;margin-left:3px">3</span>
+        <span style="background:#b91c1c;color:#fff;padding:1px 6px;border-radius:3px;margin-left:3px">4+</span>
+        &nbsp;·&nbsp; Free gaps: <span style="color:#065f46;font-weight:700">7w+</span> good &nbsp;<span style="color:#78350f">4–6w</span> ok &nbsp;<span style="color:#991b1b">≤3w</span> close
+      </div>
+      <div style="overflow-x:auto;border:1px solid #dee2e6;border-radius:4px">
+        <table style="border-collapse:collapse;font-size:12px">
+          <thead><tr style="background:#f8f9fa">
+            <th style="padding:3px 8px;text-align:left;position:sticky;left:0;background:#f8f9fa;border-right:1px solid #dee2e6;white-space:nowrap;z-index:1">Team</th>
+            ${patternHdrs}
+            <th style="padding:3px 8px;white-space:nowrap;border-left:1px solid #dee2e6">Free gaps</th>
+          </tr></thead>
+          <tbody>${patternRows}</tbody>
         </table>
       </div>
     </div>`;
