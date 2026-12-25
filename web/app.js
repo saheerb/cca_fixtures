@@ -2022,37 +2022,17 @@ function showQualityDiv() {
       : `<span style="color:#adb5bd">—</span>`;
     return `<tr>
       <td style="padding:3px 8px;font-size:12px;white-space:nowrap;position:sticky;left:0;background:white;border-right:1px solid #dee2e6;z-index:1">${ts.team}</td>
-      ${cells}
-      <td style="padding:3px 8px;text-align:center;font-size:12px;font-weight:600;border-left:1px solid #dee2e6;background:${consBg(ts.home_cons)};color:${consCol(ts.home_cons)}">${ts.home_cons}</td>
+      <td style="padding:3px 8px;text-align:center;font-size:12px;font-weight:600;border-right:1px solid #dee2e6;background:${consBg(ts.home_cons)};color:${consCol(ts.home_cons)}">${ts.home_cons}</td>
       <td style="padding:3px 8px;text-align:center;font-size:12px;font-weight:600;background:${consBg(ts.away_cons)};color:${consCol(ts.away_cons)}">${ts.away_cons}</td>
-      <td style="padding:3px 8px;font-size:12px;white-space:nowrap;border-left:1px solid #dee2e6">${gapsHtml}</td>
+      <td style="padding:3px 8px;font-size:12px;white-space:nowrap;border-left:1px solid #dee2e6;border-right:1px solid #dee2e6">${gapsHtml}</td>
+      ${cells}
     </tr>`;
   }).join("");
 
   const patternHdrs = allDates.map(d => `<th style="padding:2px 3px;font-size:10px;font-weight:500;min-width:30px;text-align:center;white-space:nowrap">${fmtDt(d)}</th>`).join("");
 
   el.innerHTML = `
-    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-      <div>
-        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-away-pair gap (sorted worst first)</div>
-        <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
-          <span style="background:#fee2e2;padding:1px 6px;border-radius:3px;margin-right:4px">≤3w</span>close
-          <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin:0 4px">4–6w</span>ok
-          <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-left:4px">7w+</span>good
-        </div>
-        <table style="border-collapse:collapse;border:1px solid #dee2e6">
-          <thead><tr style="background:#f8f9fa">
-            <th style="padding:4px 8px;font-size:12px;text-align:left">Home</th>
-            <th style="padding:4px 8px;font-size:12px;text-align:left">Away</th>
-            <th style="padding:4px 8px;font-size:12px">Leg 1</th>
-            <th style="padding:4px 8px;font-size:12px">Leg 2</th>
-            <th style="padding:4px 8px;font-size:12px">Gap</th>
-          </tr></thead>
-          <tbody>${gapRows}</tbody>
-        </table>
-      </div>
-    </div>
-    <div style="margin-top:20px">
+    <div style="margin-bottom:20px">
       <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home/Away Pattern</div>
       <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
         Cell colour = effective consecutive run length &nbsp;·&nbsp;
@@ -2066,14 +2046,32 @@ function showQualityDiv() {
         <table style="border-collapse:collapse;font-size:12px">
           <thead><tr style="background:#f8f9fa">
             <th style="padding:3px 8px;text-align:left;position:sticky;left:0;background:#f8f9fa;border-right:1px solid #dee2e6;white-space:nowrap;z-index:1">Team</th>
-            ${patternHdrs}
-            <th style="padding:3px 8px;text-align:center;white-space:nowrap;border-left:1px solid #dee2e6">H cons</th>
+            <th style="padding:3px 8px;text-align:center;white-space:nowrap;border-right:1px solid #dee2e6">H cons</th>
             <th style="padding:3px 8px;text-align:center;white-space:nowrap">A cons</th>
-            <th style="padding:3px 8px;white-space:nowrap;border-left:1px solid #dee2e6">Free gaps</th>
+            <th style="padding:3px 8px;white-space:nowrap;border-left:1px solid #dee2e6;border-right:1px solid #dee2e6">Free gaps</th>
+            ${patternHdrs}
           </tr></thead>
           <tbody>${patternRows}</tbody>
         </table>
       </div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Home-away-pair gap (sorted worst first)</div>
+      <div style="font-size:11px;color:#6c757d;margin-bottom:8px">
+        <span style="background:#fee2e2;padding:1px 6px;border-radius:3px;margin-right:4px">≤3w</span>close
+        <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin:0 4px">4–6w</span>ok
+        <span style="background:#d1fae5;padding:1px 6px;border-radius:3px;margin-left:4px">7w+</span>good
+      </div>
+      <table style="border-collapse:collapse;border:1px solid #dee2e6">
+        <thead><tr style="background:#f8f9fa">
+          <th style="padding:4px 8px;font-size:12px;text-align:left">Home</th>
+          <th style="padding:4px 8px;font-size:12px;text-align:left">Away</th>
+          <th style="padding:4px 8px;font-size:12px">Leg 1</th>
+          <th style="padding:4px 8px;font-size:12px">Leg 2</th>
+          <th style="padding:4px 8px;font-size:12px">Gap</th>
+        </tr></thead>
+        <tbody>${gapRows}</tbody>
+      </table>
     </div>`;
 }
 
