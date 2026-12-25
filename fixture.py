@@ -478,19 +478,15 @@ def consecutive_home_or_aways(model, rows, matches, partial_results, buffer=1):
             max_home_consec = derived_home + buffer
             max_away_consec = derived_away + buffer
 
-            # Effective consecutive constraint: free weeks don't break a run, only the
-            # opposite type does. For any two home games span > max_home_consec apart
-            # (inclusive of free weeks between), force at least one away game between them.
+            # Sliding window using indicator vars — 1 var per slot instead of ~opponents per slot.
             ph = [plays_home[(team, d)] for d in all_dates]
             pa = [plays_away[(team, d)] for d in all_dates]
 
-            for i in range(n):
-                for j in range(i + max_home_consec, n):
-                    model.Add(ph[i] + ph[j] <= 1 + sum(pa[i + 1:j]))
+            for i in range(n - max_home_consec):
+                model.Add(sum(ph[i:i + max_home_consec + 1]) <= max_home_consec)
 
-            for i in range(n):
-                for j in range(i + max_away_consec, n):
-                    model.Add(pa[i] + pa[j] <= 1 + sum(ph[i + 1:j]))
+            for i in range(n - max_away_consec):
+                model.Add(sum(pa[i:i + max_away_consec + 1]) <= max_away_consec)
 
 
 # def number_of_matches_constraint(model, rows, valid_states, matches):
