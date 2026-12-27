@@ -1763,12 +1763,44 @@ async def results_quality(year: int):
     for r in rows:
         div_matches.setdefault(r["Division"], []).append(r)
 
-    # Build no-play dates per team (used by free_gaps and club idle)
+    # Build no-play dates and constraint-forced min consecutive per team
     _no_play_map: dict = {}
+    _min_consec_map: dict = {}  # team -> {"h": int, "a": int}
     try:
-        for t in load_teams(year):
-            full = f"{t['club']} - {t['team']}"
-            _no_play_map[full] = {d for d, v in t.get("constraints", {}).items() if "No Play" in str(v)}
+        from fixture import _derive_min_consec as _dmc
+        import re as _re2
+        _date_re = _re2.compile(r"\d{4}/\d{2}/\d{2}")
+        _blocked_home = {"No Play", "No Home", "Off Request"}
+        _blocked_away = {"No Play", "Off Request"}
+        _all_teams = load_teams(year)
+        # Get season dates from first team with constraints
+        _season_dates: list = []
+        for _t in _all_teams:
+            _dates = sorted(k for k in _t.get("constraints", {}) if _date_re.match(k))
+            if _dates:
+                _season_dates = _dates
+                break
+        # Group by division to get H count
+        _div_teams: dict = {}
+        for _t in _all_teams:
+            _div_teams.setdefault(_t["division"], []).append(_t)
+        for _t in _all_teams:
+            _full = f"{_t['club']} - {_t['team']}"
+            _c = _t.get("constraints", {})
+            _no_play_map[_full] = {d for d, v in _c.items() if "No Play" in str(v)}
+            if _season_dates:
+                _H = len(_div_teams.get(_t["division"], [])) - 1
+                _hb = {d for d, v in _c.items() if v in _blocked_home}
+                _h_avail = len([d for d in _season_dates if d not in _hb])
+                _min_h = _dmc(_season_dates, _c, _H, _blocked_home)
+                if _h_avail <= _H:
+                    _away_c = dict(_c)
+                    for _d in [d for d in _season_dates if d not in _hb]:
+                        _away_c[_d] = "No Play"
+                    _min_a = _dmc(_season_dates, _away_c, _H, _blocked_away | {"No Play"})
+                else:
+                    _min_a = _dmc(_season_dates, _c, _H, _blocked_away)
+                _min_consec_map[_full] = {"h": _min_h, "a": _min_a}
     except Exception:
         pass
 
@@ -1810,6 +1842,8 @@ async def results_quality(year: int):
             {"team": t,
              "home_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "H"),
              "away_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "A"),
+             "min_h": _min_consec_map.get(t, {}).get("h", 0),
+             "min_a": _min_consec_map.get(t, {}).get("a", 0),
              "pattern": team_sched.get(t, {}),
              "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}), _no_play_map.get(t))}
             for t in teams
