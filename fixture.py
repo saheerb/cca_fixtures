@@ -910,8 +910,10 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
                         weighted_penalties.append((w, run_var))
 
     # --- Build free-date BoolVars for all teams ---
-    # Excludes No Play dates (solver-forced free — not a choice) and division-wide off dates.
-    # Used by both free date spacing and club idle penalties below.
+    # For FREE DATE SPACING: includes No Play dates — they are effectively free weeks and
+    # the solver should avoid placing a solver-chosen free date adjacent to them.
+    # No Play free_vars are forced to 1 (plays always sum to 0 due to invalid_constraints).
+    # For CLUB IDLE: No Play dates are excluded (genuinely forced, not a solver choice).
     no_play_dates: dict = {}
     for row in rows:
         full_name = f"{row.get('Club', '')} - {row.get('Team', '')}"
@@ -922,18 +924,17 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
         no_play_dates[full_name] = np
 
     free_vars_all: dict = {}        # (team, date_idx) -> BoolVar
-    team_active_idx: dict = {}      # team -> sorted list of active non-NP date indices
+    team_active_idx: dict = {}      # team -> sorted list of active date indices (incl. No Play)
     seen_teams_fv: set = set()
     for division in all_divisions:
         for team in div_teams[division]:
             if team in seen_teams_fv:
                 continue
             seen_teams_fv.add(team)
-            np = no_play_dates.get(team, set())
+            # Include all division-active dates (No Play dates will have free_var forced to 1)
             active = [
                 i for i, d in enumerate(all_dates)
-                if (home_states.get(f"{team}_{d}") or away_states.get(f"{team}_{d}"))
-                and d not in np
+                if home_states.get(f"{team}_{d}") or away_states.get(f"{team}_{d}")
             ]
             team_active_idx[team] = active
             for i in active:
@@ -978,7 +979,10 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
         if len(club_team_list) < 2:
             continue
         for date_idx in range(len(all_dates)):
-            eligible = [t for t in club_team_list if (t, date_idx) in free_vars_all]
+            d = all_dates[date_idx]
+            # Club idle: exclude No Play dates (forced free — not a solver choice)
+            eligible = [t for t in club_team_list
+                        if (t, date_idx) in free_vars_all and d not in no_play_dates.get(t, set())]
             if len(eligible) < 2:
                 continue
             for idx in range(len(eligible)):
