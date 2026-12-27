@@ -1763,6 +1763,15 @@ async def results_quality(year: int):
     for r in rows:
         div_matches.setdefault(r["Division"], []).append(r)
 
+    # Build no-play dates per team (used by free_gaps and club idle)
+    _no_play_map: dict = {}
+    try:
+        for t in load_teams(year):
+            full = f"{t['club']} - {t['team']}"
+            _no_play_map[full] = {d for d, v in t.get("constraints", {}).items() if "No Play" in str(v)}
+    except Exception:
+        pass
+
     def _max_consec_eff(all_dates, team_sched, role):
         """Effective consecutive: count actual games; free weeks don't break, only opposite type does."""
         max_c = count = 0
@@ -1775,8 +1784,9 @@ async def results_quality(year: int):
                 count = 0
         return max(max_c, count)
 
-    def _free_gaps(all_dates, team_sched):
-        free = [d for d in all_dates if team_sched.get(d) is None]
+    def _free_gaps(all_dates, team_sched, no_play=None):
+        """Gap (games between) consecutive free dates, excluding No Play constrained dates."""
+        free = [d for d in all_dates if team_sched.get(d) is None and (no_play is None or d not in no_play)]
         if len(free) < 2:
             return []
         gaps = []
@@ -1801,7 +1811,7 @@ async def results_quality(year: int):
              "home_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "H"),
              "away_cons": _max_consec_eff(all_dates, team_sched.get(t, {}), "A"),
              "pattern": team_sched.get(t, {}),
-             "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}))}
+             "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}), _no_play_map.get(t))}
             for t in teams
         ]
 
@@ -1828,15 +1838,6 @@ async def results_quality(year: int):
     def _club_name(team):
         return _re.sub(r"\s*-\s*\d.*$", "", team).strip()
 
-    # Build no-play dates per team from constraints (exclude forced-free dates)
-    no_play_map: dict = {}
-    try:
-        for t in load_teams(year):
-            full = f"{t['club']} - {t['team']}"
-            no_play_map[full] = {d for d, v in t.get("constraints", {}).items() if "No Play" in str(v)}
-    except Exception:
-        pass
-
     team_free: dict = {}   # team -> set of free dates (by solver choice only)
     team_div_active: dict = {}  # team -> set of division-active dates
     for div, matches in div_matches.items():
@@ -1846,7 +1847,7 @@ async def results_quality(year: int):
             played.setdefault(m["Home"], set()).add(m["Date"])
             played.setdefault(m["Away"], set()).add(m["Date"])
         for t in set(r["Home"] for r in matches) | set(r["Away"] for r in matches):
-            np = no_play_map.get(t, set())
+            np = _no_play_map.get(t, set())
             team_free[t] = div_active - played.get(t, set()) - np
             team_div_active[t] = div_active
 
