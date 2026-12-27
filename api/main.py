@@ -1783,7 +1783,7 @@ async def results_quality(year: int):
         for i in range(1, len(free)):
             d1 = _dt.strptime(free[i - 1], "%Y/%m/%d")
             d2 = _dt.strptime(free[i], "%Y/%m/%d")
-            gaps.append((d2 - d1).days // 7)
+            gaps.append((d2 - d1).days // 7 - 1)
         return gaps
 
     result = {}
@@ -1823,4 +1823,37 @@ async def results_quality(year: int):
         pairs.sort(key=lambda p: p["gap_weeks"])
         result[div] = {"team_stats": team_stats, "pairs": pairs, "all_dates": all_dates}
 
-    return {"available": True, "divisions": result, "generated_at": generated_at}
+    # --- Club idle days: 2+ teams from same club free on same date ---
+    import re as _re
+    def _club_name(team):
+        return _re.sub(r"\s*-\s*\d.*$", "", team).strip()
+
+    team_free: dict = {}   # team -> set of free dates
+    team_div_active: dict = {}  # team -> set of division-active dates
+    for div, matches in div_matches.items():
+        div_active = set(r["Date"] for r in matches)
+        played: dict = {}
+        for m in matches:
+            played.setdefault(m["Home"], set()).add(m["Date"])
+            played.setdefault(m["Away"], set()).add(m["Date"])
+        for t in set(r["Home"] for r in matches) | set(r["Away"] for r in matches):
+            team_free[t] = div_active - played.get(t, set())
+            team_div_active[t] = div_active
+
+    club_teams: dict = {}
+    for team in team_free:
+        club_teams.setdefault(_club_name(team), []).append(team)
+
+    club_idles = []
+    for club, cteams in sorted(club_teams.items()):
+        if len(cteams) < 2:
+            continue
+        all_active = set()
+        for t in cteams:
+            all_active.update(team_div_active[t])
+        for d in sorted(all_active):
+            free_teams = [t for t in cteams if d in team_free[t]]
+            if len(free_teams) >= 2:
+                club_idles.append({"club": club, "date": d, "teams": sorted(free_teams)})
+
+    return {"available": True, "divisions": result, "generated_at": generated_at, "club_idles": club_idles}

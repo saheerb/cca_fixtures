@@ -1945,7 +1945,34 @@ async function loadQuality(silent = false) {
     const divNames = Object.keys(res.divisions).sort();
     const prevSel = document.getElementById("quality-div-sel")?.value;
     const genAt = res.generated_at ? `<span style="font-size:12px;color:#6c757d">Generated: ${new Date(res.generated_at).toLocaleString()}</span>` : "";
+    // Club idle table
+    const clubIdles = (res.club_idles || []);
+    let clubIdleHtml = "";
+    if (clubIdles.length) {
+      const rows = clubIdles.map(ci => {
+        const xis = ci.teams.map(t => t.replace(/^.*? - /, "")).join(" + ");
+        return `<tr>
+          <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${ci.club}</td>
+          <td style="padding:4px 8px;font-size:12px;white-space:nowrap;color:#6c757d">${ci.date}</td>
+          <td style="padding:4px 8px;font-size:12px">${xis}</td>
+        </tr>`;
+      }).join("");
+      clubIdleHtml = `
+      <div style="margin-bottom:20px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Club idle days <span style="font-size:11px;color:#6c757d;font-weight:400">(2+ teams from same club free on same date)</span></div>
+        <table style="border-collapse:collapse;border:1px solid #dee2e6;font-size:12px">
+          <thead><tr style="background:#f8f9fa">
+            <th style="padding:4px 8px;text-align:left">Club</th>
+            <th style="padding:4px 8px;text-align:left">Date</th>
+            <th style="padding:4px 8px;text-align:left">Teams free</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
     let html = `<div style="margin-bottom:8px">${genAt}</div>
+    ${clubIdleHtml}
     <div style="margin-bottom:12px">
       <label style="font-size:13px;font-weight:600">Division: </label>
       <select id="quality-div-sel" onchange="showQualityDiv()" style="padding:4px 8px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
@@ -2014,7 +2041,7 @@ function showQualityDiv() {
       return `<td style="text-align:center;padding:2px 3px;font-size:11px;font-weight:600;background:${consBg(n)};color:${consCol(n)}">${type}</td>`;
     }).join("");
     const gapsHtml = ts.free_gaps && ts.free_gaps.length
-      ? ts.free_gaps.map(g => `<span style="color:${g>=7?"#065f46":g>=4?"#78350f":"#991b1b"};font-weight:${g>=7?700:400}">${g}w</span>`).join(" · ")
+      ? ts.free_gaps.map(g => `<span style="color:${g>=6?"#065f46":g>=3?"#78350f":"#991b1b"};font-weight:${g>=6?700:400}">${g}w</span>`).join(" · ")
       : `<span style="color:#adb5bd">—</span>`;
     return `<tr>
       <td style="padding:3px 8px;font-size:12px;white-space:nowrap;position:sticky;left:0;background:white;border-right:1px solid #dee2e6;z-index:1">${ts.team}</td>
@@ -2036,7 +2063,7 @@ function showQualityDiv() {
         <span style="background:#fff3cd;padding:1px 6px;border-radius:3px;margin-left:3px">2</span>
         <span style="background:#fca5a5;padding:1px 6px;border-radius:3px;margin-left:3px">3</span>
         <span style="background:#b91c1c;color:#fff;padding:1px 6px;border-radius:3px;margin-left:3px">4+</span>
-        &nbsp;·&nbsp; Free gaps: <span style="color:#065f46;font-weight:700">7w+</span> good &nbsp;<span style="color:#78350f">4–6w</span> ok &nbsp;<span style="color:#991b1b">≤3w</span> close
+        &nbsp;·&nbsp; Free gaps: <span style="color:#065f46;font-weight:700">6w+</span> good &nbsp;<span style="color:#78350f">3–5w</span> ok &nbsp;<span style="color:#991b1b">≤2w</span> close
       </div>
       <div style="overflow-x:auto;border:1px solid #dee2e6;border-radius:4px">
         <table style="border-collapse:collapse;font-size:12px">
