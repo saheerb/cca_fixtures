@@ -1828,7 +1828,16 @@ async def results_quality(year: int):
     def _club_name(team):
         return _re.sub(r"\s*-\s*\d.*$", "", team).strip()
 
-    team_free: dict = {}   # team -> set of free dates
+    # Build no-play dates per team from constraints (exclude forced-free dates)
+    no_play_map: dict = {}
+    try:
+        for t in load_teams(year):
+            full = f"{t['club']} - {t['team']}"
+            no_play_map[full] = {d for d, v in t.get("constraints", {}).items() if "No Play" in str(v)}
+    except Exception:
+        pass
+
+    team_free: dict = {}   # team -> set of free dates (by solver choice only)
     team_div_active: dict = {}  # team -> set of division-active dates
     for div, matches in div_matches.items():
         div_active = set(r["Date"] for r in matches)
@@ -1837,7 +1846,8 @@ async def results_quality(year: int):
             played.setdefault(m["Home"], set()).add(m["Date"])
             played.setdefault(m["Away"], set()).add(m["Date"])
         for t in set(r["Home"] for r in matches) | set(r["Away"] for r in matches):
-            team_free[t] = div_active - played.get(t, set())
+            np = no_play_map.get(t, set())
+            team_free[t] = div_active - played.get(t, set()) - np
             team_div_active[t] = div_active
 
     club_teams: dict = {}
