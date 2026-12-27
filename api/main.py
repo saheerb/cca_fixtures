@@ -1816,9 +1816,11 @@ async def results_quality(year: int):
                 count = 0
         return max(max_c, count)
 
-    def _free_gaps(all_dates, team_sched, no_play=None):
-        """Gap (games between) consecutive free dates, excluding No Play constrained dates."""
-        free = [d for d in all_dates if team_sched.get(d) is None and (no_play is None or d not in no_play)]
+    def _free_gaps(all_dates, team_sched):
+        """Gap (games between) consecutive free dates.
+        all_dates contains only division-active dates (dates with at least one game),
+        so division-wide off dates are naturally excluded."""
+        free = [d for d in all_dates if team_sched.get(d) is None]
         if len(free) < 2:
             return []
         gaps = []
@@ -1845,7 +1847,7 @@ async def results_quality(year: int):
              "min_h": _min_consec_map.get(t, {}).get("h", 0),
              "min_a": _min_consec_map.get(t, {}).get("a", 0),
              "pattern": team_sched.get(t, {}),
-             "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}), _no_play_map.get(t))}
+             "free_gaps": _free_gaps(all_dates, team_sched.get(t, {}))}
             for t in teams
         ]
 
