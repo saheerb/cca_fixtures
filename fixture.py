@@ -909,6 +909,89 @@ def add_gap_objective(model, rows, matches, include_spread=True, weight_consecut
                             model.AddBoolOr([x.Not() for x in r_inds] + [no_opp.Not()]).OnlyEnforceIf(run_var.Not())
                         weighted_penalties.append((w, run_var))
 
+    # --- Build free-date BoolVars for all teams ---
+    # Excludes No Play dates (solver-forced free — not a choice) and division-wide off dates.
+    # Used by both free date spacing and club idle penalties below.
+    no_play_dates: dict = {}
+    for row in rows:
+        full_name = f"{row.get('Club', '')} - {row.get('Team', '')}"
+        np: set = set()
+        for d in all_dates:
+            if "No Play" in str(row.get(d, "")):
+                np.add(d)
+        no_play_dates[full_name] = np
+
+    free_vars_all: dict = {}        # (team, date_idx) -> BoolVar
+    team_active_idx: dict = {}      # team -> sorted list of active non-NP date indices
+    seen_teams_fv: set = set()
+    for division in all_divisions:
+        for team in div_teams[division]:
+            if team in seen_teams_fv:
+                continue
+            seen_teams_fv.add(team)
+            np = no_play_dates.get(team, set())
+            active = [
+                i for i, d in enumerate(all_dates)
+                if (home_states.get(f"{team}_{d}") or away_states.get(f"{team}_{d}"))
+                and d not in np
+            ]
+            team_active_idx[team] = active
+            for i in active:
+                d = all_dates[i]
+                plays = home_states.get(f"{team}_{d}", []) + away_states.get(f"{team}_{d}", [])
+                fv = model.NewBoolVar(f"fdsp_{team}_{i}")
+                model.Add(sum(plays) == 0).OnlyEnforceIf(fv)
+                model.Add(sum(plays) >= 1).OnlyEnforceIf(fv.Not())
+                free_vars_all[(team, i)] = fv
+
+    # --- Free date spacing penalties ---
+    # Priority 2: gap=0 (adjacent weeks) → w=20 (eff 200); gap=1 (1 game between) → w=5 (eff 50)
+    for team, active_indices in team_active_idx.items():
+        for idx in range(len(active_indices)):
+            for jdx in range(idx + 1, len(active_indices)):
+                i, j = active_indices[idx], active_indices[jdx]
+                week_diff = j - i
+                if week_diff > 2:
+                    break
+                w_free = 20 if week_diff == 1 else 5  # week_diff=1→gap=0, week_diff=2→gap=1
+                both_free = model.NewBoolVar(f"fdsp_pair_{team}_{i}_{j}")
+                model.AddBoolAnd([free_vars_all[(team, i)], free_vars_all[(team, j)]]
+                                 ).OnlyEnforceIf(both_free)
+                model.AddBoolOr([free_vars_all[(team, i)].Not(), free_vars_all[(team, j)].Not()]
+                                ).OnlyEnforceIf(both_free.Not())
+                weighted_penalties.append((w_free, both_free))
+
+    # --- Club idle penalties ---
+    # Priority 1 (worst): 2+ teams from same club free on same date (by solver choice).
+    # w=100 per pair of free teams → effective 1000.
+    # 2 teams: 1 pair → 1000.  3 teams: 3 pairs → 3000.
+    club_teams_map: dict = {}
+    for row in rows:
+        club = row.get("Club", "")
+        full_name = f"{club} - {row.get('Team', '')}"
+        if full_name in seen_teams_fv:
+            club_teams_map.setdefault(club, [])
+            if full_name not in club_teams_map[club]:
+                club_teams_map[club].append(full_name)
+
+    for club, club_team_list in club_teams_map.items():
+        if len(club_team_list) < 2:
+            continue
+        for date_idx in range(len(all_dates)):
+            eligible = [t for t in club_team_list if (t, date_idx) in free_vars_all]
+            if len(eligible) < 2:
+                continue
+            for idx in range(len(eligible)):
+                for jdx in range(idx + 1, len(eligible)):
+                    t1, t2 = eligible[idx], eligible[jdx]
+                    both_free = model.NewBoolVar(f"cidle_{t1}_{t2}_{date_idx}")
+                    model.AddBoolAnd([free_vars_all[(t1, date_idx)], free_vars_all[(t2, date_idx)]]
+                                     ).OnlyEnforceIf(both_free)
+                    model.AddBoolOr([free_vars_all[(t1, date_idx)].Not(),
+                                     free_vars_all[(t2, date_idx)].Not()]
+                                    ).OnlyEnforceIf(both_free.Not())
+                    weighted_penalties.append((100, both_free))
+
     if gaps or weighted_penalties:
         penalty_expr = sum(w * v for w, v in weighted_penalties)
         model.Maximize(sum(gaps) - WEIGHT_CONSECUTIVE * penalty_expr)
