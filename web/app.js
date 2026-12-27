@@ -1945,34 +1945,92 @@ async function loadQuality(silent = false) {
     const divNames = Object.keys(res.divisions).sort();
     const prevSel = document.getElementById("quality-div-sel")?.value;
     const genAt = res.generated_at ? `<span style="font-size:12px;color:#6c757d">Generated: ${new Date(res.generated_at).toLocaleString()}</span>` : "";
-    // Club idle table
+    // --- Critical issues table ---
     const clubIdles = (res.club_idles || []);
-    let clubIdleHtml = "";
+
+    // Bad consecutive (H≥4 or A≥4) across all divisions
+    const badConsec = [];
+    for (const [div, divData] of Object.entries(res.divisions)) {
+      for (const ts of divData.team_stats) {
+        if (ts.home_cons >= 4 || ts.away_cons >= 4)
+          badConsec.push({div, team: ts.team, h: ts.home_cons, a: ts.away_cons});
+      }
+    }
+    badConsec.sort((a,b) => Math.max(b.h,b.a) - Math.max(a.h,a.a));
+
+    // 0W free gaps (adjacent free dates) across all divisions
+    const zeroGaps = [];
+    for (const [div, divData] of Object.entries(res.divisions)) {
+      for (const ts of divData.team_stats) {
+        if (ts.free_gaps && ts.free_gaps.some(g => g === 0))
+          zeroGaps.push({div, team: ts.team, gaps: ts.free_gaps});
+      }
+    }
+
+    const critSections = [];
+
     if (clubIdles.length) {
       const rows = clubIdles.map(ci => {
         const xis = ci.teams.map(t => t.replace(/^.*? - /, "")).join(" + ");
         return `<tr>
-          <td style="padding:4px 8px;font-size:12px;white-space:nowrap">${ci.club}</td>
-          <td style="padding:4px 8px;font-size:12px;white-space:nowrap;color:#6c757d">${ci.date}</td>
-          <td style="padding:4px 8px;font-size:12px">${xis}</td>
+          <td style="padding:3px 8px;font-size:12px;white-space:nowrap">${ci.club}</td>
+          <td style="padding:3px 8px;font-size:12px;white-space:nowrap;color:#6c757d">${ci.date}</td>
+          <td style="padding:3px 8px;font-size:12px">${xis}</td>
         </tr>`;
       }).join("");
-      clubIdleHtml = `
-      <div style="margin-bottom:20px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Club idle days <span style="font-size:11px;color:#6c757d;font-weight:400">(2+ teams from same club free on same date)</span></div>
-        <table style="border-collapse:collapse;border:1px solid #dee2e6;font-size:12px">
-          <thead><tr style="background:#f8f9fa">
-            <th style="padding:4px 8px;text-align:left">Club</th>
-            <th style="padding:4px 8px;text-align:left">Date</th>
-            <th style="padding:4px 8px;text-align:left">Teams free</th>
-          </tr></thead>
+      critSections.push(`<div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;color:#991b1b">Club idle days</div>
+        <table style="border-collapse:collapse;border:1px solid #fca5a5">
+          <thead><tr style="background:#fee2e2"><th style="padding:3px 8px;font-size:11px;text-align:left">Club</th><th style="padding:3px 8px;font-size:11px;text-align:left">Date</th><th style="padding:3px 8px;font-size:11px;text-align:left">Teams free</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
+      </div>`);
+    }
+
+    if (badConsec.length) {
+      const rows = badConsec.map(r => `<tr>
+        <td style="padding:3px 8px;font-size:12px;white-space:nowrap">${r.team}</td>
+        <td style="padding:3px 8px;font-size:11px;color:#6c757d;white-space:nowrap">${r.div}</td>
+        <td style="padding:3px 8px;font-size:12px;text-align:center;background:#b91c1c;color:#fff;font-weight:700">${r.h}</td>
+        <td style="padding:3px 8px;font-size:12px;text-align:center;background:#b91c1c;color:#fff;font-weight:700">${r.a}</td>
+      </tr>`).join("");
+      critSections.push(`<div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;color:#991b1b">Bad consecutive (≥4)</div>
+        <table style="border-collapse:collapse;border:1px solid #fca5a5">
+          <thead><tr style="background:#fee2e2"><th style="padding:3px 8px;font-size:11px;text-align:left">Team</th><th style="padding:3px 8px;font-size:11px;text-align:left">Division</th><th style="padding:3px 8px;font-size:11px">H cons</th><th style="padding:3px 8px;font-size:11px">A cons</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`);
+    }
+
+    if (zeroGaps.length) {
+      const rows = zeroGaps.map(r => {
+        const gapsHtml = r.gaps.map(g => `<span style="color:${g===0?"#991b1b":g>=6?"#065f46":"#78350f"};font-weight:${g===0?700:400}">${g}w</span>`).join(" · ");
+        return `<tr>
+          <td style="padding:3px 8px;font-size:12px;white-space:nowrap">${r.team}</td>
+          <td style="padding:3px 8px;font-size:11px;color:#6c757d;white-space:nowrap">${r.div}</td>
+          <td style="padding:3px 8px;font-size:12px">${gapsHtml}</td>
+        </tr>`;
+      }).join("");
+      critSections.push(`<div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;color:#991b1b">Adjacent free dates (0w gap)</div>
+        <table style="border-collapse:collapse;border:1px solid #fca5a5">
+          <thead><tr style="background:#fee2e2"><th style="padding:3px 8px;font-size:11px;text-align:left">Team</th><th style="padding:3px 8px;font-size:11px;text-align:left">Division</th><th style="padding:3px 8px;font-size:11px;text-align:left">Free gaps</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`);
+    }
+
+    let critHtml = "";
+    if (critSections.length) {
+      critHtml = `<div style="margin-bottom:20px;padding:12px 16px;border:1px solid #fca5a5;border-radius:6px;background:#fff5f5">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#7f1d1d">Critical issues</div>
+        ${critSections.join("")}
       </div>`;
     }
 
     let html = `<div style="margin-bottom:8px">${genAt}</div>
-    ${clubIdleHtml}
+    ${critHtml}
     <div style="margin-bottom:12px">
       <label style="font-size:13px;font-weight:600">Division: </label>
       <select id="quality-div-sel" onchange="showQualityDiv()" style="padding:4px 8px;border:1px solid #dee2e6;border-radius:4px;font-size:13px">
