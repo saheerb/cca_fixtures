@@ -1948,9 +1948,10 @@ async function loadQuality(silent = false) {
     // --- Critical issues table ---
     const clubIdles = (res.club_idles || []);
 
-    // Bad consecutive (H≥4 or A≥4) across all divisions
+    // Bad consecutive (H≥4 or A≥4) across all divisions (excluding Onyx)
     const badConsec = [];
     for (const [div, divData] of Object.entries(res.divisions)) {
+      if (div.includes("Onyx")) continue;
       for (const ts of divData.team_stats) {
         if (ts.home_cons >= 4 || ts.away_cons >= 4)
           badConsec.push({div, team: ts.team, h: ts.home_cons, a: ts.away_cons});
